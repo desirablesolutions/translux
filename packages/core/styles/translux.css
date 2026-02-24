@@ -1,0 +1,129 @@
+/**
+ * TRANSLUX - Refined Style Kit
+ * Academic Refactor - Trans-Pink Defaults
+ */
+
+:root {
+    --tl-pink: rgba(245, 169, 184, 0.4);
+    --tl-pink-intense: rgba(245, 169, 184, 0.8);
+    --tl-glass-bg: rgba(255, 255, 255, 0.05);
+    --tl-border-width: 1px;
+    --tl-shimmer-speed: 3s;
+    --tl-mouse-x: 50%;
+    --tl-mouse-y: 50%;
+}
+
+/* Glassiness Base - No purely transparent backgrounds */
+.tl-glass, [data-tl] {
+    position: relative;
+    background: var(--tl-glass-bg);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: var(--tl-border-width) solid rgba(245, 169, 184, 0.2);
+    border-radius: 8px;
+    overflow: hidden; /* For shimmer and inner effects */
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Magical Glass Transition - Mouse Approach */
+.tl-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at var(--tl-mouse-x) var(--tl-mouse-y),
+        rgba(245, 169, 184, 0.15) 0%,
+        transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tl-glass[data-state="OBSERVED"]::before,
+.tl-glass:hover::before {
+    opacity: 1;
+}
+
+/* Persistent Shimmer Animation */
+.tl-glass::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 45%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 55%
+    );
+    animation: tl-shimmer var(--tl-shimmer-speed) infinite linear;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes tl-shimmer {
+    0% { transform: translate(-30%, -30%) rotate(0deg); }
+    100% { transform: translate(10%, 10%) rotate(0deg); }
+}
+
+/* Styling Logic: Outermost div styled, hover triggers inner borders */
+.tl-container, .tl-glass {
+    --tl-current-border: var(--tl-pink);
+    border: 1px solid var(--tl-current-border);
+}
+
+/* Prevent nested styling of borders if they are children of a tl-container */
+.tl-container .tl-container,
+.tl-glass .tl-glass {
+    border: none;
+    box-shadow: none;
+}
+
+/* Inner borders triggered on hover of the container using inset box-shadow */
+.tl-container, .tl-glass {
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+}
+
+.tl-container:hover, .tl-glass:hover {
+    box-shadow: inset 0 0 0 1px var(--tl-pink-intense), 0 0 20px rgba(245, 169, 184, 0.2);
+    border-color: var(--tl-pink-intense);
+}
+
+/* Magical Glass Transition - Mouse Approach */
+.tl-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at var(--tl-mouse-x) var(--tl-mouse-y),
+        rgba(245, 169, 184, 0.15) 0%,
+        transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Button Specifics */
+button.tl-glass {
+    cursor: pointer;
+    color: white;
+    font-weight: 500;
+    padding: 0.5rem 1.5rem;
+    border: 1px solid rgba(245, 169, 184, 0.3);
+}
+
+button.tl-glass:hover {
+    border-color: var(--tl-pink-intense);
+    box-shadow: 0 0 20px rgba(245, 169, 184, 0.3);
+}
+
+/* Fourthwall Specific Overrides */
+.fw-theme-translux {
+    --tl-pink: rgba(245, 169, 184, 0.5);
+}
