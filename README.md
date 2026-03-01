@@ -149,12 +149,12 @@ We rely heavily on human intelligence and reasoning. Before writing any code or 
 
 ## 📚 Bibliography & Resources
 
-We owe massive thanks to open specifications and tracking efforts:
-- [Apple Glass UI Materials](https://developer.apple.com/design/human-interface-guidelines/foundations/materials/)
-- [Mozilla `backdrop-filter` Web Docs](https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter)
-- [Trans Legislation Tracker](https://translegislation.com/)
+The following sources directly inform the design constraints and solidarity mission of this project.
+Full machine-readable citations are in **[BIBLIOGRAPHY.bib](BIBLIOGRAPHY.bib)**.
 
-See **[BIBLIOGRAPHY.bib](BIBLIOGRAPHY.bib)** for direct sources.
+- [Human Interface Guidelines: Materials](https://developer.apple.com/design/human-interface-guidelines/foundations/materials/) *Apple Inc..* — _Accessed: 2026-03-01_
+- [MDN Web Docs: CSS backdrop-filter](https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter) *Mozilla Contributors.* — _Accessed: 2026-03-01_
+- [Trans Legislation Tracker](https://translegislation.com/) *Various Contributors.* — _Inspiration for the PoliticalMap component_
 
 ---
 
