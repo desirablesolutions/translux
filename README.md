@@ -1,3 +1,6 @@
+<!-- ID: 5ef52063-e173-483b-ac67-056273a08e90 -->
+<!-- HASH: 368dbd0a -->
+
 <div align="center">
   <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Transgender_Pride_flag.svg" alt="Trans Pride Flag" width="640" style="border-radius: 4px; margin-bottom: 20px;" />
   <h1>✨ TRANSLUX ✨</h1>
@@ -137,6 +140,8 @@ If you believe in this project, support my work so I can continue to maintain it
 
 - **[Support on Patreon (whoisarepo)](https://patreon.com/whoisarepo)**
 - **[Support on Ko-fi (whoisarepo)](https://ko-fi.com/whoisarepo)**
+
+---
 
 ## 🛠️ Contributing
 
