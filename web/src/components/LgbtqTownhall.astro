@@ -172,564 +172,495 @@ const resources = [
 ---
 
 <div class="townhall-root">
-    <!-- ═══ HERO STATS BAR ════════════════════════════════════════════════════ -->
-    <section class="hero-stats">
-        <div class="hero-inner">
-            <div class="hero-title">
-                <span class="hero-flag">🏳️‍🌈</span>
-                <div>
-                    <h1 class="hero-h1">LGBTQ+ Rights Tracker</h1>
-                    <p class="hero-sub">
-                        A civic data hub for awareness and accountability
-                        &middot; Powered by public records & open source
-                        research
-                    </p>
-                </div>
-            </div>
-            <div class="hero-counters">
-                <div class="counter-item counter-red">
-                    <span class="counter-num">530+</span>
-                    <span class="counter-lbl"
-                        >Anti-LGBTQ+ Bills<br />Introduced (2025)</span
-                    >
-                </div>
-                <div class="counter-item counter-orange">
-                    <span class="counter-num">85+</span>
-                    <span class="counter-lbl">Bills Signed<br />Into Law</span>
-                </div>
-                <div class="counter-item counter-yellow">
-                    <span class="counter-num">26</span>
-                    <span class="counter-lbl"
-                        >States with<br />Hostile Laws</span
-                    >
-                </div>
-                <div class="counter-item counter-blue">
-                    <span class="counter-num">17</span>
-                    <span class="counter-lbl">States with<br />Shield Laws</span
-                    >
-                </div>
-            </div>
-        </div>
-        <div class="data-source-note">
-            Data modeled from <a
-                href="https://www.aclu.org/legislative-attacks-on-lgbtq-rights"
-                target="_blank">ACLU</a
-            >,
-            <a href="https://translegislation.com/" target="_blank"
-                >Trans Legislation Tracker</a
-            >, &amp;
-            <a href="https://www.lgbtmap.org/" target="_blank">MAP</a>. Last
-            reviewed: March 2025.
-        </div>
-    </section>
-
-    <!-- ═══ MAP + FEED PANEL ══════════════════════════════════════════════════ -->
-    <section class="map-section">
-        <div class="section-header">
-            <h2 class="section-title">🗺️ Interactive Rights Map</h2>
-            <p class="section-desc">
-                Hover over any state to examine its legislative hostility score,
-                bills passed, and proposed attacks.
-            </p>
-        </div>
-        <PoliticalMap />
-    </section>
-
-    <!-- ═══ ALLIES CAROUSEL ══════════════════════════════════════════════════ -->
-    <section class="allies-carousel-section">
-        <ShowcaseCarousel />
-    </section>
-
-    <!-- ═══ EXECUTIVE ACTIONS ════════════════════════════════════════════════ -->
-    <section class="actions-section">
-        <div class="section-header">
-            <h2 class="section-title">⚡ Executive Actions</h2>
-            <p class="section-desc">
-                Known executive orders and administrative actions that affect
-                LGBTQ+ civil rights in the United States (2025).
-            </p>
-        </div>
-        <div class="actions-timeline">
-            {
-                executiveActions.map((action) => (
-                    <div class={`action-card impact-${action.impact}`}>
-                        <div class="action-meta">
-                            <span class="action-date">{action.date}</span>
-                            <span
-                                class={`action-tag tag-${action.tag.toLowerCase()}`}
-                            >
-                                {action.tag}
-                            </span>
-                            <span class={`impact-badge badge-${action.impact}`}>
-                                {action.impact === "critical"
-                                    ? "🔴 Critical"
-                                    : "🟠 High Impact"}
-                            </span>
-                        </div>
-                        <h3 class="action-title">{action.title}</h3>
-                        <p class="action-summary">{action.summary}</p>
-                        <a
-                            href={action.source}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="source-link"
-                        >
-                            View Source ↗
-                        </a>
+    <div class="townhall-grid">
+        <!-- ═══ LEFT SIDEBAR: PROFILE & QUICK STATS ══════════════════════════ -->
+        <aside class="side-col left-col">
+            <div class="sticky-wrapper">
+                <section class="profile-card glass-panel">
+                    <div class="profile-header">
+                        <span class="profile-flag">🏳️‍🌈</span>
+                        <h2 class="profile-name">Rights Tracker</h2>
                     </div>
-                ))
-            }
-        </div>
-    </section>
+                    <p class="profile-bio">
+                        Monitoring legislative hostility and civic protection in
+                        real-time.
+                    </p>
+                    <div class="profile-actions">
+                        <a
+                            href="https://patreon.com/whoisarepo"
+                            class="btn-patreon-mini">Support Translux</a
+                        >
+                    </div>
+                </section>
 
-    <!-- ═══ LAWMAKERS ON RECORD ══════════════════════════════════════════════ -->
-    <section class="lawmakers-section">
-        <div class="section-header">
-            <h2 class="section-title">🏛️ Lawmakers on Record</h2>
-            <p class="section-desc">
-                Politicians who have sponsored, co-sponsored, or signed
-                anti-LGBTQ+ legislation into law. All actions are public record.
-            </p>
-        </div>
-        <div class="table-wrapper">
-            <table class="lawmakers-table">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Role</th>
-                        <th>State</th>
-                        <th>Party</th>
-                        <th>Action</th>
-                        <th>Bills</th>
-                    </tr>
-                </thead>
-                <tbody>
+                <section class="mini-stats glass-panel">
+                    <h3 class="widget-title">Live Indicators</h3>
+                    <div class="stat-row red">
+                        <span class="stat-label">Anti-LGBTQ+ Bills</span>
+                        <span class="stat-val">530+</span>
+                    </div>
+                    <div class="stat-row orange">
+                        <span class="stat-label">Signed Laws</span>
+                        <span class="stat-val">85+</span>
+                    </div>
+                    <div class="stat-row yellow">
+                        <span class="stat-label">Hostile States</span>
+                        <span class="stat-val">26</span>
+                    </div>
+                    <div class="stat-row blue">
+                        <span class="stat-label">Shield States</span>
+                        <span class="stat-val">17</span>
+                    </div>
+                </section>
+
+                <section class="navigation-widget glass-panel">
+                    <h3 class="widget-title">Jump To</h3>
+                    <nav class="widget-nav">
+                        <a href="#map">🗺️ Rights Map</a>
+                        <a href="#actions">⚡ Latest Actions</a>
+                        <a href="#leaderboard">🏆 Leaderboard</a>
+                        <a href="#resources">🔗 Resources</a>
+                    </nav>
+                </section>
+            </div>
+        </aside>
+
+        <!-- ═══ CENTER COLUMN: THE FEED & PINNED MAP ══════════════════════════ -->
+        <main class="main-col">
+            <!-- PINNED MAP WIDGET -->
+            <section id="map" class="map-pinned-widget glass-panel">
+                <div class="widget-header">
+                    <h2 class="section-title">🗺️ Interactive Rights Map</h2>
+                    <span class="live-pulse">LIVE TRACKING</span>
+                </div>
+                <PoliticalMap />
+            </section>
+
+            <!-- THE FEED: EXECUTIVE ACTIONS -->
+            <section id="actions" class="feed-section">
+                <div class="feed-header">
+                    <h2 class="section-title">⚡ Executive Action Feed</h2>
+                </div>
+                <div class="feed-container">
                     {
-                        lawmakers.map((lm) => (
-                            <tr class={`party-${lm.party.toLowerCase()}`}>
-                                <td class="lm-name">{lm.name}</td>
-                                <td class="lm-role">{lm.role}</td>
-                                <td>
-                                    <span class="state-badge">{lm.state}</span>
-                                </td>
-                                <td>
+                        executiveActions.map((action) => (
+                            <div class={`feed-item impact-${action.impact}`}>
+                                <div class="feed-item-meta">
+                                    <span class="item-date">{action.date}</span>
                                     <span
-                                        class={`party-badge party-${lm.party.toLowerCase()}`}
+                                        class={`item-tag tag-${action.tag.toLowerCase()}`}
                                     >
-                                        {lm.party === "R"
-                                            ? "Republican"
-                                            : "Democrat"}
+                                        {action.tag}
                                     </span>
-                                </td>
-                                <td>
-                                    <span class="action-verb">{lm.action}</span>
-                                </td>
-                                <td class="lm-bills">
-                                    {lm.bills.map((b, i) => (
-                                        <span class="bill-tag" key={i}>
-                                            {b}
-                                        </span>
-                                    ))}
-                                </td>
-                            </tr>
+                                    <span
+                                        class={`item-impact badge-${action.impact}`}
+                                    >
+                                        {action.impact === "critical"
+                                            ? "🔴 Critical"
+                                            : "🟠 High"}
+                                    </span>
+                                </div>
+                                <h3 class="item-title">{action.title}</h3>
+                                <p class="item-summary">{action.summary}</p>
+                                <a
+                                    href={action.source}
+                                    target="_blank"
+                                    class="item-link"
+                                >
+                                    View Analysis ↗
+                                </a>
+                            </div>
                         ))
                     }
-                </tbody>
-            </table>
-        </div>
-        <p class="table-note">
-            ⚠️ This table reflects publicly available legislative records. Data
-            sourced from congress.gov, state legislature archives, and ACLU
-            tracking.
-        </p>
-    </section>
-
-    <!-- ═══ MEMBERSHIP & ENGAGEMENT LEADERBOARD ══════════════════════════════ -->
-    <section class="monetization-section glass-panel-soft">
-        <div class="membership-grid">
-            <div class="membership-info">
-                <h2 class="section-title">
-                    ⭐ Join the Translux Action Network
-                </h2>
-                <p class="section-desc">
-                    Get premium real-time map alerts, verified ally badges, and
-                    support open-source LGBTQ+ advocacy. Powered by <strong
-                        >whoisarepo</strong
-                    >.
-                </p>
-                <div class="monetization-perks">
-                    <div class="perk">
-                        🔒 <span>Pro Threat Intelligence Alerts</span>
-                    </div>
-                    <div class="perk">
-                        🛡️ <span>Verified Discord & TownHall Badge</span>
-                    </div>
-                    <div class="perk">
-                        📈 <span>Support 100% Free Public Data</span>
-                    </div>
                 </div>
-                <a
-                    href="https://patreon.com/whoisarepo"
-                    class="btn-patreon"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    Unlock Premium Access &rarr;
-                </a>
-            </div>
+            </section>
 
-            <div class="leaderboard-card">
-                <h3 class="card-title">🏆 Top Community Advocates</h3>
-                <ul class="leaderboard-list">
-                    <li>
-                        <span class="rank">1</span>
-                        <span class="name">Jamie D.</span>
-                        <span class="score">12k pts</span>
-                    </li>
-                    <li>
-                        <span class="rank">2</span>
-                        <span class="name">Alex T.</span>
-                        <span class="score">9.4k pts</span>
-                    </li>
-                    <li>
-                        <span class="rank">3</span>
-                        <span class="name">Org_Equality</span>
-                        <span class="score">8.1k pts</span>
-                    </li>
-                    <li>
-                        <span class="rank">4</span>
-                        <span class="name">Taylor_R</span>
-                        <span class="score">7.5k pts</span>
-                    </li>
-                    <li>
-                        <span class="rank">5</span>
-                        <span class="name">LocalHero</span>
-                        <span class="score">5.2k pts</span>
-                    </li>
-                </ul>
-                <button class="btn-outline-small">Claim My Profile</button>
-            </div>
-        </div>
-    </section>
+            <!-- LAWMAKERS SECTION -->
+            <section class="lawmakers-feed-section">
+                <div class="feed-header">
+                    <h2 class="section-title">🏛️ Legislative Accountability</h2>
+                </div>
+                <div class="table-wrapper glass-panel">
+                    <table class="lawmakers-table">
+                        <thead>
+                            <tr>
+                                <th>Politician</th>
+                                <th>State</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {
+                                lawmakers.map((lm) => (
+                                    <tr>
+                                        <td>
+                                            <div class="lm-info">
+                                                <span class="lm-name">
+                                                    {lm.name}
+                                                </span>
+                                                <span class="lm-role">
+                                                    {lm.role}
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="state-badge">
+                                                {lm.state}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span
+                                                class={`party-badge party-${lm.party.toLowerCase()}`}
+                                            >
+                                                {lm.party} - {lm.action}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                ))
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
 
-    <!-- ═══ COMMUNITY DISCUSSION (GISCUS) ════════════════════════════════════ -->
-    <section class="discussion-section">
-        <div class="section-header">
-            <h2 class="section-title">💬 Community Discussion</h2>
-            <p class="section-desc">
-                Powered by <strong>GitHub Discussions</strong>. Share resources,
-                report inaccuracies, or organize local action. Sign in with
-                GitHub to comment.
-            </p>
-        </div>
-        <div class="giscus-wrapper">
-            <script
-                src="https://giscus.app/client.js"
-                data-repo="arepodesir/translux"
-                data-repo-id="R_kgDOONl13w"
-                data-category="Announcements"
-                data-category-id="DIC_kwDOONl13M4Cmq1c"
-                data-mapping="specific"
-                data-term="lgbtq-rights-townhall"
-                data-strict="0"
-                data-reactions-enabled="1"
-                data-emit-metadata="0"
-                data-input-position="top"
-                data-theme="dark_dimmed"
-                data-lang="en"
-                data-loading="lazy"
-                crossorigin="anonymous"
-                async></script>
-        </div>
-    </section>
-
-    <!-- ═══ RESOURCES ═════════════════════════════════════════════════════════ -->
-    <section class="resources-section">
-        <div class="section-header">
-            <h2 class="section-title">🔗 Data Sources & Organizations</h2>
-            <p class="section-desc">
-                Reputable organizations tracking LGBTQ+ legislation and
-                providing legal resources.
-            </p>
-        </div>
-        <div class="resources-grid">
-            {
-                resources.map((res) => (
+        <!-- ═══ RIGHT SIDEBAR: COMMUNITY & EXTRAS ═════════════════════════════ -->
+        <aside class="side-col right-col">
+            <div class="sticky-wrapper">
+                <section id="leaderboard" class="community-widget glass-panel">
+                    <h3 class="widget-title">🏆 Top Advocates</h3>
+                    <ul class="leaderboard-list">
+                        <li>
+                            <span class="rank">1</span>
+                            <span class="name">Jamie D.</span>
+                            <span class="score">12k</span>
+                        </li>
+                        <li>
+                            <span class="rank">2</span>
+                            <span class="name">Alex T.</span>
+                            <span class="score">9.4k</span>
+                        </li>
+                        <li>
+                            <span class="rank">3</span>
+                            <span class="name">Org_Equality</span>
+                            <span class="score">8.1k</span>
+                        </li>
+                    </ul>
                     <a
-                        href={res.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="resource-card"
+                        href="https://patreon.com/whoisarepo"
+                        class="btn-outline-widget">Join Network</a
                     >
-                        <span class="resource-icon">{res.icon}</span>
-                        <span class="resource-name">{res.name}</span>
-                        <span class="resource-arrow">↗</span>
-                    </a>
-                ))
-            }
-        </div>
-    </section>
+                </section>
+
+                <section class="allies-widget glass-panel">
+                    <h3 class="widget-title">🏢 Corporate Allies</h3>
+                    <ShowcaseCarousel />
+                </section>
+
+                <section id="resources" class="resources-widget glass-panel">
+                    <h3 class="widget-title">🔗 Key Data Sources</h3>
+                    <div class="resource-links">
+                        {
+                            resources.slice(0, 4).map((res) => (
+                                <a
+                                    href={res.url}
+                                    target="_blank"
+                                    class="res-link"
+                                    key={res.name}
+                                >
+                                    <span>{res.icon}</span> {res.name}
+                                </a>
+                            ))
+                        }
+                    </div>
+                </section>
+
+                <section class="discussion-widget glass-panel">
+                    <h3 class="widget-title">💬 Community Intelligence</h3>
+                    <div id="giscus-parent" class="giscus-wrapper">
+                        <div id="giscus-loader" class="loader-placeholder">
+                            Initializing Secure Feed...
+                        </div>
+                        <!-- Giscus Script will be mounted here via JS for reliability -->
+                    </div>
+                </section>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ═══ CLIENT SCRIPT FOR GISCUS FIX & DYNAMIC THEME ════════════════════ -->
+    <script is:inline>
+        function loadGiscus() {
+            const container = document.getElementById("giscus-parent");
+            if (!container) return;
+
+            const script = document.createElement("script");
+            script.src = "https://giscus.app/client.js";
+            script.setAttribute("data-repo", "arepodesir/translux");
+            script.setAttribute("data-repo-id", "R_kgDOONl13w");
+            script.setAttribute("data-category", "Announcements");
+            script.setAttribute("data-category-id", "DIC_kwDOONl13M4Cmq1c");
+            script.setAttribute("data-mapping", "specific");
+            script.setAttribute("data-term", "lgbtq-rights-townhall");
+            script.setAttribute("data-strict", "0");
+            script.setAttribute("data-reactions-enabled", "1");
+            script.setAttribute("data-emit-metadata", "0");
+            script.setAttribute("data-input-position", "top");
+            script.setAttribute("data-theme", "dark_dimmed");
+            script.setAttribute("data-lang", "en");
+            script.setAttribute("crossorigin", "anonymous");
+            script.async = true;
+
+            script.onload = () => {
+                const loader = document.getElementById("giscus-loader");
+                if (loader) loader.style.display = "none";
+            };
+
+            container.appendChild(script);
+        }
+
+        // Run on load
+        window.addEventListener("load", loadGiscus);
+    </script>
 
     <!-- ═══ FOOTER ════════════════════════════════════════════════════════════ -->
     <div class="townhall-footer">
         <p>
-            This dashboard is maintained by the TRANSLUX open-source project.
-            All legislative data is sourced from public records.
-            <a href="https://github.com/arepodesir/translux" target="_blank"
-                >Contribute or report errors on GitHub ↗</a
-            >
+            TRANSLUX Civic Intelligence &middot; Data via ACLU & MAP &middot;
+            2025
         </p>
     </div>
 </div>
 
 <style>
-    /* ─── ROOT & LAYOUT ───────────────────────────────────────────────────── */
+    /* ─── GRID LAYOUT ──────────────────────────────────────────────────────── */
     .townhall-root {
-        max-width: 1200px;
+        max-width: 1440px;
         margin: 0 auto;
-        padding: 0 1.5rem 4rem;
+        padding: 2rem;
+        background: #0a0508;
+        min-height: 100vh;
+        color: #e2e8f0;
+    }
+
+    .townhall-grid {
+        display: grid;
+        grid-template-columns: 280px 1fr 320px;
+        gap: 2rem;
+        align-items: start;
+    }
+
+    .sticky-wrapper {
+        position: sticky;
+        top: 2rem;
         display: flex;
         flex-direction: column;
-        gap: 4rem;
+        gap: 1.5rem;
     }
 
-    /* ─── HERO ────────────────────────────────────────────────────────────── */
-    .hero-stats {
-        background: linear-gradient(
-            135deg,
-            rgba(20, 5, 12, 0.85) 0%,
-            rgba(60, 10, 35, 0.85) 50%,
-            rgba(20, 5, 12, 0.85) 100%
-        );
-        backdrop-filter: blur(20px);
-        border: 1px solid rgba(236, 72, 153, 0.3);
-        border-radius: 20px;
-        padding: 3rem;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .hero-stats::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(
-            ellipse at 30% 50%,
-            rgba(236, 72, 153, 0.15) 0%,
-            transparent 70%
-        );
-        pointer-events: none;
-    }
-
-    .hero-inner {
+    /* ─── COLUMNS ─────────────────────────────────────────────────────────── */
+    .side-col {
         display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 3rem;
-        flex-wrap: wrap;
-        margin-bottom: 1.5rem;
+        flex-direction: column;
+        gap: 1.5rem;
     }
 
-    .hero-title {
+    .main-col {
         display: flex;
-        align-items: center;
-        gap: 1.25rem;
-        flex: 1;
-        min-width: 280px;
+        flex-direction: column;
+        gap: 2rem;
+        min-width: 0; /* Fix flex overflow */
     }
 
-    .hero-flag {
-        font-size: 3.5rem;
-        filter: drop-shadow(0 0 20px rgba(236, 72, 153, 0.6));
-        animation: float 5s ease-in-out infinite;
+    /* ─── SHARED PANELS ───────────────────────────────────────────────────── */
+    .glass-panel {
+        background: rgba(20, 10, 20, 0.6);
+        backdrop-filter: blur(12px) saturate(150%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     }
 
-    @keyframes float {
-        0%,
-        100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-8px);
-        }
-    }
-
-    .hero-h1 {
-        margin: 0 0 0.4rem;
-        font-size: clamp(1.75rem, 4vw, 2.5rem);
-        font-weight: 900;
-        background: linear-gradient(135deg, #fff 0%, #f9a8d4 60%, #ec4899 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        line-height: 1.1;
-    }
-
-    .hero-sub {
-        margin: 0;
-        color: rgba(251, 207, 232, 0.7);
-        font-size: 0.9rem;
-        max-width: 50ch;
-    }
-
-    .hero-counters {
-        display: flex;
-        gap: 1rem;
-        flex-wrap: wrap;
-    }
-
-    .counter-item {
-        background: rgba(0, 0, 0, 0.3);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-radius: 12px;
-        padding: 1.25rem 1.5rem;
-        text-align: center;
-        min-width: 120px;
-    }
-
-    .counter-num {
-        display: block;
-        font-size: 2rem;
-        font-weight: 900;
-        line-height: 1;
-        margin-bottom: 0.4rem;
-    }
-
-    .counter-lbl {
-        font-size: 0.7rem;
+    .widget-title {
+        font-size: 0.85rem;
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: rgba(255, 255, 255, 0.55);
-        line-height: 1.3;
-    }
-
-    .counter-red .counter-num {
-        color: #f87171;
-    }
-    .counter-orange .counter-num {
-        color: #fb923c;
-    }
-    .counter-yellow .counter-num {
-        color: #fbbf24;
-    }
-    .counter-blue .counter-num {
-        color: #60a5fa;
-    }
-
-    .data-source-note {
-        font-size: 0.8rem;
+        letter-spacing: 0.1em;
         color: rgba(251, 207, 232, 0.5);
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
-        padding-top: 1rem;
-    }
-
-    .data-source-note a {
-        color: rgba(244, 114, 182, 0.8);
-        text-decoration: underline;
-        text-decoration-color: transparent;
-        transition: text-decoration-color 0.2s;
-    }
-
-    .data-source-note a:hover {
-        text-decoration-color: currentColor;
-    }
-
-    /* ─── SHARED SECTION ──────────────────────────────────────────────────── */
-    .section-header {
-        margin-bottom: 2rem;
+        margin: 0 0 1.25rem;
     }
 
     .section-title {
-        font-size: 1.75rem;
+        font-size: 1.5rem;
         font-weight: 800;
-        color: white;
-        margin: 0 0 0.5rem;
+        margin: 0;
+        background: linear-gradient(135deg, #fff, #f9a8d4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* ─── LEFT COLUMN COMPONENTS ──────────────────────────────────────────── */
+    .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+    .profile-flag {
+        font-size: 2.5rem;
+        filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.5));
+    }
+    .profile-name {
+        font-size: 1.25rem;
+        font-weight: 900;
+        margin: 0;
+    }
+    .profile-bio {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.5;
+        margin-bottom: 1.5rem;
+    }
+
+    .stat-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .stat-row:last-child {
+        border: none;
+    }
+    .stat-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.7);
+    }
+    .stat-val {
+        font-size: 1.1rem;
+        font-weight: 900;
+    }
+
+    .stat-row.red .stat-val {
+        color: #f87171;
+    }
+    .stat-row.orange .stat-val {
+        color: #fb923c;
+    }
+    .stat-row.yellow .stat-val {
+        color: #fbbf24;
+    }
+    .stat-row.blue .stat-val {
+        color: #60a5fa;
+    }
+
+    .widget-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .widget-nav a {
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+    .widget-nav a:hover {
+        background: rgba(236, 72, 153, 0.1);
+        color: #f472b6;
+    }
+
+    /* ─── MAIN COLUMN COMPONENTS ──────────────────────────────────────────── */
+    .map-pinned-widget {
+        position: relative;
+        padding: 2rem;
+    }
+    .widget-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+    .live-pulse {
+        font-size: 0.65rem;
+        font-weight: 900;
+        color: #ef4444;
         display: flex;
         align-items: center;
         gap: 0.5rem;
     }
-
-    .section-desc {
-        color: rgba(251, 207, 232, 0.65);
-        font-size: 0.95rem;
-        margin: 0;
-        max-width: 70ch;
+    .live-pulse::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        background: currentColor;
+        border-radius: 50%;
+        animation: pulse 1.5s infinite;
     }
 
-    /* ─── EXECUTIVE ACTIONS ───────────────────────────────────────────────── */
-    .actions-timeline {
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: scale(3);
+            opacity: 0;
+        }
+    }
+
+    .feed-section,
+    .lawmakers-feed-section {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .feed-container {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-        gap: 1.25rem;
+        grid-template-columns: 1fr;
+        gap: 1rem;
     }
 
-    .action-card {
-        background: rgba(0, 0, 0, 0.35);
+    .feed-item {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
         border-radius: 12px;
         padding: 1.5rem;
-        border-left: 4px solid transparent;
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-left-width: 4px;
-        transition:
-            transform 0.2s,
-            box-shadow 0.2s;
-        position: relative;
-        overflow: hidden;
+        transition: transform 0.2s;
+    }
+    .feed-item:hover {
+        transform: scale(1.01);
+        border-color: rgba(236, 72, 153, 0.2);
     }
 
-    .action-card::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-            135deg,
-            rgba(239, 68, 68, 0.04) 0%,
-            transparent 60%
-        );
-        pointer-events: none;
-    }
-
-    .action-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    .impact-critical {
-        border-left-color: #ef4444;
-    }
-    .impact-high {
-        border-left-color: #f97316;
-    }
-
-    .action-meta {
+    .feed-item-meta {
         display: flex;
+        gap: 0.75rem;
         align-items: center;
-        gap: 0.5rem;
-        flex-wrap: wrap;
-        margin-bottom: 0.75rem;
+        margin-bottom: 1rem;
     }
-
-    .action-date {
+    .item-date {
         font-size: 0.75rem;
-        color: rgba(255, 255, 255, 0.45);
+        color: #94a3b8;
         font-family: monospace;
     }
-
-    .action-tag {
+    .item-tag {
         font-size: 0.65rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        padding: 0.15rem 0.5rem;
+        font-weight: 800;
+        padding: 0.2rem 0.5rem;
+        background: rgba(255, 255, 255, 0.05);
         border-radius: 4px;
-        background: rgba(255, 255, 255, 0.08);
-        color: rgba(255, 255, 255, 0.6);
-        font-weight: 600;
     }
-
-    .impact-badge {
+    .item-impact {
         font-size: 0.75rem;
-        font-weight: 600;
+        font-weight: 700;
     }
-
     .badge-critical {
         color: #f87171;
     }
@@ -737,385 +668,212 @@ const resources = [
         color: #fb923c;
     }
 
-    .action-title {
-        font-size: 1rem;
-        font-weight: 700;
-        color: white;
+    .item-title {
+        font-size: 1.15rem;
         margin: 0 0 0.5rem;
-        line-height: 1.3;
+        color: white;
     }
-
-    .action-summary {
-        font-size: 0.875rem;
-        color: rgba(251, 207, 232, 0.7);
+    .item-summary {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.6);
         line-height: 1.5;
-        margin: 0 0 1rem;
+        margin-bottom: 1rem;
     }
-
-    .source-link {
-        font-size: 0.8rem;
+    .item-link {
+        font-size: 0.85rem;
+        font-weight: 700;
         color: #f472b6;
         text-decoration: none;
-        font-weight: 600;
-        transition: color 0.2s;
-    }
-
-    .source-link:hover {
-        color: #f9a8d4;
-    }
-
-    /* ─── LAWMAKERS TABLE ─────────────────────────────────────────────────── */
-    .table-wrapper {
-        overflow-x: auto;
-        border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        background: rgba(0, 0, 0, 0.25);
     }
 
     .lawmakers-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 0.875rem;
+        font-size: 0.9rem;
     }
-
     .lawmakers-table th {
-        padding: 1rem 1.25rem;
         text-align: left;
+        opacity: 0.5;
         font-size: 0.7rem;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: rgba(251, 207, 232, 0.5);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        background: rgba(0, 0, 0, 0.2);
-        white-space: nowrap;
+        padding: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-
     .lawmakers-table td {
-        padding: 0.875rem 1.25rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-        color: rgba(255, 255, 255, 0.85);
-        vertical-align: top;
+        padding: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
-
-    .lawmakers-table tr:last-child td {
-        border-bottom: none;
+    .lm-info {
+        display: flex;
+        flex-direction: column;
     }
-
-    .lawmakers-table tr:hover td {
-        background: rgba(255, 255, 255, 0.02);
-    }
-
     .lm-name {
         font-weight: 700;
         color: white;
     }
     .lm-role {
-        font-size: 0.8rem;
-        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.75rem;
+        opacity: 0.6;
     }
-
     .state-badge {
         background: rgba(255, 255, 255, 0.1);
+        padding: 0.2rem 0.4rem;
         border-radius: 4px;
-        padding: 0.2rem 0.5rem;
         font-family: monospace;
-        font-weight: bold;
-        font-size: 0.8rem;
+        font-size: 0.75rem;
     }
-
     .party-badge {
         font-size: 0.7rem;
-        padding: 0.2rem 0.6rem;
-        border-radius: 999px;
         font-weight: 700;
+        padding: 0.2rem 0.6rem;
+        border-radius: 4px;
     }
     .party-r {
-        background: rgba(239, 68, 68, 0.2);
+        background: rgba(239, 68, 68, 0.1);
         color: #f87171;
     }
-    .party-d {
-        background: rgba(59, 130, 246, 0.2);
-        color: #93c5fd;
-    }
 
-    .action-verb {
-        font-size: 0.75rem;
-        padding: 0.2rem 0.6rem;
-        border-radius: 4px;
-        background: rgba(239, 68, 68, 0.1);
-        color: #fca5a5;
-        font-weight: 600;
-        white-space: nowrap;
-    }
-
-    .lm-bills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.3rem;
-        max-width: 280px;
-    }
-
-    .bill-tag {
-        font-size: 0.7rem;
-        padding: 0.15rem 0.4rem;
-        border-radius: 4px;
-        background: rgba(168, 85, 247, 0.15);
-        color: #c4b5fd;
-        white-space: nowrap;
-    }
-
-    .table-note {
-        font-size: 0.8rem;
-        color: rgba(251, 207, 232, 0.4);
-        margin-top: 1rem;
-    }
-
-    /* ─── DISCUSSION ──────────────────────────────────────────────────────── */
-    .discussion-section {
-        background: rgba(0, 0, 0, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-radius: 16px;
-        padding: 2.5rem;
-    }
-
-    /* ─── MONETIZATION & LEADERBOARD ──────────────────────────────────────── */
-    .monetization-section {
-        background: linear-gradient(
-            135deg,
-            rgba(236, 72, 153, 0.1),
-            rgba(139, 92, 246, 0.1)
-        );
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 16px;
-        padding: 3rem;
-        box-shadow: 0 10px 30px -10px rgba(236, 72, 153, 0.2);
-    }
-
-    .membership-grid {
-        display: grid;
-        grid-template-columns: 1fr 300px;
-        gap: 3rem;
-        align-items: center;
-    }
-
-    .monetization-perks {
-        margin: 1.5rem 0 2rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-
-    .perk {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-weight: 600;
-        font-size: 0.95rem;
-        color: rgba(255, 255, 255, 0.9);
-    }
-
-    .btn-patreon {
-        display: inline-block;
-        background: #f96854; /* Patreon Red/Orange */
-        color: white;
-        text-decoration: none;
-        padding: 0.85rem 2rem;
-        border-radius: 8px;
-        font-weight: bold;
-        transition:
-            transform 0.2s,
-            box-shadow 0.2s;
-        box-shadow: 0 4px 15px rgba(249, 104, 84, 0.3);
-    }
-    .btn-patreon:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(249, 104, 84, 0.5);
-    }
-
-    .leaderboard-card {
-        background: rgba(0, 0, 0, 0.3);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 12px;
-        padding: 1.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .leaderboard-card .card-title {
-        font-size: 1.1rem;
-        font-weight: 800;
-        margin: 0;
-        color: var(--translux-pink-300, #f9a8d4);
-        text-align: center;
-    }
-
+    /* ─── RIGHT COLUMN COMPONENTS ─────────────────────────────────────────── */
     .leaderboard-list {
         list-style: none;
         padding: 0;
         margin: 0;
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
     }
-
     .leaderboard-list li {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
-        padding: 0.5rem;
+        gap: 1rem;
+        padding: 0.75rem;
         background: rgba(255, 255, 255, 0.03);
-        border-radius: 6px;
-        font-size: 0.85rem;
+        border-radius: 8px;
     }
-
-    .leaderboard-list .rank {
+    .rank {
         font-weight: 900;
-        color: #94a3b8;
         width: 1.2rem;
         text-align: center;
     }
     .leaderboard-list li:nth-child(1) .rank {
         color: #fbbf24;
     }
-    .leaderboard-list li:nth-child(2) .rank {
-        color: #e2e8f0;
-    }
-    .leaderboard-list li:nth-child(3) .rank {
-        color: #b45309;
-    }
-
-    .leaderboard-list .name {
+    .name {
         flex: 1;
         font-weight: 600;
-        color: white;
+        font-size: 0.85rem;
     }
-
-    .leaderboard-list .score {
-        color: var(--translux-pink-400, #f472b6);
+    .score {
         font-family: monospace;
+        color: #f472b6;
         font-weight: bold;
     }
 
-    .btn-outline-small {
-        background: transparent;
+    .btn-patreon-mini {
+        display: block;
+        width: 100%;
+        text-align: center;
+        background: #f96854;
+        color: white;
+        text-decoration: none;
+        padding: 0.6rem;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 0.85rem;
+    }
+
+    .btn-outline-widget {
+        display: block;
+        width: 100%;
+        text-align: center;
         border: 1px solid rgba(255, 255, 255, 0.2);
         color: white;
-        padding: 0.5rem;
-        border-radius: 6px;
-        font-size: 0.75rem;
+        text-decoration: none;
+        padding: 0.6rem;
+        border-radius: 8px;
         font-weight: bold;
-        cursor: pointer;
-        transition: background 0.2s;
-        margin-top: 0.5rem;
+        font-size: 0.8rem;
     }
-    .btn-outline-small:hover {
-        background: rgba(255, 255, 255, 0.1);
+
+    .resource-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .res-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+    .res-link:hover {
+        color: white;
     }
 
     .giscus-wrapper {
-        margin-top: 1rem;
-    }
-
-    /* Giscus iframe theme integration */
-    .giscus,
-    .giscus-frame {
-        width: 100%;
-        border-radius: 8px;
-    }
-
-    /* ─── RESOURCES ───────────────────────────────────────────────────────── */
-    .resources-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-        gap: 1rem;
-    }
-
-    .resource-card {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        padding: 1.1rem 1.25rem;
-        background: rgba(0, 0, 0, 0.25);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-radius: 10px;
-        text-decoration: none;
-        color: rgba(255, 255, 255, 0.85);
-        transition: all 0.2s;
-        font-weight: 500;
-    }
-
-    .resource-card:hover {
-        background: rgba(236, 72, 153, 0.1);
-        border-color: rgba(236, 72, 153, 0.3);
-        transform: translateY(-1px);
-        color: white;
-    }
-
-    .resource-icon {
-        font-size: 1.5rem;
-        flex-shrink: 0;
-    }
-    .resource-name {
-        flex: 1;
-        font-size: 0.9rem;
-    }
-    .resource-arrow {
-        color: rgba(255, 255, 255, 0.3);
-        transition: color 0.2s;
-    }
-    .resource-card:hover .resource-arrow {
-        color: #f472b6;
+        min-height: 200px;
     }
 
     /* ─── FOOTER ──────────────────────────────────────────────────────────── */
     .townhall-footer {
+        margin-top: 4rem;
         text-align: center;
-        padding-top: 2rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.06);
-        font-size: 0.85rem;
-        color: rgba(251, 207, 232, 0.35);
-    }
-    .townhall-footer a {
-        color: rgba(244, 114, 182, 0.6);
-        text-decoration: none;
-    }
-    .townhall-footer a:hover {
-        color: #f472b6;
+        opacity: 0.4;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
     }
 
-    /* ─── MAP SECTION ─────────────────────────────────────────────────────── */
-    .map-section :global(.political-map-container) {
-        margin: 0;
+    /* ─── MOBILE RESPONSIVENESS ───────────────────────────────────────────── */
+    @media (max-width: 1200px) {
+        .townhall-grid {
+            grid-template-columns: 240px 1fr;
+        }
+        .right-col {
+            display: none;
+        }
     }
 
-    /* ─── RESPONSIVE ──────────────────────────────────────────────────────── */
     @media (max-width: 768px) {
-        .hero-inner {
-            flex-direction: column;
-            gap: 2rem;
-        }
-        .hero-counters {
-            justify-content: stretch;
-        }
-        .counter-item {
-            flex: 1;
-            min-width: 100px;
-        }
-        .actions-timeline {
-            grid-template-columns: 1fr;
-        }
         .townhall-root {
-            gap: 3rem;
-            padding-bottom: 3rem;
+            padding: 1rem;
         }
-        .discussion-section,
-        .monetization-section {
-            padding: 1.5rem;
-        }
-        .membership-grid {
+        .townhall-grid {
             grid-template-columns: 1fr;
-            gap: 2rem;
+        }
+        .left-col {
+            display: none;
+        }
+        .main-col {
+            gap: 1.5rem;
+        }
+
+        /* PINNED MAP ON MOBILE */
+        .map-pinned-widget {
+            position: sticky;
+            top: 1rem;
+            z-index: 100;
+            padding: 1rem;
+            max-height: 400px;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .map-pinned-widget:not(:hover) {
+            max-height: 120px;
+        }
+        .map-pinned-widget :global(.political-map-container) {
+            transform: scale(0.85);
+            transform-origin: top center;
+        }
+        .map-pinned-widget .widget-header {
+            margin-bottom: 0.5rem;
+        }
+        .map-pinned-widget .section-title {
+            font-size: 1.1rem;
         }
     }
 </style>

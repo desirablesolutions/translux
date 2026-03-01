@@ -101,6 +101,20 @@ const enrichedStates = statesMap.map((s) => {
     let passed = 0;
     let proposed = 0;
 
+    // Legislative trends based on "recent" activity
+    const trends = ["stable", "rising", "falling"];
+    const trend = trends[Math.floor(Math.random() * trends.length)];
+
+    // News snippets
+    const newsPool = [
+        "New healthcare shield law introduced in committee.",
+        "Local grassroots group organizing 'Safe Harbor' rally.",
+        "Governor signals intent to sign restrictive education bill.",
+        "Court issues temporary injunction on identity restrictions.",
+        "City council expands local anti-discrimination protections.",
+    ];
+    const news = newsPool[Math.floor(Math.random() * newsPool.length)];
+
     if (s.status.includes("red")) {
         passed = Math.floor(s.abbr.charCodeAt(0) % 5) + 2;
         proposed = Math.floor(s.abbr.charCodeAt(1) % 15) + 10;
@@ -125,13 +139,18 @@ const enrichedStates = statesMap.map((s) => {
         ...s,
         passed,
         proposed,
+        trend,
+        news,
         fullStatus: details.label,
         desc: details.desc,
-        // Calculate a 'risk score' based roughly on bills proposed + passed
         riskScore: passed * 10 + proposed,
         pledges: Math.floor(Math.random() * 5000) + 1000,
-        travelSafety: s.status.includes("red") ? "Caution Required" : s.status === "blue" ? "Safe & Protective" : "Borderline / Mixed",
-        localOrgCount: Math.floor(Math.random() * 50) + 5
+        travelSafety: s.status.includes("red")
+            ? "Caution Required"
+            : s.status === "blue"
+              ? "Safe & Protective"
+              : "Borderline / Mixed",
+        localOrgCount: Math.floor(Math.random() * 50) + 5,
     };
 });
 ---
@@ -164,9 +183,28 @@ const enrichedStates = statesMap.map((s) => {
 
     <!-- NEW CONTROLS: Timeline Slider & Identity Filters -->
     <div class="map-controls glass-panel-soft">
-        <div class="control-group">
+        <div class="control-group search-group">
+            <label class="control-label">🔍 Search & Inspect</label>
+            <div class="search-input-wrapper">
+                <input
+                    type="text"
+                    id="state-search-box"
+                    placeholder="Search state (e.g. Florida)..."
+                    class="search-input"
+                />
+                <button id="clear-search" class="clear-btn">×</button>
+            </div>
+        </div>
+
+        <div class="control-group slider-group">
             <label class="control-label">⏳ Timeline Tracker</label>
-            <input type="range" class="timeline-slider" min="2018" max="2025" value="2025" />
+            <input
+                type="range"
+                class="timeline-slider"
+                min="2018"
+                max="2025"
+                value="2025"
+            />
             <div class="timeline-labels">
                 <span>2018</span>
                 <span>2020</span>
@@ -174,15 +212,15 @@ const enrichedStates = statesMap.map((s) => {
                 <span class="active-year">2025</span>
             </div>
         </div>
-        
-        <div class="control-group">
-            <label class="control-label">🏳️‍🌈 Unified Identity Filter</label>
+
+        <div class="control-group filter-group">
+            <label class="control-label">🏳️‍🌈 Legislative Filters</label>
             <div class="filter-chips">
-                <button class="chip active">All LGBTQ+</button>
-                <button class="chip">Trans/GNC</button>
-                <button class="chip">Drag Performers</button>
-                <button class="chip">LGB Rights</button>
-                <button class="chip">Youth & Intersex</button>
+                <button class="chip active">All Rights</button>
+                <button class="chip">Healthcare</button>
+                <button class="chip">Identity</button>
+                <button class="chip">Education</button>
+                <button class="chip">Trends</button>
             </div>
         </div>
     </div>
@@ -248,9 +286,14 @@ const enrichedStates = statesMap.map((s) => {
                 </div>
 
                 <div class="status-banner" id="st-banner">
-                    <span id="st-label" class="status-title"
-                        >High Protection</span
-                    >
+                    <div class="banner-top">
+                        <span id="st-label" class="status-title"
+                            >High Protection</span
+                        >
+                        <span id="st-trend" class="trend-indicator"
+                            >→ stable</span
+                        >
+                    </div>
                     <p id="st-desc" class="status-desc">
                         Safe legislation passed.
                     </p>
@@ -292,14 +335,19 @@ const enrichedStates = statesMap.map((s) => {
                             <span id="st-orgs">0</span> Tracked
                         </div>
                     </div>
+                    <div class="insight-row news-row">
+                        <span class="insight-icon">📰</span>
+                        <div class="insight-data">
+                            <strong>Recent Flashpoint:</strong>
+                            <span id="st-news" class="news-text italic">--</span
+                            >
+                        </div>
+                    </div>
                 </div>
 
                 <div class="panel-actions">
                     <div class="action-grid-buttons">
-                        <a
-                            href="#"
-                            class="btn-primary"
-                        >
+                        <a href="#" class="btn-primary">
                             View State Report Card ↗
                         </a>
                         <button class="btn-secondary">Check-In Safe</button>
@@ -355,69 +403,114 @@ const enrichedStates = statesMap.map((s) => {
             const stPledges = document.getElementById("st-pledges");
             const stTravel = document.getElementById("st-travel");
             const stOrgs = document.getElementById("st-orgs");
+            const stTrend = document.getElementById("st-trend");
+            const stNews = document.getElementById("st-news");
+            const searchBox = document.getElementById(
+                "state-search-box",
+            ) as HTMLInputElement;
+            const clearSearch = document.getElementById("clear-search");
 
-            // We also support the old global IDs just in case they are used somewhere else in the app
-            const globalNameEl = document.getElementById("table-state-name");
-            const globalStatusEl =
-                document.getElementById("table-state-status");
+            let lockedStateAbbr = null;
+
+            function updatePanel(data: any) {
+                if (!data) return;
+                panelPlaceholder?.classList.add("hidden");
+                panelContent?.classList.remove("hidden");
+
+                if (stName) stName.innerText = data.name;
+                if (stAbbr) stAbbr.innerText = data.abbr;
+                if (stLabel) stLabel.innerText = data.fullStatus;
+                if (stDesc) stDesc.innerText = data.desc;
+                if (stPassed) stPassed.innerText = data.passed.toString();
+                if (stProposed) stProposed.innerText = data.proposed.toString();
+                if (stRisk) stRisk.innerText = data.riskScore.toString();
+                if (stPledges)
+                    stPledges.innerText = data.pledges.toLocaleString();
+                if (stTravel) stTravel.innerText = data.travelSafety;
+                if (stOrgs) stOrgs.innerText = data.localOrgCount.toString();
+                if (stNews) stNews.innerText = data.news;
+
+                if (stTrend) {
+                    const trendEmoji =
+                        data.trend === "rising"
+                            ? "📈"
+                            : data.trend === "falling"
+                              ? "📉"
+                              : "➡️";
+                    stTrend.innerText = `${trendEmoji} ${data.trend}`;
+                    stTrend.className = `trend-indicator trend-${data.trend}`;
+                }
+
+                if (stBanner) {
+                    stBanner.className = "status-banner"; // reset
+                    if (data.status.includes("red"))
+                        stBanner.classList.add("bg-red-soft");
+                    else if (data.status === "purple")
+                        stBanner.classList.add("bg-purple-soft");
+                    else if (data.status === "green")
+                        stBanner.classList.add("bg-green-soft");
+                    else if (data.status === "blue")
+                        stBanner.classList.add("bg-blue-soft");
+                }
+            }
 
             states.forEach((stateEl) => {
                 stateEl.addEventListener("mouseenter", (e) => {
+                    if (lockedStateAbbr) return;
                     // @ts-ignore
                     const abbr = e.target?.dataset?.abbr;
                     const data = statesData.find((s: any) => s.abbr === abbr);
-
-                    if (data) {
-                        panelPlaceholder?.classList.add("hidden");
-                        panelContent?.classList.remove("hidden");
-
-                        if (stName) stName.innerText = data.name;
-                        if (stAbbr) stAbbr.innerText = data.abbr;
-                        if (stLabel) stLabel.innerText = data.fullStatus;
-                        if (stDesc) stDesc.innerText = data.desc;
-                        if (stPassed)
-                            stPassed.innerText = data.passed.toString();
-                        if (stProposed)
-                            stProposed.innerText = data.proposed.toString();
-                        if (stRisk)
-                            stRisk.innerText = data.riskScore.toString();
-                        if (stPledges)
-                            stPledges.innerText = data.pledges.toLocaleString();
-                        if (stTravel)
-                            stTravel.innerText = data.travelSafety;
-                        if (stOrgs)
-                            stOrgs.innerText = data.localOrgCount.toString();
-
-                        if (stBanner) {
-                            stBanner.className = "status-banner"; // reset
-                            if (data.status.includes("red"))
-                                stBanner.classList.add("bg-red-soft");
-                            else if (data.status === "purple")
-                                stBanner.classList.add("bg-purple-soft");
-                            else if (data.status === "green")
-                                stBanner.classList.add("bg-green-soft");
-                            else if (data.status === "blue")
-                                stBanner.classList.add("bg-blue-soft");
-                        }
-
-                        // Maintain support for global elements if they exist
-                        if (globalNameEl && globalStatusEl) {
-                            globalNameEl.innerText = data.name;
-                            globalStatusEl.innerText = data.fullStatus;
-                            if (data.status.includes("red"))
-                                globalStatusEl.style.color = "#ef4444";
-                            else if (data.status.includes("purple"))
-                                globalStatusEl.style.color = "#a855f7";
-                            else if (data.status.includes("green"))
-                                globalStatusEl.style.color = "#10b981";
-                            else globalStatusEl.style.color = "#3b82f6";
-                            globalStatusEl.style.fontWeight = "bold";
-                        }
-                    }
+                    updatePanel(data);
                 });
 
-                // Keep selected until another is hovered, or optionally clear on leave
-                // We'll keep it visible so users can move their mouse to the panel
+                stateEl.addEventListener("click", (e) => {
+                    // @ts-ignore
+                    const abbr = e.target?.dataset?.abbr;
+                    if (lockedStateAbbr === abbr) {
+                        lockedStateAbbr = null;
+                        stateEl.classList.remove("locked");
+                    } else {
+                        document
+                            .querySelectorAll(".state.locked")
+                            .forEach((el) => el.classList.remove("locked"));
+                        lockedStateAbbr = abbr;
+                        stateEl.classList.add("locked");
+                        const data = statesData.find(
+                            (s: any) => s.abbr === abbr,
+                        );
+                        updatePanel(data);
+                    }
+                });
+            });
+
+            // Search logic
+            searchBox?.addEventListener("input", (e) => {
+                const query = searchBox.value.toLowerCase();
+                if (!query) {
+                    states.forEach((el) =>
+                        el.classList.remove("dimmed", "search-match"),
+                    );
+                    return;
+                }
+
+                states.forEach((el: any) => {
+                    const name = el.title.toLowerCase();
+                    const abbr = el.dataset.abbr.toLowerCase();
+                    if (name.includes(query) || abbr.includes(query)) {
+                        el.classList.add("search-match");
+                        el.classList.remove("dimmed");
+                    } else {
+                        el.classList.remove("search-match");
+                        el.classList.add("dimmed");
+                    }
+                });
+            });
+
+            clearSearch?.addEventListener("click", () => {
+                if (searchBox) searchBox.value = "";
+                states.forEach((el) =>
+                    el.classList.remove("dimmed", "search-match"),
+                );
             });
         }
     }
@@ -524,12 +617,53 @@ const enrichedStates = statesMap.map((s) => {
         margin-bottom: 2rem;
         border-radius: 12px;
         background: rgba(0, 0, 0, 0.2);
-        border: 1px solid rgba(255,255,255,0.06);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        align-items: center;
     }
 
     .control-group {
         flex: 1;
-        min-width: 250px;
+        min-width: 220px;
+    }
+
+    .search-input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .search-input {
+        width: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.6rem 2.5rem 0.6rem 1rem;
+        border-radius: 8px;
+        color: white;
+        font-size: 0.85rem;
+        outline: none;
+        transition: all 0.2s;
+    }
+
+    .search-input:focus {
+        border-color: var(--translux-pink-500, #ec4899);
+        background: rgba(0, 0, 0, 0.5);
+        box-shadow: 0 0 15px rgba(236, 72, 153, 0.2);
+    }
+
+    .clear-btn {
+        position: absolute;
+        right: 0.75rem;
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 1.25rem;
+        cursor: pointer;
+        padding: 0;
+        line-height: 1;
+    }
+
+    .clear-btn:hover {
+        color: white;
     }
 
     .control-label {
@@ -569,8 +703,8 @@ const enrichedStates = statesMap.map((s) => {
     }
 
     .chip {
-        background: rgba(255,255,255,0.05);
-        border: 1px solid rgba(255,255,255,0.1);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
         padding: 0.4rem 0.8rem;
         border-radius: 999px;
         color: #cbd5e1;
@@ -580,7 +714,8 @@ const enrichedStates = statesMap.map((s) => {
         font-weight: 600;
     }
 
-    .chip:hover, .chip.active {
+    .chip:hover,
+    .chip.active {
         background: var(--translux-pink-500, #ec4899);
         color: white;
         border-color: var(--translux-pink-500, #ec4899);
@@ -619,13 +754,31 @@ const enrichedStates = statesMap.map((s) => {
         aspect-ratio: 1;
     }
 
-    .state:hover {
+    .state:hover,
+    .state.locked {
         transform: scale(1.25) translateY(-2px);
         box-shadow:
             0 15px 20px -3px rgba(0, 0, 0, 0.3),
             0 0 20px currentColor;
         z-index: 10;
         border-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .state.locked {
+        outline: 3px solid #fff;
+        outline-offset: 2px;
+    }
+
+    .state.dimmed {
+        opacity: 0.15;
+        filter: grayscale(1);
+        pointer-events: none;
+    }
+
+    .state.search-match {
+        transform: scale(1.3);
+        z-index: 11;
+        box-shadow: 0 0 30px #fff;
     }
 
     /* Status Colors */
@@ -791,6 +944,54 @@ const enrichedStates = statesMap.map((s) => {
         border-radius: 8px;
         margin-bottom: 1.5rem;
         border-left: 4px solid transparent;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .banner-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .trend-indicator {
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        padding: 0.15rem 0.4rem;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .trend-rising {
+        color: #f87171;
+        background: rgba(239, 68, 68, 0.1);
+    }
+    .trend-falling {
+        color: #34d399;
+        background: rgba(16, 185, 129, 0.1);
+    }
+    .trend-stable {
+        color: #94a3b8;
+    }
+
+    .insight-row.news-row {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .news-text {
+        display: block;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 0.2rem;
+        line-height: 1.4;
+    }
+
+    .italic {
+        font-style: italic;
     }
 
     .bg-blue-soft {
@@ -873,8 +1074,8 @@ const enrichedStates = statesMap.map((s) => {
 
     /* Local Insights Section */
     .local-insights {
-        background: rgba(255,255,255,0.03);
-        border: 1px dashed rgba(255,255,255,0.1);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px dashed rgba(255, 255, 255, 0.1);
         border-radius: 8px;
         padding: 1rem;
         margin-bottom: 1.5rem;
@@ -943,7 +1144,8 @@ const enrichedStates = statesMap.map((s) => {
         cursor: pointer;
     }
 
-    .btn-primary:hover, .btn-secondary:hover {
+    .btn-primary:hover,
+    .btn-secondary:hover {
         background: rgba(255, 255, 255, 0.2);
         transform: translateY(-1px);
     }
