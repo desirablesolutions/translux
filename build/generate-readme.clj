@@ -7,7 +7,7 @@
 (def docs-dir (io/file root-dir "docs"))
 (def output-file (io/file root-dir "README.md"))
 
-(def sections ["HEADER" "MISSION" "FEATURES" "INSTALLATION" "USAGE" "ARCHITECTURE" "SUPPORT" "CONTRIBUTING" "RESOURCES" "LICENSE"])
+(def sections ["HEADER" "MISSION" "FEATURES" "INSTALLATION" "USAGE" "ARCHITECTURE" "SUPPORT" "CONTRIBUTING"  "LICENSE"])
 
 (defn read-section [name]
   (let [f (io/file docs-dir (str name ".md"))]
@@ -29,6 +29,7 @@
     (spit output-file final-content)
     (println "✅ README.md generated successfully.")
     (println "📍 ID:   " id)
+    (println "📍 TIMESTAMP:   " (.toString (java.util.Date.)))
     (println "📍 HASH: " hash-val)))
 
 (if (.exists docs-dir)

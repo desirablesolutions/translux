@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "sync": "./scripts/sync.bb",
+    "generate:readme": "bb ./build/generate-readme.clj",
     "build": "bun build ./core/index.ts --outdir ./core/dist",
     "test": "bun test"
   },

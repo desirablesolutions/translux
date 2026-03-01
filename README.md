@@ -1,5 +1,7 @@
-<!-- ID: 5810eae6-452f-4f97-b649-8172ed4fbd2f -->
-<!-- HASH: f733ba85 -->
+<!-- ID: 2bc1ebfc-e0b7-4c40-9b69-c91108f798ad -->
+<!-- HASH: 7066900c -->
+
+<!-- TIMESTAMP: Sun Mar 01 18:12:14 EST 2026 -->
 
 <div align="center">
   <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Transgender_Pride_flag.svg" alt="Trans Pride Flag" width="640" style="border-radius: 4px; margin-bottom: 20px;" />
@@ -14,18 +16,19 @@
   [![Support via Ko-fi](https://img.shields.io/badge/Support-Ko--fi-ff5e5b.svg)](https://ko-fi.com/whoisarepo)
 </div>
 
----
 
-## 🏳️‍⚧️ Mission & The Solidarity Metadata Project
-
-Translux is more than a UI library; it is a **statement and a movement**. By adopting this theme, you instantly make your site exponentially more beautiful and responsive with minimal effort, while participating in the **Solidarity Metadata Project**. 
-
-We dynamically tie metadata from sites using Translux to the [Trans Legislation Tracker](https://translegislation.com/) via embedded `<meta>` tags and our optional components. This brings direct, passive awareness to harmful municipal and state-level legislation (putting areas like Kansas on blast). Every time a user interacts with your gorgeous, glassy interface, they implicitly stand behind human rights.
 
 ### 💖 Why Translux?
 1. **Instant Premium Aesthetics:** We adhere strictly to Mozilla Web and Apple Glass UI best practices. Dropshadows, backdrop-filters, and transitions are calculated to perfection. It makes your site look fundamentally *better* and *more expensive*.
 2. **Effortless Solidarity:** You don't have to be a company or political entity to show support. Rendering the subtle `PoliticalMap` component or adding our signature Trans Flag avatar in the footer indicates your site is a safe, inclusive space.
 
+---
+
+## 🏳️‍⚧️ Mission
+
+Translux is more than a UI library; it is a **statement and a movement**. By adopting this theme, you instantly make your site exponentially more beautiful and responsive with minimal effort, while participating in the **Solidarity Metadata Project**. 
+
+We dynamically tie metadata from sites using Translux to the [Trans Legislation Tracker](https://translegislation.com/) via embedded `<meta>` tags and our optional components. This brings direct, passive awareness to harmful municipal and state-level legislation (putting areas like Kansas on blast). Every time a user interacts with your gorgeous, glassy interface, they implicitly stand behind human rights.
 
 ---
 
@@ -36,7 +39,6 @@ We dynamically tie metadata from sites using Translux to the [Trans Legislation 
 - 🗺️ **Trans Politics Tracker**: A pixelated, interactive US map shaped specifically to track political environments intuitively.
 - ⚙️ **FSM Driven Structure**: Built not on chaos, but on a rigid Finite State Machine modeling true `IDLE`, `OBSERVED`, `ENGAGED`, and `INTERACTING` DOM states.
 - 🧑‍💻 **Human Made**: Zero generative LLM transformations without explicit human oversight and architectural approval.
-
 
 ---
 
@@ -52,10 +54,9 @@ bun add translux
 yarn add translux
 ```
 
-
 ---
 
-## 💻 Usage & Code Examples
+## 💻 Usage
 
 Translux acts as a state manager and styling injection overlay.
 
@@ -122,12 +123,12 @@ import { PoliticalMap, SolidarityFooter } from 'translux/web/components';
   
   <SolidarityFooter />
 </Layout>
-```
 
+```
 
 ---
 
-## 🏛️ Architecture & Blueprint
+## 🏛️ Architecture
 
 TRANSLUX is built upon a formal **IEEE-830 Specification Blueprint**. Code and logic are explicitly verified against the specification folder using our build scripts.
 
@@ -136,16 +137,14 @@ TRANSLUX is built upon a formal **IEEE-830 Specification Blueprint**. Code and l
 - 📝 **[Changelog](CHANGELOG.md)**
 - 🛣️ **[Roadmap for v1.x](ROADMAP.md)**
 
-
 ---
 
-## 🤝 Support & Funding
+## 🤝 Support
 
 If you believe in this project, support my work so I can continue to maintain it independently! I am Arepo Desir: a polymath, black trans-woman software engineer focusing on non-profit service.
 
 - **[Support on Patreon (whoisarepo)](https://patreon.com/whoisarepo)**
 - **[Support on Ko-fi (whoisarepo)](https://ko-fi.com/whoisarepo)**
-
 
 ---
 
@@ -156,25 +155,14 @@ We rely heavily on human intelligence and reasoning. Before writing any code or 
 - **[Read the Contributing Guide](CONTRIBUTING.md)**
 - **[Read the Security Policy](SECURITY.md)**
 
-
----
-
-## 📚 Bibliography & Resources
-
-The following sources directly inform the design constraints and solidarity mission of this project.
-Full machine-readable citations are in **[BIBLIOGRAPHY.bib](BIBLIOGRAPHY.bib)**.
-
-- [Human Interface Guidelines: Materials](https://developer.apple.com/design/human-interface-guidelines/foundations/materials/) *Apple Inc..* — _Accessed: 2026-03-01_
-- [MDN Web Docs: CSS backdrop-filter](https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter) *Mozilla Contributors.* — _Accessed: 2026-03-01_
-- [Trans Legislation Tracker](https://translegislation.com/) *Various Contributors.* — _Inspiration for the PoliticalMap component_
-
-
 ---
 
 ## 📜 License
 
-This project is under the AGPL-3.0 License. See `LICENSE` for more information.
+> This project is under the AGPL-3.0 License. 
+
+> _See `LICENSE` for more information._
 
 <div align="center">
-  <sub>Made with ❤️ by [AREPO DESIR](https://github.com/whoisarepo)</sub>
+  <sub>Made with ❤️ by <a href="https://github.com/arepodesir">AREPO DESIR</a></sub>
 </div>

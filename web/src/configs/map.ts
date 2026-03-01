@@ -61,4 +61,4 @@ export const statesMap = [
   { abbr: "RI", name: "Rhode Island", status: "blue", col: 11, row: 3 },
 
   { abbr: "ME", name: "Maine", status: "blue", col: 12, row: 1 },
-];
+]
