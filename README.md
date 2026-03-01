@@ -1,5 +1,5 @@
-<!-- ID: 5ef52063-e173-483b-ac67-056273a08e90 -->
-<!-- HASH: 368dbd0a -->
+<!-- ID: 5810eae6-452f-4f97-b649-8172ed4fbd2f -->
+<!-- HASH: f733ba85 -->
 
 <div align="center">
   <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Transgender_Pride_flag.svg" alt="Trans Pride Flag" width="640" style="border-radius: 4px; margin-bottom: 20px;" />
@@ -26,6 +26,7 @@ We dynamically tie metadata from sites using Translux to the [Trans Legislation 
 1. **Instant Premium Aesthetics:** We adhere strictly to Mozilla Web and Apple Glass UI best practices. Dropshadows, backdrop-filters, and transitions are calculated to perfection. It makes your site look fundamentally *better* and *more expensive*.
 2. **Effortless Solidarity:** You don't have to be a company or political entity to show support. Rendering the subtle `PoliticalMap` component or adding our signature Trans Flag avatar in the footer indicates your site is a safe, inclusive space.
 
+
 ---
 
 ## 🚀 Features
@@ -35,6 +36,7 @@ We dynamically tie metadata from sites using Translux to the [Trans Legislation 
 - 🗺️ **Trans Politics Tracker**: A pixelated, interactive US map shaped specifically to track political environments intuitively.
 - ⚙️ **FSM Driven Structure**: Built not on chaos, but on a rigid Finite State Machine modeling true `IDLE`, `OBSERVED`, `ENGAGED`, and `INTERACTING` DOM states.
 - 🧑‍💻 **Human Made**: Zero generative LLM transformations without explicit human oversight and architectural approval.
+
 
 ---
 
@@ -49,6 +51,7 @@ bun add translux
 # or 
 yarn add translux
 ```
+
 
 ---
 
@@ -121,6 +124,7 @@ import { PoliticalMap, SolidarityFooter } from 'translux/web/components';
 </Layout>
 ```
 
+
 ---
 
 ## 🏛️ Architecture & Blueprint
@@ -132,6 +136,7 @@ TRANSLUX is built upon a formal **IEEE-830 Specification Blueprint**. Code and l
 - 📝 **[Changelog](CHANGELOG.md)**
 - 🛣️ **[Roadmap for v1.x](ROADMAP.md)**
 
+
 ---
 
 ## 🤝 Support & Funding
@@ -141,6 +146,7 @@ If you believe in this project, support my work so I can continue to maintain it
 - **[Support on Patreon (whoisarepo)](https://patreon.com/whoisarepo)**
 - **[Support on Ko-fi (whoisarepo)](https://ko-fi.com/whoisarepo)**
 
+
 ---
 
 ## 🛠️ Contributing
@@ -149,6 +155,7 @@ We rely heavily on human intelligence and reasoning. Before writing any code or 
 
 - **[Read the Contributing Guide](CONTRIBUTING.md)**
 - **[Read the Security Policy](SECURITY.md)**
+
 
 ---
 
@@ -161,12 +168,13 @@ Full machine-readable citations are in **[BIBLIOGRAPHY.bib](BIBLIOGRAPHY.bib)**.
 - [MDN Web Docs: CSS backdrop-filter](https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter) *Mozilla Contributors.* — _Accessed: 2026-03-01_
 - [Trans Legislation Tracker](https://translegislation.com/) *Various Contributors.* — _Inspiration for the PoliticalMap component_
 
+
 ---
 
 ## 📜 License
 
-Distributed under the AGPL-3.0 License. See `LICENSE` for more information.
+This project is under the AGPL-3.0 License. See `LICENSE` for more information.
 
 <div align="center">
-  <sub>Built with ❤️ and solidarity by Arepo Desir @whoisarepo.</sub>
+  <sub>Made with ❤️ by [AREPO DESIR](https://github.com/whoisarepo)</sub>
 </div>

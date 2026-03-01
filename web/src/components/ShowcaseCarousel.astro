@@ -29,8 +29,9 @@
     <div class="carousel-nav" id="carousel-nav">
         <button class="nav-pill active" data-slide="0">E-commerce Card</button>
         <button class="nav-pill" data-slide="1">Blog Post</button>
-        <button class="nav-pill" data-slide="2">Dashboard Widget</button>
+        <button class="nav-pill" data-slide="2">Dashboard</button>
         <button class="nav-pill" data-slide="3">Auth Modal</button>
+        <button class="nav-pill" data-slide="4">Editorial Layout</button>
     </div>
 
     <!-- Slides -->
@@ -178,6 +179,61 @@
                 </div>
             </div>
         </div>
+
+        <!-- Slide 4: Editorial Layout (NYT Style) -->
+        <div class="slide" data-slide="4">
+            <div class="slide-inner">
+                <div class="mock-bg editor-bg">
+                    <div class="mock-card editorial-card" id="editorial-card">
+                        <div class="editor-header">
+                            <h2>The Global Chronicle</h2>
+                            <p>Democracy Dies in Darkness • Monday, March 1</p>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-main-story">
+                                <h1>
+                                    Glass Interfaces Found to Protect Human
+                                    Rights Data
+                                </h1>
+                                <p class="byline">By Architect Desir</p>
+                                <p class="lead">
+                                    In a stunning architectural pivot, engineers
+                                    have merged high-fidelity optical illusions
+                                    with privacy advocacy...
+                                </p>
+                                <div class="mock-image"></div>
+                            </div>
+                            <div class="editor-side-stories">
+                                <article>
+                                    <h4>Supreme Court Rules on Opacity</h4>
+                                    <p>
+                                        The 9-0 decision ensures
+                                        backdrop-filters are considered free
+                                        speech.
+                                    </p>
+                                </article>
+                                <article>
+                                    <h4>Markets React to Blur</h4>
+                                    <p>
+                                        Tech stocks surged 4% after the
+                                        pink-mode standard was announced
+                                        globally.
+                                    </p>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-code-block">
+                    <pre><code>{`.editorial-surface {
+  /* TRANSLUX Applied */
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}`}</code></pre>
+                </div>
+            </div>
+        </div>
     </div><!-- end slides-track -->
 </div>
 
@@ -185,7 +241,7 @@
     // Toggle TRANSLUX glass styles
     const toggle = document.getElementById("tlux-toggle");
     const allCards = document.querySelectorAll(
-        "#ecom-card, #blog-card, #dash-card, #auth-card",
+        "#ecom-card, #blog-card, #dash-card, #auth-card, #editorial-card",
     );
     let isOn = true;
 
@@ -404,6 +460,141 @@
         border: 1px solid #ddd;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         color: #1a1a1a;
+    }
+
+    .auth-card.tlux-off {
+        background: white;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        backdrop-filter: none;
+    }
+
+    /* ─── NYT Editorial Mock Stylings ─── */
+    .editor-bg {
+        background: linear-gradient(135deg, #1f2937 0%, #030712 100%);
+    }
+
+    .editorial-card {
+        max-width: 600px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        background: var(--glass-bg);
+        backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
+        border-radius: 8px; /* Slightly sharper edges for newspaper feel */
+        padding: 1.5rem;
+        transition: all 0.4s ease;
+        font-family: serif; /* Enforce newspaper aesthetic */
+    }
+
+    .editor-header {
+        border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        padding-bottom: 0.75rem;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+
+    .editor-header h2 {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 2rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        color: white; /* Glass text contrast */
+    }
+
+    .editor-header p {
+        font-size: 0.75rem;
+        font-style: italic;
+        margin: 0.25rem 0 0 0;
+        opacity: 0.7;
+        font-family: sans-serif;
+    }
+
+    .editor-body {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 1.5rem;
+    }
+
+    @media (max-width: 640px) {
+        .editor-body {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .editor-main-story h1 {
+        font-size: 1.4rem;
+        line-height: 1.2;
+        margin: 0 0 0.5rem 0;
+        color: white;
+    }
+
+    .byline {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        font-weight: bold;
+        opacity: 0.8;
+        font-family: sans-serif;
+        margin-bottom: 0.5rem;
+    }
+
+    .lead {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        opacity: 0.9;
+        margin-bottom: 1rem;
+    }
+
+    .mock-image {
+        width: 100%;
+        height: 120px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .editor-side-stories {
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+        padding-left: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .editor-side-stories article h4 {
+        font-size: 1rem;
+        margin: 0 0 0.25rem 0;
+        color: white;
+    }
+
+    .editor-side-stories article p {
+        font-size: 0.85rem;
+        line-height: 1.4;
+        opacity: 0.8;
+        margin: 0;
+    }
+
+    .editorial-card.tlux-off {
+        background: #fdfbf7; /* Off-white newspaper */
+        color: #111;
+        backdrop-filter: none;
+        border-color: #ddd;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .editorial-card.tlux-off .editor-header h2,
+    .editorial-card.tlux-off .editor-main-story h1,
+    .editorial-card.tlux-off .editor-side-stories article h4 {
+        color: #000;
+    }
+    .editorial-card.tlux-off .editor-side-stories {
+        border-left-color: #ccc;
+    }
+    .editorial-card.tlux-off .editor-header {
+        border-bottom-color: #000;
     }
 
     /* Code block */

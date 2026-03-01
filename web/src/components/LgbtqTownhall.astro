@@ -74,6 +74,27 @@ import { executiveActions, lawmakers, resources } from "../configs/townhall";
                         <a href="#resources">🔗 Resources</a>
                     </nav>
                 </section>
+
+                <section class="mini-poll glass-panel">
+                    <h3 class="widget-title">Community Sentiment</h3>
+                    <div class="poll-question">
+                        Should we prioritize legal defense funds or mutual aid?
+                    </div>
+                    <div class="poll-options">
+                        <button
+                            class="poll-btn"
+                            aria-label="Vote Legal Defense"
+                        >
+                            <span class="poll-bar" style="width: 65%;"></span>
+                            <span class="poll-label">Legal Defense (65%)</span>
+                        </button>
+                        <button class="poll-btn" aria-label="Vote Mutual Aid">
+                            <span class="poll-bar" style="width: 35%;"></span>
+                            <span class="poll-label">Mutual Aid (35%)</span>
+                        </button>
+                    </div>
+                    <div class="poll-meta">1,240 votes • 2h left</div>
+                </section>
             </div>
         </aside>
 
@@ -142,6 +163,81 @@ import { executiveActions, lawmakers, resources } from "../configs/townhall";
                                 >
                                     View Impact Report ↗
                                 </a>
+
+                                {action.impact === "critical" && (
+                                    <div class="threaded-reply">
+                                        <div class="thread-line" />
+                                        <div class="thread-content">
+                                            <span class="item-date">
+                                                2h ago
+                                            </span>
+                                            <p>
+                                                <strong>Update:</strong> ACLU
+                                                and Lambda Legal{" "}
+                                                <a
+                                                    href="#"
+                                                    class="mention-link"
+                                                >
+                                                    @LambdaLegal
+                                                </a>{" "}
+                                                have filed a joint injunction.
+                                                Follow{" "}
+                                                <a
+                                                    href="#"
+                                                    class="mention-link"
+                                                >
+                                                    @TransLawCenter
+                                                </a>{" "}
+                                                for live updates on the hearing.
+                                            </p>
+                                        </div>
+                                    </div>
+                                )}
+
+                                <div class="feed-item-actions">
+                                    <button
+                                        class="social-action-btn amplify-btn"
+                                        title="Amplify to network"
+                                    >
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            width="16"
+                                            height="16"
+                                            fill="currentColor"
+                                        >
+                                            <path d="M19 7a1 1 0 0 0-1-1h-8v2h7v5h-3l3.969 5L22 13h-3V7zM5 17a1 1 0 0 0 1 1h8v-2H7v-5h3L6.031 6 2 11h3v6z" />
+                                        </svg>
+                                        Amplify
+                                    </button>
+                                    <button
+                                        class="social-action-btn bookmark-btn"
+                                        title="Save for later"
+                                    >
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            width="16"
+                                            height="16"
+                                            fill="currentColor"
+                                        >
+                                            <path d="M6 3v18l6-4.5 6 4.5V3H6z" />
+                                        </svg>
+                                        Save
+                                    </button>
+                                    <button
+                                        class="social-action-btn action-form-btn"
+                                        title="Generate Call Script"
+                                    >
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            width="16"
+                                            height="16"
+                                            fill="currentColor"
+                                        >
+                                            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
+                                        </svg>
+                                        Take Action
+                                    </button>
+                                </div>
                             </div>
                         ))
                     }
@@ -628,6 +724,121 @@ import { executiveActions, lawmakers, resources } from "../configs/townhall";
         text-decoration: none;
     }
 
+    /* ─── V3 Social Features: Feed Actions & Threads ─── */
+    .threaded-reply {
+        position: relative;
+        margin-top: 1rem;
+        padding-left: 1.5rem;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.75);
+    }
+    .thread-line {
+        position: absolute;
+        left: 0.25rem;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: rgba(244, 114, 182, 0.3);
+        border-radius: 2px;
+    }
+    .thread-content p {
+        margin: 0.25rem 0 0 0;
+        line-height: 1.4;
+    }
+    .mention-link {
+        color: var(--translux-pink-400);
+        text-decoration: none;
+        font-weight: 600;
+        background: rgba(236, 72, 153, 0.1);
+        padding: 0 0.2rem;
+        border-radius: 4px;
+    }
+
+    .feed-item-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+    .social-action-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0.4rem 0.6rem;
+        border-radius: 6px;
+        transition: all 0.2s;
+    }
+    .social-action-btn:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+    }
+    .amplify-btn:hover {
+        color: #10b981;
+    } /* Green like retweet */
+    .bookmark-btn:hover {
+        color: #fbbf24;
+    } /* Yelow save */
+    .action-form-btn:hover {
+        color: var(--translux-pink-500);
+    }
+
+    /* ─── Community Poll ─── */
+    .mini-poll {
+        margin-top: 1.5rem;
+    }
+    .poll-question {
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    .poll-options {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .poll-btn {
+        position: relative;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        padding: 0.75rem;
+        cursor: pointer;
+        overflow: hidden;
+        text-align: left;
+    }
+    .poll-bar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        background: rgba(236, 72, 153, 0.2);
+        z-index: 1;
+        transition: width 0.5s ease;
+    }
+    .poll-label {
+        position: relative;
+        z-index: 2;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: white;
+    }
+    .poll-btn:hover .poll-bar {
+        background: rgba(236, 72, 153, 0.35);
+    }
+    .poll-meta {
+        font-size: 0.7rem;
+        color: rgba(255, 255, 255, 0.4);
+        margin-top: 0.75rem;
+        text-align: right;
+    }
+
     .lawmakers-table {
         width: 100%;
         border-collapse: collapse;
@@ -673,6 +884,28 @@ import { executiveActions, lawmakers, resources } from "../configs/townhall";
     .party-r {
         background: rgba(239, 68, 68, 0.1);
         color: #f87171;
+    }
+
+    .lm-action-col {
+        text-align: right;
+    }
+    .follow-lawmaker-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 0.3rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .follow-lawmaker-btn:hover {
+        background: white;
+        color: black;
     }
 
     /* ─── RIGHT COLUMN COMPONENTS ─────────────────────────────────────────── */
