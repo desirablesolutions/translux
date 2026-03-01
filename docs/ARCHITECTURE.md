@@ -1,4 +1,4 @@
-## 🏛️ Architecture & Blueprint
+## 🏛️ Architecture
 
 TRANSLUX is built upon a formal **IEEE-830 Specification Blueprint**. Code and logic are explicitly verified against the specification folder using our build scripts.
 

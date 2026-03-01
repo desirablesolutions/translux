@@ -1,4 +1,4 @@
-## 💻 Usage & Code Examples
+## 💻 Usage
 
 Translux acts as a state manager and styling injection overlay.
 
@@ -65,4 +65,5 @@ import { PoliticalMap, SolidarityFooter } from 'translux/web/components';
   
   <SolidarityFooter />
 </Layout>
+
 ```

@@ -1,7 +1,9 @@
 ## 📜 License
 
-> This project is under the AGPL-3.0 License. See `LICENSE` for more information.
+> This project is under the AGPL-3.0 License. 
+
+> _See `LICENSE` for more information._
 
 <div align="center">
-  <sub>Made with ❤️ by [AREPO DESIR](https://github.com/whoisarepo)</sub>
+  <sub>Made with ❤️ by <a href="https://github.com/arepodesir">AREPO DESIR</a></sub>
 </div>

@@ -1,4 +1,4 @@
-## 📚 Bibliography & Resources
+## 📚 Bibliography
 
 The following sources directly inform the design constraints and solidarity mission of this project.
 Full machine-readable citations are in **[BIBLIOGRAPHY.bib](BIBLIOGRAPHY.bib)**.
