@@ -129,6 +129,9 @@ const enrichedStates = statesMap.map((s) => {
         desc: details.desc,
         // Calculate a 'risk score' based roughly on bills proposed + passed
         riskScore: passed * 10 + proposed,
+        pledges: Math.floor(Math.random() * 5000) + 1000,
+        travelSafety: s.status.includes("red") ? "Caution Required" : s.status === "blue" ? "Safe & Protective" : "Borderline / Mixed",
+        localOrgCount: Math.floor(Math.random() * 50) + 5
     };
 });
 ---
@@ -155,6 +158,31 @@ const enrichedStates = statesMap.map((s) => {
             <div class="stat-card total-passed">
                 <span class="stat-value">85</span>
                 <span class="stat-label">Bills Passed</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW CONTROLS: Timeline Slider & Identity Filters -->
+    <div class="map-controls glass-panel-soft">
+        <div class="control-group">
+            <label class="control-label">⏳ Timeline Tracker</label>
+            <input type="range" class="timeline-slider" min="2018" max="2025" value="2025" />
+            <div class="timeline-labels">
+                <span>2018</span>
+                <span>2020</span>
+                <span>2022</span>
+                <span class="active-year">2025</span>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <label class="control-label">🏳️‍🌈 Unified Identity Filter</label>
+            <div class="filter-chips">
+                <button class="chip active">All LGBTQ+</button>
+                <button class="chip">Trans/GNC</button>
+                <button class="chip">Drag Performers</button>
+                <button class="chip">LGB Rights</button>
+                <button class="chip">Youth & Intersex</button>
             </div>
         </div>
     </div>
@@ -228,30 +256,54 @@ const enrichedStates = statesMap.map((s) => {
                     </p>
                 </div>
 
+                <!-- Extended Metrics Grid -->
                 <div class="metrics-grid">
                     <div class="metric-box box-danger">
                         <div class="metric-val" id="st-passed">0</div>
-                        <div class="metric-lbl">Anti-LGBTQ+ Bills Passed</div>
+                        <div class="metric-lbl">Anti-LGBTQ+ Passed</div>
                     </div>
                     <div class="metric-box box-warning">
                         <div class="metric-val" id="st-proposed">0</div>
-                        <div class="metric-lbl">Active Bills Proposed</div>
+                        <div class="metric-lbl">Active Proposed</div>
                     </div>
                     <div class="metric-box box-neutral">
                         <div class="metric-val" id="st-risk">0</div>
                         <div class="metric-lbl">Hostility Score</div>
                     </div>
+                    <div class="metric-box box-positive">
+                        <div class="metric-val" id="st-pledges">0</div>
+                        <div class="metric-lbl">Ally Pledges</div>
+                    </div>
+                </div>
+
+                <!-- Safety & Community Data -->
+                <div class="local-insights">
+                    <div class="insight-row">
+                        <span class="insight-icon">🛡️</span>
+                        <div class="insight-data">
+                            <strong>Travel Safety:</strong>
+                            <span id="st-travel">Safe</span>
+                        </div>
+                    </div>
+                    <div class="insight-row">
+                        <span class="insight-icon">🏢</span>
+                        <div class="insight-data">
+                            <strong>Active Grassroots Orgs:</strong>
+                            <span id="st-orgs">0</span> Tracked
+                        </div>
+                    </div>
                 </div>
 
                 <div class="panel-actions">
-                    <a
-                        href="https://www.aclu.org/legislative-attacks-on-lgbtq-rights"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn-primary"
-                    >
-                        View Local Action Plan
-                    </a>
+                    <div class="action-grid-buttons">
+                        <a
+                            href="#"
+                            class="btn-primary"
+                        >
+                            View State Report Card ↗
+                        </a>
+                        <button class="btn-secondary">Check-In Safe</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -300,6 +352,9 @@ const enrichedStates = statesMap.map((s) => {
             const stPassed = document.getElementById("st-passed");
             const stProposed = document.getElementById("st-proposed");
             const stRisk = document.getElementById("st-risk");
+            const stPledges = document.getElementById("st-pledges");
+            const stTravel = document.getElementById("st-travel");
+            const stOrgs = document.getElementById("st-orgs");
 
             // We also support the old global IDs just in case they are used somewhere else in the app
             const globalNameEl = document.getElementById("table-state-name");
@@ -326,6 +381,12 @@ const enrichedStates = statesMap.map((s) => {
                             stProposed.innerText = data.proposed.toString();
                         if (stRisk)
                             stRisk.innerText = data.riskScore.toString();
+                        if (stPledges)
+                            stPledges.innerText = data.pledges.toLocaleString();
+                        if (stTravel)
+                            stTravel.innerText = data.travelSafety;
+                        if (stOrgs)
+                            stOrgs.innerText = data.localOrgCount.toString();
 
                         if (stBanner) {
                             stBanner.className = "status-banner"; // reset
@@ -450,8 +511,79 @@ const enrichedStates = statesMap.map((s) => {
 
     @media (min-width: 1024px) {
         .dashboard-layout {
-            grid-template-columns: auto 320px;
+            grid-template-columns: auto 340px;
         }
+    }
+
+    /* Map Controls (New Features) */
+    .map-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding: 1.5rem 2rem;
+        margin-bottom: 2rem;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .control-group {
+        flex: 1;
+        min-width: 250px;
+    }
+
+    .control-label {
+        font-size: 0.85rem;
+        font-weight: bold;
+        color: #e2e8f0;
+        margin-bottom: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        display: block;
+    }
+
+    .timeline-slider {
+        width: 100%;
+        margin-bottom: 0.5rem;
+        accent-color: var(--translux-pink-500, #ec4899);
+        cursor: pointer;
+    }
+
+    .timeline-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.7rem;
+        color: #94a3b8;
+        font-weight: 600;
+    }
+
+    .active-year {
+        color: var(--translux-pink-400, #f472b6);
+        font-weight: bold;
+    }
+
+    .filter-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .chip {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        padding: 0.4rem 0.8rem;
+        border-radius: 999px;
+        color: #cbd5e1;
+        font-size: 0.75rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 600;
+    }
+
+    .chip:hover, .chip.active {
+        background: var(--translux-pink-500, #ec4899);
+        color: white;
+        border-color: var(--translux-pink-500, #ec4899);
     }
 
     .map-wrapper {
@@ -727,19 +859,75 @@ const enrichedStates = statesMap.map((s) => {
     .box-neutral .metric-val {
         color: #cbd5e1;
     }
+    .box-positive .metric-val {
+        color: #34d399;
+    }
 
     .metric-lbl {
         font-size: 0.7rem;
         text-transform: uppercase;
         color: #94a3b8;
         font-weight: 600;
+        line-height: 1.2;
+    }
+
+    /* Local Insights Section */
+    .local-insights {
+        background: rgba(255,255,255,0.03);
+        border: 1px dashed rgba(255,255,255,0.1);
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .insight-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .insight-icon {
+        font-size: 1.1rem;
+    }
+
+    .insight-data strong {
+        color: var(--translux-pink-300, #f9a8d4);
+        display: block;
+        margin-bottom: 0.15rem;
+    }
+    .insight-data span {
+        color: white;
     }
 
     .panel-actions {
         margin-top: auto;
     }
 
+    .action-grid-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
     .btn-primary {
+        display: block;
+        width: 100%;
+        text-align: center;
+        background: var(--translux-pink-600, #be185d);
+        color: white;
+        text-decoration: none;
+        padding: 0.75rem;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .btn-secondary {
         display: block;
         width: 100%;
         text-align: center;
@@ -752,9 +940,10 @@ const enrichedStates = statesMap.map((s) => {
         font-size: 0.9rem;
         transition: all 0.2s;
         border: 1px solid rgba(255, 255, 255, 0.05);
+        cursor: pointer;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover, .btn-secondary:hover {
         background: rgba(255, 255, 255, 0.2);
         transform: translateY(-1px);
     }

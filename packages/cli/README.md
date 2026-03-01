@@ -1,4 +1,4 @@
-# translux-core
+# cli
 
 To install dependencies:
 

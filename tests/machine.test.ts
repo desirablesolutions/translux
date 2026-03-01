@@ -1,5 +1,5 @@
 import { expect, test, describe } from "bun:test";
-import { computeNextState, canTransition } from "./main/machine";
+import { computeNextState, canTransition } from "../packages/core/main/machine";
 
 describe("TRANSLUX State Machine", () => {
     test("Transitions from IDLE to OBSERVED on APPROACH", () => {
