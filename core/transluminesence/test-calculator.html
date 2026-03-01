@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transluminescence Component Gallery</title>
+    <link rel="stylesheet" href="dist/transluminescence.css">
+    <style>
+        /* Base reset and page styling */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                linear-gradient(180deg, rgba(0, 20, 40, 0.7) 0%, rgba(0, 10, 30, 0.85) 100%),
+                url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80') center/cover fixed;
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.5;
+            padding: 2rem;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 200;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.6;
+            font-weight: 300;
+        }
+
+        h2 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            opacity: 0.5;
+            margin-bottom: 1rem;
+            padding-left: 0.5rem;
+            border-left: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+
+        /* Component Demos */
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        button,
+        .btn {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: rgba(100, 150, 255, 0.15);
+            color: #a8c5ff;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-success {
+            background: rgba(100, 255, 150, 0.12);
+            color: #aaffcc;
+        }
+
+        .btn-danger {
+            background: rgba(255, 100, 100, 0.12);
+            color: #ffaaaa;
+        }
+
+        .btn-warning {
+            background: rgba(255, 200, 100, 0.12);
+            color: #ffd080;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-icon {
+            padding: 0.75rem;
+            aspect-ratio: 1;
+        }
+
+        /* Cards */
+        .card {
+            padding: 1.5rem;
+            border-radius: 16px;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            line-height: 1.6;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 0.875rem 1rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #fff;
+            width: 100%;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: rgba(100, 150, 255, 0.8);
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            height: 6px;
+            border-radius: 3px;
+            padding: 0;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Navigation */
+        nav {
+            padding: 0.75rem;
+            border-radius: 12px;
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            padding: 0.625rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Tags and Badges */
+        .tag {
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag-blue {
+            background: rgba(100, 150, 255, 0.15);
+            color: #a8c5ff;
+        }
+
+        .tag-green {
+            background: rgba(100, 255, 150, 0.12);
+            color: #aaffcc;
+        }
+
+        .tag-gold {
+            background: rgba(255, 200, 100, 0.12);
+            color: #ffd080;
+        }
+
+        .tag-red {
+            background: rgba(255, 100, 100, 0.1);
+            color: #ffaaaa;
+        }
+
+        /* Progress and Meters */
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, rgba(100, 150, 255, 0.5), rgba(100, 200, 255, 0.7));
+            box-shadow: 0 0 12px rgba(100, 150, 255, 0.3);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 0.5rem;
+        }
+
+        th,
+        td {
+            padding: 0.875rem 1rem;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        th {
+            font-weight: 500;
+            opacity: 0.6;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* Dialog / Modal */
+        .dialog {
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .dialog h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .dialog p {
+            opacity: 0.7;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .dialog-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        /* Lists */
+        .list {
+            padding: 0.5rem;
+            border-radius: 12px;
+        }
+
+        .list-item {
+            padding: 0.875rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .list-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .list-item-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .list-item-content {
+            flex: 1;
+        }
+
+        .list-item-title {
+            font-size: 0.9rem;
+            margin-bottom: 0.125rem;
+        }
+
+        .list-item-subtitle {
+            font-size: 0.75rem;
+            opacity: 0.5;
+        }
+
+        /* Avatars */
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .avatar-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        /* Stats */
+        .stat-card {
+            padding: 1.25rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 200;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            opacity: 0.5;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Tooltip style indicators */
+        .tooltip {
+            padding: 0.5rem 0.875rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        /* Code block */
+        .code-block {
+            padding: 1.25rem;
+            border-radius: 12px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.8rem;
+            overflow-x: auto;
+        }
+
+        .code-block .comment {
+            color: #6a9955;
+        }
+
+        .code-block .keyword {
+            color: #569cd6;
+        }
+
+        .code-block .string {
+            color: #ce9178;
+        }
+
+        .code-block .function {
+            color: #dcdcaa;
+        }
+
+        /* Toggle Switch */
+        .toggle {
+            width: 48px;
+            height: 28px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .toggle.active {
+            background: rgba(100, 150, 255, 0.4);
+        }
+
+        .toggle.active::after {
+            transform: translateX(20px);
+        }
+
+        /* Image Gallery placeholder */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(100, 150, 255, 0.1), rgba(255, 100, 200, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        /* Skeleton loader */
+        .skeleton {
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.04) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            opacity: 0.5;
+            font-size: 0.8rem;
+        }
+
+        footer code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.2em 0.5em;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header class="tl-glass tl-glass-subtle">
+            <h1>Transluminescence</h1>
+            <p class="subtitle">Glassmorphic component gallery with soft glow effects</p>
+        </header>
+
+        <!-- Navigation -->
+        <section>
+            <h2>Navigation</h2>
+            <nav class="tl-glass">
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">Projects</a>
+                <a href="#">Analytics</a>
+                <a href="#">Settings</a>
+                <a href="#">Help</a>
+            </nav>
+        </section>
+
+        <!-- Buttons -->
+        <section>
+            <h2>Buttons</h2>
+            <div class="btn-group tl-glass tl-glass-subtle">
+                <button class="btn-primary tl-strong">Primary</button>
+                <button class="btn-secondary tl-weak">Secondary</button>
+                <button class="btn-success tl-color-green">Success</button>
+                <button class="btn-danger tl-color-red">Danger</button>
+                <button class="btn-warning tl-color-gold">Warning</button>
+                <button class="btn-ghost tl-weak">Ghost</button>
+                <button class="btn-icon tl-weak">⚙</button>
+                <button class="btn-icon tl-weak">🔔</button>
+                <button class="btn-icon tl-weak">🔍</button>
+            </div>
+        </section>
+
+        <!-- Cards -->
+        <section>
+            <h2>Cards</h2>
+            <div class="grid grid-3">
+                <article class="card tl-glass">
+                    <div class="card-header">
+                        <div class="card-icon tl-glass-blue">📊</div>
+                        <h3>Analytics</h3>
+                    </div>
+                    <p>Track performance metrics and user engagement across all platforms.</p>
+                </article>
+
+                <article class="card tl-glass tl-glass-blue">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: rgba(100,150,255,0.2)">🚀</div>
+                        <h3>Performance</h3>
+                    </div>
+                    <p>Optimize loading times and ensure smooth experiences.</p>
+                </article>
+
+                <article class="card tl-glass tl-glass-green">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: rgba(100,255,150,0.15)">✓</div>
+                        <h3>Verified</h3>
+                    </div>
+                    <p>All components tested and verified across browsers.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Form Elements -->
+        <section>
+            <h2>Form Elements</h2>
+            <div class="grid grid-2">
+                <div class="card tl-glass tl-glass-subtle">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="name@example.com" class="tl-glass">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" class="tl-glass">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Select Option</label>
+                        <select class="tl-glass">
+                            <option>Option One</option>
+                            <option>Option Two</option>
+                            <option>Option Three</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary tl-strong" style="width: 100%;">Submit Form</button>
+                </div>
+
+                <div class="card tl-glass tl-glass-subtle">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Message</label>
+                        <textarea rows="4" placeholder="Type your message..." class="tl-glass"></textarea>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Volume</label>
+                        <input type="range" min="0" max="100" value="60" class="tl-glass">
+                    </div>
+                    <div style="display: flex; gap: 1.5rem; margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" checked> Remember me
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="radio" name="opt"> Option A
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="radio" name="opt"> Option B
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tags and Badges -->
+        <section>
+            <h2>Tags &amp; Badges</h2>
+            <div class="tags" style="padding: 1.5rem;" class="tl-glass tl-glass-subtle">
+                <span class="tag tag-blue tl-weak">TypeScript</span>
+                <span class="tag tag-green tl-weak">Active</span>
+                <span class="tag tag-gold tl-weak">Featured</span>
+                <span class="tag tag-red tl-weak">Critical</span>
+                <span class="tag tl-glass">Default</span>
+                <span class="tag tl-glass tl-glass-frosted">Frosted</span>
+                <span class="tag tl-glass tl-glass-dark">Dark</span>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section>
+            <h2>Statistics</h2>
+            <div class="grid grid-4">
+                <div class="stat-card tl-glass">
+                    <div class="stat-value">2.4k</div>
+                    <div class="stat-label">Users</div>
+                </div>
+                <div class="stat-card tl-glass tl-glass-blue">
+                    <div class="stat-value">89%</div>
+                    <div class="stat-label">Uptime</div>
+                </div>
+                <div class="stat-card tl-glass tl-glass-green">
+                    <div class="stat-value">$12k</div>
+                    <div class="stat-label">Revenue</div>
+                </div>
+                <div class="stat-card tl-glass tl-glass-gold">
+                    <div class="stat-value">4.8★</div>
+                    <div class="stat-label">Rating</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress -->
+        <section>
+            <h2>Progress Indicators</h2>
+            <div class="card tl-glass tl-glass-subtle">
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="margin-bottom: 0.5rem; display: block;">Upload Progress (72%)</label>
+                    <div class="progress-bar tl-weak">
+                        <div class="progress-fill" style="width: 72%;"></div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="margin-bottom: 0.5rem; display: block;">Storage Used (45%)</label>
+                    <div class="progress-bar tl-weak">
+                        <div class="progress-fill"
+                            style="width: 45%; background: linear-gradient(90deg, rgba(100,255,150,0.4), rgba(100,200,150,0.6));">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label style="margin-bottom: 0.5rem; display: block;">CPU Load (88%)</label>
+                    <div class="progress-bar tl-weak">
+                        <div class="progress-fill"
+                            style="width: 88%; background: linear-gradient(90deg, rgba(255,200,100,0.5), rgba(255,100,100,0.6));">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- List -->
+        <section>
+            <h2>List Items</h2>
+            <div class="list tl-glass tl-glass-subtle">
+                <div class="list-item">
+                    <div class="list-item-icon tl-glass-blue">📄</div>
+                    <div class="list-item-content">
+                        <div class="list-item-title">Project Documentation</div>
+                        <div class="list-item-subtitle">Updated 2 hours ago</div>
+                    </div>
+                    <span class="tag tag-green">New</span>
+                </div>
+                <div class="list-item">
+                    <div class="list-item-icon tl-glass-gold">📁</div>
+                    <div class="list-item-content">
+                        <div class="list-item-title">Design Assets</div>
+                        <div class="list-item-subtitle">12 files, 48 MB</div>
+                    </div>
+                </div>
+                <div class="list-item">
+                    <div class="list-item-icon tl-glass-green">🔗</div>
+                    <div class="list-item-content">
+                        <div class="list-item-title">API Endpoints</div>
+                        <div class="list-item-subtitle">REST + GraphQL</div>
+                    </div>
+                    <span class="tag tag-blue">v2.1</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Table -->
+        <section>
+            <h2>Data Table</h2>
+            <div class="tl-glass tl-glass-subtle" style="padding: 1rem; border-radius: 16px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Role</th>
+                            <th>Activity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="tl-glass">
+                            <td>Alex Johnson</td>
+                            <td><span class="tag tag-green">Active</span></td>
+                            <td>Developer</td>
+                            <td>2 min ago</td>
+                        </tr>
+                        <tr class="tl-glass">
+                            <td>Sarah Chen</td>
+                            <td><span class="tag tag-blue">Away</span></td>
+                            <td>Designer</td>
+                            <td>1 hour ago</td>
+                        </tr>
+                        <tr class="tl-glass">
+                            <td>Mike Wilson</td>
+                            <td><span class="tag tag-gold">Busy</span></td>
+                            <td>Manager</td>
+                            <td>Just now</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Avatars -->
+        <section>
+            <h2>Avatars</h2>
+            <div class="avatar-group" style="padding: 1.5rem;">
+                <div class="avatar tl-glass tl-glass-blue">AJ</div>
+                <div class="avatar tl-glass tl-glass-green">SC</div>
+                <div class="avatar tl-glass tl-glass-gold">MW</div>
+                <div class="avatar tl-glass">+5</div>
+            </div>
+        </section>
+
+        <!-- Dialog -->
+        <section>
+            <h2>Dialog / Modal</h2>
+            <div class="grid grid-2">
+                <div class="dialog tl-glass tl-glass-frosted">
+                    <h3>Confirm Action</h3>
+                    <p>Are you sure you want to proceed with this operation?</p>
+                    <div class="dialog-actions">
+                        <button class="btn-ghost tl-weak">Cancel</button>
+                        <button class="btn-primary tl-strong">Confirm</button>
+                    </div>
+                </div>
+
+                <div class="dialog tl-glass tl-glass-dark">
+                    <h3>⚠️ Warning</h3>
+                    <p>This action cannot be undone. Please review carefully.</p>
+                    <div class="dialog-actions">
+                        <button class="btn-ghost tl-weak">Go Back</button>
+                        <button class="btn-danger tl-color-red">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Code Block -->
+        <section>
+            <h2>Code Block</h2>
+            <div class="code-block tl-glass tl-glass-dark">
+                <span class="comment">// Framework-agnostic API</span><br>
+                <span class="keyword">import</span> { tl } <span class="keyword">from</span> <span
+                    class="string">'transluminescence'</span><br><br>
+                <span class="comment">// Apply glass effect</span><br>
+                tl.<span class="function">apply</span>(<span class="string">'.card'</span>, { intensity: <span
+                    class="string">'weak'</span> })<br>
+                tl.<span class="function">apply</span>(<span class="string">'button'</span>, { intensity: <span
+                    class="string">'strong'</span> })<br><br>
+                <span class="comment">// Toggle globally</span><br>
+                tl.<span class="function">toggle</span>()<br>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section>
+            <h2>Image Gallery</h2>
+            <div class="gallery">
+                <div class="gallery-item tl-glass">🖼️</div>
+                <div class="gallery-item tl-glass">📷</div>
+                <div class="gallery-item tl-glass">🎨</div>
+                <div class="gallery-item tl-glass tl-glass-blue">🌊</div>
+                <div class="gallery-item tl-glass tl-glass-green">🌲</div>
+                <div class="gallery-item tl-glass tl-glass-gold">🌅</div>
+            </div>
+        </section>
+
+        <!-- Skeleton Loaders -->
+        <section>
+            <h2>Loading States</h2>
+            <div class="grid grid-3">
+                <div class="card tl-glass tl-glass-subtle">
+                    <div class="skeleton" style="height: 20px; width: 60%; margin-bottom: 0.75rem;"></div>
+                    <div class="skeleton" style="height: 14px; width: 100%; margin-bottom: 0.5rem;"></div>
+                    <div class="skeleton" style="height: 14px; width: 80%;"></div>
+                </div>
+                <div class="card tl-glass tl-glass-subtle">
+                    <div class="skeleton"
+                        style="height: 40px; width: 40px; border-radius: 50%; margin-bottom: 0.75rem;"></div>
+                    <div class="skeleton" style="height: 16px; width: 70%; margin-bottom: 0.5rem;"></div>
+                    <div class="skeleton" style="height: 12px; width: 50%;"></div>
+                </div>
+                <div class="card tl-glass tl-glass-subtle">
+                    <div class="skeleton"
+                        style="height: 100px; width: 100%; border-radius: 8px; margin-bottom: 0.75rem;"></div>
+                    <div class="skeleton" style="height: 14px; width: 90%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tooltips -->
+        <section>
+            <h2>Tooltips &amp; Hints</h2>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; padding: 1rem;">
+                <div class="tooltip tl-glass">💡 Helpful tip here</div>
+                <div class="tooltip tl-glass tl-glass-blue">ℹ️ Information</div>
+                <div class="tooltip tl-glass tl-glass-green">✓ Success message</div>
+                <div class="tooltip tl-glass tl-glass-gold">⚠️ Warning notice</div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Transluminescence v2 • Glass utility classes: <code>.tl-glass</code> <code>.tl-glass-frosted</code>
+                <code>.tl-glass-dark</code></p>
+        </footer>
+    </div>
+</body>
+
+</html>
