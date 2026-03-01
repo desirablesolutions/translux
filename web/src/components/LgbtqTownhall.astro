@@ -185,6 +185,16 @@ const resources = [
                         Monitoring legislative hostility and civic protection in
                         real-time.
                     </p>
+
+                    <div class="auth-box">
+                        <span class="auth-label">Connect to Intelligence</span>
+                        <div class="auth-buttons">
+                            <button class="auth-btn google">G</button>
+                            <button class="auth-btn x">𝕏</button>
+                            <button class="auth-btn github">🐙</button>
+                        </div>
+                    </div>
+
                     <div class="profile-actions">
                         <a
                             href="https://patreon.com/whoisarepo"
@@ -240,6 +250,19 @@ const resources = [
             <section id="actions" class="feed-section">
                 <div class="feed-header">
                     <h2 class="section-title">⚡ Executive Action Feed</h2>
+                    <div class="live-ticker">
+                        <div class="ticker-inner">
+                            <span class="ticker-item"
+                                >🚨 FL: HB 1557 expansion imminent</span
+                            >
+                            <span class="ticker-item"
+                                >⚖️ TX: SB 14 court hearing today</span
+                            >
+                            <span class="ticker-item"
+                                >🏳️‍⚧️ NY: Shield laws fully active</span
+                            >
+                        </div>
+                    </div>
                 </div>
                 <div class="feed-container">
                     {
@@ -265,9 +288,9 @@ const resources = [
                                 <a
                                     href={action.source}
                                     target="_blank"
-                                    class="item-link"
+                                    class={`item-link ${action.impact === "critical" ? "pulse-link" : ""}`}
                                 >
-                                    View Analysis ↗
+                                    View Impact Report ↗
                                 </a>
                             </div>
                         ))
@@ -520,7 +543,42 @@ const resources = [
         font-size: 0.9rem;
         color: rgba(255, 255, 255, 0.6);
         line-height: 1.5;
+        margin-bottom: 1.25rem;
+    }
+
+    .auth-box {
         margin-bottom: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .auth-label {
+        display: block;
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: rgba(251, 207, 232, 0.4);
+        margin-bottom: 0.75rem;
+        letter-spacing: 0.05em;
+    }
+    .auth-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+    .auth-btn {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        color: white;
+        padding: 0.5rem;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: bold;
+    }
+    .auth-btn:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: var(--translux-pink-500);
     }
 
     .stat-row {
@@ -585,6 +643,35 @@ const resources = [
         justify-content: space-between;
         align-items: center;
         margin-bottom: 2rem;
+    }
+
+    .live-ticker {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 999px;
+        padding: 0.3rem 1rem;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        margin-top: 0.75rem;
+    }
+    .ticker-inner {
+        display: flex;
+        gap: 2rem;
+        white-space: nowrap;
+        animation: ticker 25s linear infinite;
+    }
+    .ticker-item {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--translux-pink-300);
+    }
+
+    @keyframes ticker {
+        from {
+            transform: translateX(100%);
+        }
+        to {
+            transform: translateX(-100%);
+        }
     }
     .live-pulse {
         font-size: 0.65rem;
