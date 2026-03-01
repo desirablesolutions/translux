@@ -9,6 +9,7 @@ export default defineConfig({
 			title: 'My Docs',
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
 			sidebar: [
+				{ label: 'LGBTQ+ Rights Dashboard', slug: 'dashboard' },
 				{
 					label: 'Guides',
 					items: [
@@ -26,6 +27,7 @@ export default defineConfig({
 			],
 			components: {
 				Footer: './src/components/Footer.astro',
+				SiteTitle: './src/components/SiteTitle.astro',
 			},
 		}),
 	],

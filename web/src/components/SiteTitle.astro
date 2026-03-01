@@ -1,0 +1,42 @@
+---
+import type { Props } from "@astrojs/starlight/props";
+import Default from "@astrojs/starlight/components/SiteTitle.astro";
+---
+
+<div class="custom-site-title">
+    <Default {...Astro.props} />
+    <a href="/dashboard/" class="header-dashboard-link">LGBTQ+ Data Dashboard</a
+    >
+</div>
+
+<style>
+    .custom-site-title {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    .header-dashboard-link {
+        color: var(--sl-color-text-accent);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 6px;
+        background: rgba(236, 72, 153, 0.1);
+        border: 1px solid rgba(236, 72, 153, 0.2);
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+    .header-dashboard-link:hover {
+        background: rgba(236, 72, 153, 0.25);
+        color: var(--sl-color-white);
+        border-color: rgba(236, 72, 153, 0.5);
+    }
+
+    /* Hide on very small screens to prevent overlap with the menu toggle */
+    @media (max-width: 600px) {
+        .header-dashboard-link {
+            display: none;
+        }
+    }
+</style>

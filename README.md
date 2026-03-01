@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Transgender_Pride_flag.svg" alt="Trans Pride Flag" width="120" style="border-radius: 4px; margin-bottom: 20px;" />
+  <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Transgender_Pride_flag.svg" alt="Trans Pride Flag" width="320" style="border-radius: 4px; margin-bottom: 20px;" />
   <h1>✨ TRANSLUX ✨</h1>
   <p><strong>A framework and style-system implementing the Apple Glass UI spec.<br/>Prioritizes modern glassmorphic aesthetics, translucent layers, and promoting trans/human rights solidarity across the web.</strong></p>
 

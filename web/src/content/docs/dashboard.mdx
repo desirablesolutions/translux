@@ -1,0 +1,37 @@
+---
+title: LGBTQ+ Rights Dashboard
+description: Interactive data dashboard tracking active legislation and human rights impact across the US.
+---
+
+import PoliticalMap from '../../components/PoliticalMap.astro';
+
+The **LGBTQ+ Rights Dashboard** provides a dynamic, interactive view of state legislature and policies affecting the LGBTQ+ community across the United States. 
+
+TRANSLUX supports the continuous monitoring and resistance of anti-LGBTQ+ campaigns. We believe software architecture should take a clear stance on human rights.
+
+## Interactive Rights Map
+
+Hover over any state to view its current hostility score, bills passed, and active legislative attacks on LGBTQ+ individuals.
+
+<PoliticalMap />
+
+### Data Sources & Action
+
+This dashboard is simulated using metrics modeled on real-world trackers. To view accurate, up-to-date information on bills currently moving through your local legislature, please visit our partner trackers:
+
+- **[ACLU: Legislative Attacks on LGBTQ+ Rights](https://www.aclu.org/legislative-attacks-on-lgbtq-rights)**
+- **[Trans Legislation Tracker](https://translegislation.com/)**
+
+### Standing in Solidarity
+
+When you use the TRANSLUX framework, consider embedding this dashboard or a solidarity link into your application. Making human rights visible is the first step toward actionable protection. 
+
+To embed the map in your Astro project, use the `<PoliticalMap />` component provided in the framework.
+
+```astro
+---
+import { PoliticalMap } from 'translux/components';
+---
+
+<PoliticalMap />
+```
