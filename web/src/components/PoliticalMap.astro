@@ -1,0 +1,204 @@
+---
+
+---
+
+<div class="political-map-container">
+    <h3>United States: Trans/Human Rights Tracking</h3>
+    <p class="disclaimer">
+        Hover over regions to interact. This is a simplified representation to
+        put poor legislation on blast.
+    </p>
+
+    <div class="map-grid">
+        <!-- Simplified pixel grid representation for demonstration -->
+        <!-- Green/Blue: supportive, Purple: mixed, Red: bad (Kansas specifically) -->
+
+        <div class="state cell-blue" title="Washington">WA</div>
+        <div class="state cell-blue" title="Oregon">OR</div>
+        <div class="state cell-blue" title="California">CA</div>
+        <div class="state cell-purple" title="Nevada">NV</div>
+        <div class="state cell-red" title="Idaho">ID</div>
+        <div class="state cell-purple" title="Montana">MT</div>
+        <div
+            class="state cell-red highlighted"
+            title="Kansas (Egregious Action)"
+        >
+            KS
+        </div>
+        <div class="state cell-red" title="Missouri">MO</div>
+        <div class="state cell-red" title="Texas">TX</div>
+        <div class="state cell-blue" title="New York">NY</div>
+        <div class="state cell-blue" title="Colorado">CO</div>
+        <div class="state cell-red" title="Florida">FL</div>
+        <div class="state cell-green" title="Minnesota">MN</div>
+        <div class="state cell-blue" title="Illinois">IL</div>
+        <!-- ... More cells ... -->
+
+        <div class="legend">
+            <div class="legend-item">
+                <span class="color-box bg-blue"></span> High Protection
+            </div>
+            <div class="legend-item">
+                <span class="color-box bg-green"></span> Standard Protection
+            </div>
+            <div class="legend-item">
+                <span class="color-box bg-purple"></span> Mixed / At Risk
+            </div>
+            <div class="legend-item">
+                <span class="color-box bg-red"></span> Hostile / Harmful
+            </div>
+        </div>
+    </div>
+
+    <div class="action-panel">
+        <button class="action-btn">Take Action (Sample)</button>
+        <a
+            href="https://translegislation.com/"
+            class="action-link"
+            target="_blank"
+            rel="noopener noreferrer">View Full Tracker</a
+        >
+    </div>
+</div>
+
+<style>
+    .political-map-container {
+        background: var(--glass-bg);
+        backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        padding: 2rem;
+        margin: 2rem 0;
+        box-shadow: var(--glass-shadow);
+    }
+
+    .disclaimer {
+        font-size: 0.875rem;
+        color: var(--sl-color-text-accent);
+        margin-bottom: 2rem;
+    }
+
+    .map-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        margin-bottom: 2rem;
+        padding: 1rem;
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 8px;
+    }
+
+    .state {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: bold;
+        color: white;
+        border-radius: 4px;
+        cursor: default;
+        transition: all 0.2s ease;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .state:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 15px currentColor;
+        z-index: 10;
+    }
+
+    .cell-blue {
+        background: #3b82f6;
+        color: #fff;
+    }
+    .cell-green {
+        background: #10b981;
+        color: #fff;
+    }
+    .cell-purple {
+        background: #a855f7;
+        color: #fff;
+    }
+    .cell-red {
+        background: #ef4444;
+        color: #fff;
+    }
+
+    .highlighted {
+        animation: pulse-red 2s infinite;
+        border: 2px solid white;
+    }
+
+    @keyframes pulse-red {
+        0% {
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+        }
+        70% {
+            box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+        }
+    }
+
+    .legend {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .color-box {
+        width: 16px;
+        height: 16px;
+        border-radius: 2px;
+    }
+
+    .bg-blue {
+        background: #3b82f6;
+    }
+    .bg-green {
+        background: #10b981;
+    }
+    .bg-purple {
+        background: #a855f7;
+    }
+    .bg-red {
+        background: #ef4444;
+    }
+
+    .action-panel {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .action-btn {
+        background: var(--translux-pink-500);
+        color: white;
+        border: none;
+        padding: 0.5rem 1.5rem;
+        border-radius: 4px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .action-link {
+        color: var(--translux-pink-600);
+        text-decoration: none;
+        font-weight: bold;
+    }
+</style>

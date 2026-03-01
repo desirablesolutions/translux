@@ -1,0 +1,95 @@
+/* 
+  Glassmorphic Pink Mode System 
+  Designed per TRANSLUX constraints and Apple Glass UI / Mozilla backdrop-filter standards.
+*/
+
+:root {
+  --translux-pink-50: #fdf2f8;
+  --translux-pink-100: #fce7f3;
+  --translux-pink-200: #fbcfe8;
+  --translux-pink-300: #f9a8d4;
+  --translux-pink-400: #f472b6;
+  --translux-pink-500: #ec4899;
+  --translux-pink-600: #db2777;
+  --translux-pink-700: #be185d;
+  --translux-pink-800: #9d174d;
+  --translux-pink-900: #831843;
+  --translux-cyan-400: #22d3ee;
+  
+  --glass-bg: rgba(253, 242, 248, 0.65);
+  --glass-border: rgba(244, 114, 182, 0.4);
+  --glass-blur: blur(16px);
+  --glass-shadow: 0 8px 32px 0 rgba(236, 72, 153, 0.15);
+  
+  /* Starlight overrides */
+  --sl-color-accent-low: var(--translux-pink-900);
+  --sl-color-accent: var(--translux-pink-500);
+  --sl-color-accent-high: var(--translux-pink-200);
+  --sl-color-bg: #ffe4f0;
+  --sl-color-bg-nav: rgba(255, 235, 245, 0.85);
+  --sl-color-text: #500724;
+  --sl-color-text-accent: var(--translux-pink-600);
+  
+  /* Make sidebar and header glassmorphic */
+  --sl-z-index-header: 100;
+  --sl-nav-gap: 1rem;
+}
+
+[data-theme='dark'] {
+  --sl-color-bg: #1e0513;
+  --sl-color-bg-nav: rgba(20, 5, 12, 0.85);
+  --sl-color-text: #fbcfe8;
+  
+  --glass-bg: rgba(20, 5, 12, 0.65);
+  --glass-border: rgba(236, 72, 153, 0.4);
+  --glass-shadow: 0 8px 32px 0 rgba(219, 39, 119, 0.25);
+}
+
+body {
+  background-image: url('/background.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  backdrop-filter: blur(8px); /* Initial base blur */
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+}
+
+/* Glassmorphism over all bound surfaces */
+header.header,
+aside.sidebar,
+.main-frame {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--glass-border);
+}
+
+/* Selectors logic: Nested links/divs do not have outlines on children, only outermost parent */
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--translux-pink-400);
+  outline-offset: 2px;
+  box-shadow: 0 0 10px var(--translux-pink-400);
+}
+
+/* Eliminate outline on children if a parent is focused */
+*:focus-visible * {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Interactive elements */
+a, button, .sl-link {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 4px;
+}
+
+a:hover, button:hover {
+  text-shadow: 0 0 8px var(--translux-pink-300);
+  transform: translateY(-1px);
+}

@@ -21,6 +21,12 @@ export default defineConfig({
 					autogenerate: { directory: 'reference' },
 				},
 			],
+			customCss: [
+				'./src/styles/custom.css',
+			],
+			components: {
+				Footer: './src/components/Footer.astro',
+			},
 		}),
 	],
 });
