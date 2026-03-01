@@ -1,0 +1,377 @@
+---
+
+---
+
+<div class="context-showcase-root">
+    <div class="cs-header">
+        <h3 class="cs-title">🌐 Glass in Context</h3>
+        <p class="cs-sub">
+            TRANSLUX adapts to any interface archetype. Here's how a single
+            style token sheet transforms four fundamentally different UI
+            patterns.
+        </p>
+    </div>
+
+    <div class="cs-grid">
+        <!-- E-com -->
+        <div class="cs-card">
+            <div class="cs-label">
+                <span class="cs-label-icon">🛒</span>
+                E-Commerce
+            </div>
+            <div class="cs-preview ecom-preview">
+                <div class="mini-card mini-ecom">
+                    <div class="mini-badge">Sale</div>
+                    <div class="mini-product-img">👗</div>
+                    <div class="mini-product-name">Translux Tee</div>
+                    <div class="mini-product-price">$42.00</div>
+                    <div class="mini-add-btn">Add to Cart</div>
+                </div>
+            </div>
+            <div class="cs-tech-tags">
+                <span class="cs-tag">backdrop-filter</span>
+                <span class="cs-tag">FSM: OBSERVED</span>
+                <span class="cs-tag">var(--glass-bg)</span>
+            </div>
+        </div>
+
+        <!-- Blog -->
+        <div class="cs-card">
+            <div class="cs-label">
+                <span class="cs-label-icon">📝</span>
+                Editorial Blog
+            </div>
+            <div class="cs-preview blog-preview">
+                <div class="mini-card mini-blog">
+                    <div class="mini-blog-cat">Opinion</div>
+                    <div class="mini-blog-title">
+                        Resistance is a Design Principle
+                    </div>
+                    <div class="mini-blog-by">Arepo Desir · 2025</div>
+                    <div class="mini-blog-cta">Read →</div>
+                </div>
+            </div>
+            <div class="cs-tech-tags">
+                <span class="cs-tag">var(--glass-border)</span>
+                <span class="cs-tag">blur(16px)</span>
+                <span class="cs-tag">FSM: IDLE</span>
+            </div>
+        </div>
+
+        <!-- SaaS Dashboard -->
+        <div class="cs-card">
+            <div class="cs-label">
+                <span class="cs-label-icon">📊</span>
+                SaaS Dashboard
+            </div>
+            <div class="cs-preview saas-preview">
+                <div class="mini-card mini-saas">
+                    <div class="mini-saas-header">
+                        <span>Users Online</span>
+                        <span class="mini-up">↑</span>
+                    </div>
+                    <div class="mini-saas-num">1,284</div>
+                    <div class="mini-saas-bar">
+                        <div class="mini-saas-fill"></div>
+                    </div>
+                    <div class="mini-saas-sub">84% capacity</div>
+                </div>
+            </div>
+            <div class="cs-tech-tags">
+                <span class="cs-tag">var(--glass-shadow)</span>
+                <span class="cs-tag">FSM: ENGAGED</span>
+                <span class="cs-tag">saturate(150%)</span>
+            </div>
+        </div>
+
+        <!-- Portfolio / Creative -->
+        <div class="cs-card">
+            <div class="cs-label">
+                <span class="cs-label-icon">🎨</span>
+                Creative Portfolio
+            </div>
+            <div class="cs-preview portfolio-preview">
+                <div class="mini-card mini-portfolio">
+                    <div class="mini-portfolio-thumb">✦</div>
+                    <div class="mini-portfolio-title">Selected Work</div>
+                    <div class="mini-portfolio-tags">
+                        <span>UI</span><span>Motion</span><span>3D</span>
+                    </div>
+                    <div class="mini-portfolio-link">View Case →</div>
+                </div>
+            </div>
+            <div class="cs-tech-tags">
+                <span class="cs-tag">opacity + blur</span>
+                <span class="cs-tag">FSM: INTERACTING</span>
+                <span class="cs-tag">var(--glass-blur)</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .context-showcase-root {
+        background: var(--glass-bg);
+        backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        padding: 2.5rem;
+        margin: 2rem 0;
+        box-shadow: var(--glass-shadow);
+    }
+
+    .cs-header {
+        margin-bottom: 2rem;
+    }
+
+    .cs-title {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--sl-color-text);
+        margin: 0 0 0.5rem;
+    }
+
+    .cs-sub {
+        color: var(--sl-color-text-accent);
+        font-size: 0.9rem;
+        margin: 0;
+        max-width: 70ch;
+    }
+
+    .cs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1.25rem;
+    }
+
+    .cs-card {
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 12px;
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        transition:
+            transform 0.2s,
+            box-shadow 0.2s;
+    }
+
+    .cs-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(236, 72, 153, 0.12);
+    }
+
+    .cs-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--sl-color-text-accent);
+    }
+
+    .cs-label-icon {
+        font-size: 1rem;
+    }
+
+    /* Preview panes */
+    .cs-preview {
+        border-radius: 8px;
+        padding: 1.5rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 160px;
+    }
+
+    .ecom-preview {
+        background: linear-gradient(135deg, #1a1a3e, #0f3460);
+    }
+    .blog-preview {
+        background: linear-gradient(135deg, #0d2137, #1a3a5c);
+    }
+    .saas-preview {
+        background: linear-gradient(135deg, #0a0a1a, #1e1e3f);
+    }
+    .portfolio-preview {
+        background: linear-gradient(135deg, #1a0a26, #38124e);
+    }
+
+    /* Mini cards (all use the glass tokens) */
+    .mini-card {
+        background: var(--glass-bg);
+        backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
+        border-radius: 8px;
+        padding: 1rem;
+        width: 100%;
+        font-size: 0.75rem;
+        color: var(--sl-color-text);
+    }
+
+    /* E-com mini */
+    .mini-badge {
+        font-size: 0.6rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: white;
+        background: var(--translux-pink-500);
+        display: inline-block;
+        padding: 0.1rem 0.4rem;
+        border-radius: 3px;
+        margin-bottom: 0.5rem;
+    }
+    .mini-product-img {
+        font-size: 2rem;
+        text-align: center;
+        margin-bottom: 0.4rem;
+    }
+    .mini-product-name {
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 0.2rem;
+    }
+    .mini-product-price {
+        font-weight: 800;
+        color: var(--translux-pink-400);
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+    .mini-add-btn {
+        text-align: center;
+        background: var(--translux-pink-500);
+        color: white;
+        border-radius: 4px;
+        padding: 0.35rem;
+        font-weight: 700;
+        font-size: 0.7rem;
+    }
+
+    /* Blog mini */
+    .mini-blog-cat {
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--translux-pink-400);
+        margin-bottom: 0.4rem;
+        font-weight: 700;
+    }
+    .mini-blog-title {
+        font-size: 0.8rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 0.4rem;
+    }
+    .mini-blog-by {
+        font-size: 0.65rem;
+        opacity: 0.5;
+        margin-bottom: 0.5rem;
+    }
+    .mini-blog-cta {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--translux-pink-400);
+    }
+
+    /* SaaS mini */
+    .mini-saas-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.65rem;
+        opacity: 0.65;
+        margin-bottom: 0.25rem;
+    }
+    .mini-up {
+        color: #34d399;
+        font-weight: 900;
+    }
+    .mini-saas-num {
+        font-size: 1.4rem;
+        font-weight: 900;
+        color: var(--translux-pink-300);
+        margin-bottom: 0.5rem;
+    }
+    .mini-saas-bar {
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+        margin-bottom: 0.25rem;
+        overflow: hidden;
+    }
+    .mini-saas-fill {
+        height: 100%;
+        width: 84%;
+        background: linear-gradient(
+            90deg,
+            var(--translux-pink-600),
+            var(--translux-pink-400)
+        );
+        border-radius: 3px;
+    }
+    .mini-saas-sub {
+        font-size: 0.65rem;
+        opacity: 0.5;
+    }
+
+    /* Portfolio mini */
+    .mini-portfolio-thumb {
+        font-size: 2.5rem;
+        text-align: center;
+        color: var(--translux-pink-300);
+        margin-bottom: 0.4rem;
+    }
+    .mini-portfolio-title {
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 0.4rem;
+        font-size: 0.85rem;
+    }
+    .mini-portfolio-tags {
+        display: flex;
+        gap: 0.3rem;
+        justify-content: center;
+        margin-bottom: 0.4rem;
+    }
+    .mini-portfolio-tags span {
+        font-size: 0.6rem;
+        padding: 0.1rem 0.4rem;
+        border-radius: 3px;
+        background: rgba(244, 114, 182, 0.15);
+        color: var(--translux-pink-300);
+        font-weight: 700;
+    }
+    .mini-portfolio-link {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--translux-pink-400);
+        text-align: center;
+    }
+
+    /* Tech tags */
+    .cs-tech-tags {
+        display: flex;
+        gap: 0.3rem;
+        flex-wrap: wrap;
+    }
+    .cs-tag {
+        font-size: 0.6rem;
+        font-family: monospace;
+        padding: 0.15rem 0.4rem;
+        border-radius: 4px;
+        background: rgba(236, 72, 153, 0.08);
+        border: 1px solid rgba(236, 72, 153, 0.15);
+        color: var(--translux-pink-300);
+        white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+        .cs-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+</style>

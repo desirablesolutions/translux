@@ -1,0 +1,668 @@
+---
+
+---
+
+<!-- Before/After Carousel: shows 4 mock UI elements with TRANSLUX toggle -->
+<div class="showcase-carousel-container">
+    <div class="carousel-header">
+        <h3 class="carousel-title">⚡ TRANSLUX in the Wild</h3>
+        <p class="carousel-sub">
+            See how the glass design system transforms common UI patterns —
+            toggle it on/off.
+        </p>
+        <div class="toggle-row">
+            <span class="toggle-label">TRANSLUX Off</span>
+            <button
+                id="tlux-toggle"
+                class="toggle-btn active"
+                aria-pressed="true"
+            >
+                <span class="toggle-track"
+                    ><span class="toggle-thumb"></span></span
+                >
+            </button>
+            <span class="toggle-label">TRANSLUX On</span>
+        </div>
+    </div>
+
+    <!-- Carousel Navigation -->
+    <div class="carousel-nav" id="carousel-nav">
+        <button class="nav-pill active" data-slide="0">E-commerce Card</button>
+        <button class="nav-pill" data-slide="1">Blog Post</button>
+        <button class="nav-pill" data-slide="2">Dashboard Widget</button>
+        <button class="nav-pill" data-slide="3">Auth Modal</button>
+    </div>
+
+    <!-- Slides -->
+    <div class="slides-track" id="slides-track">
+        <!-- Slide 0: E-commerce Card -->
+        <div class="slide active" data-slide="0">
+            <div class="slide-inner">
+                <div class="mock-bg ecom-bg">
+                    <div class="mock-card" id="ecom-card">
+                        <div class="product-badge">New</div>
+                        <div class="product-img-placeholder">
+                            <svg
+                                width="60"
+                                height="60"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                ><rect x="3" y="3" width="18" height="18" rx="3"
+                                ></rect><circle cx="12" cy="10" r="3"
+                                ></circle><path d="M6 21v-1a6 6 0 0112 0v1"
+                                ></path></svg
+                            >
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Glass Hoodie</div>
+                            <div class="product-price">$89.00</div>
+                            <div class="product-rating">
+                                ★★★★★ <span>(128)</span>
+                            </div>
+                        </div>
+                        <button class="product-btn">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="slide-code-block">
+                    <pre><code>{`.product-card {
+  /* TRANSLUX Applied */
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}`}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 1: Blog Post -->
+        <div class="slide" data-slide="1">
+            <div class="slide-inner">
+                <div class="mock-bg blog-bg">
+                    <div class="mock-card blog-card" id="blog-card">
+                        <div class="blog-tag">Technology</div>
+                        <h4 class="blog-title">
+                            The Future of Glassmorphic UI
+                        </h4>
+                        <p class="blog-excerpt">
+                            Exploring how backdrop-filter is reshaping modern
+                            design systems with depth, translucency, and ambient
+                            light effects.
+                        </p>
+                        <div class="blog-meta">
+                            <span class="blog-author">Arepo Desir</span>
+                            <span class="blog-dot">·</span>
+                            <span class="blog-date">Mar 1, 2025</span>
+                        </div>
+                        <a href="#" class="blog-read-link">Read more →</a>
+                    </div>
+                </div>
+                <div class="slide-code-block">
+                    <pre><code>{`.blog-card {
+  /* TRANSLUX Applied */
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}`}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Dashboard Widget -->
+        <div class="slide" data-slide="2">
+            <div class="slide-inner">
+                <div class="mock-bg dash-bg">
+                    <div class="mock-card dash-card" id="dash-card">
+                        <div class="dash-header-row">
+                            <span class="dash-card-title">Monthly Revenue</span>
+                            <span class="dash-badge up">+12.4%</span>
+                        </div>
+                        <div class="dash-big-num">$248,500</div>
+                        <div class="mini-chart">
+                            <div class="bar" style="height: 40%"></div>
+                            <div class="bar" style="height: 65%"></div>
+                            <div class="bar" style="height: 45%"></div>
+                            <div class="bar" style="height: 80%"></div>
+                            <div class="bar" style="height: 60%"></div>
+                            <div class="bar" style="height: 90%"></div>
+                            <div class="bar active" style="height: 75%"></div>
+                        </div>
+                        <div class="dash-sub">
+                            Compared to last month: $221,200
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-code-block">
+                    <pre><code>{`.widget {
+  /* TRANSLUX Applied */
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--glass-border);
+}`}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Auth Modal -->
+        <div class="slide" data-slide="3">
+            <div class="slide-inner">
+                <div class="mock-bg auth-bg">
+                    <div class="mock-card auth-card" id="auth-card">
+                        <div class="auth-logo">🔐</div>
+                        <h4 class="auth-title">Sign In</h4>
+                        <div class="auth-field">
+                            <label>Email</label>
+                            <div class="auth-input">user@example.com</div>
+                        </div>
+                        <div class="auth-field">
+                            <label>Password</label>
+                            <div class="auth-input">••••••••••</div>
+                        </div>
+                        <button class="auth-btn">Continue</button>
+                        <p class="auth-footer">
+                            Don't have an account? <a href="#">Sign up</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-code-block">
+                    <pre><code>{`.modal {
+  /* TRANSLUX Applied */
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}`}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div><!-- end slides-track -->
+</div>
+
+<script>
+    // Toggle TRANSLUX glass styles
+    const toggle = document.getElementById("tlux-toggle");
+    const allCards = document.querySelectorAll(
+        "#ecom-card, #blog-card, #dash-card, #auth-card",
+    );
+    let isOn = true;
+
+    toggle?.addEventListener("click", () => {
+        isOn = !isOn;
+        toggle.classList.toggle("active", isOn);
+        toggle.setAttribute("aria-pressed", String(isOn));
+        allCards.forEach((card) => {
+            card.classList.toggle("tlux-off", !isOn);
+        });
+    });
+
+    // Carousel nav
+    const navPills = document.querySelectorAll("#carousel-nav .nav-pill");
+    const slides = document.querySelectorAll("#slides-track .slide");
+
+    navPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+            const target = (pill as HTMLElement).dataset.slide;
+            navPills.forEach((p) => p.classList.remove("active"));
+            slides.forEach((s) => s.classList.remove("active"));
+            pill.classList.add("active");
+            document
+                .querySelector(`[data-slide="${target}"].slide`)
+                ?.classList.add("active");
+        });
+    });
+</script>
+
+<style>
+    .showcase-carousel-container {
+        background: var(--glass-bg);
+        backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        padding: 2.5rem;
+        margin: 2rem 0;
+        box-shadow: var(--glass-shadow);
+    }
+
+    .carousel-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .carousel-title {
+        margin: 0 0 0.5rem;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--sl-color-text);
+    }
+
+    .carousel-sub {
+        color: var(--sl-color-text-accent);
+        font-size: 0.9rem;
+        margin: 0 0 1.5rem;
+    }
+
+    .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .toggle-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--sl-color-text);
+        opacity: 0.7;
+    }
+
+    .toggle-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+    }
+
+    .toggle-track {
+        display: block;
+        width: 52px;
+        height: 28px;
+        background: rgba(200, 200, 200, 0.2);
+        border-radius: 14px;
+        position: relative;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        transition: background 0.3s;
+    }
+
+    .toggle-btn.active .toggle-track {
+        background: var(--translux-pink-500);
+    }
+
+    .toggle-thumb {
+        display: block;
+        width: 20px;
+        height: 20px;
+        background: white;
+        border-radius: 50%;
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        transition: left 0.3s;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .toggle-btn.active .toggle-thumb {
+        left: 26px;
+    }
+
+    /* Carousel nav pills */
+    .carousel-nav {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-pill {
+        padding: 0.4rem 1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--sl-color-text);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .nav-pill.active,
+    .nav-pill:hover {
+        background: var(--translux-pink-500);
+        color: white;
+        border-color: var(--translux-pink-500);
+    }
+
+    /* Slides */
+    .slides-track {
+        position: relative;
+        min-height: 340px;
+    }
+
+    .slide {
+        display: none;
+        animation: fadeInSlide 0.35s ease;
+    }
+
+    .slide.active {
+        display: block;
+    }
+
+    @keyframes fadeInSlide {
+        from {
+            opacity: 0;
+            transform: translateX(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .slide-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        align-items: center;
+    }
+
+    /* Mock Backgrounds */
+    .mock-bg {
+        border-radius: 12px;
+        padding: 3rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 280px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .ecom-bg {
+        background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    }
+    .blog-bg {
+        background: linear-gradient(135deg, #0d2137, #1a3a5c, #0d1b2a);
+    }
+    .dash-bg {
+        background: linear-gradient(135deg, #0a0a1a, #1e1e3f, #0a1628);
+    }
+    .auth-bg {
+        background: linear-gradient(135deg, #1a0826, #38124e, #1a0826);
+    }
+
+    /* MOCK CARDS - ON STATE (TRANSLUX Applied) */
+    .mock-card {
+        background: var(--glass-bg);
+        backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
+        border-radius: 12px;
+        padding: 1.5rem;
+        color: var(--sl-color-text);
+        transition: all 0.4s ease;
+        width: 100%;
+        max-width: 260px;
+    }
+
+    /* OFF STATE */
+    .mock-card.tlux-off {
+        background: #fff;
+        backdrop-filter: none;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        color: #1a1a1a;
+    }
+
+    /* Code block */
+    .slide-code-block pre {
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        padding: 1.25rem;
+        overflow-x: auto;
+        height: 100%;
+    }
+
+    .slide-code-block code {
+        font-family: "Fira Code", monospace;
+        font-size: 0.8rem;
+        color: #f9a8d4;
+        line-height: 1.7;
+    }
+
+    /* ── ECOM ── */
+    .product-badge {
+        display: inline-block;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        background: var(--translux-pink-500, #ec4899);
+        color: white;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+    .tlux-off .product-badge {
+        background: #6366f1;
+    }
+
+    .product-img-placeholder {
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+        background: rgba(236, 72, 153, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        color: var(--translux-pink-400, #f472b6);
+    }
+    .tlux-off .product-img-placeholder {
+        background: #f3f4f6;
+        color: #6366f1;
+    }
+
+    .product-name {
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 0.25rem;
+    }
+    .product-price {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--translux-pink-500, #ec4899);
+        margin-bottom: 0.25rem;
+    }
+    .tlux-off .product-price {
+        color: #6366f1;
+    }
+    .product-rating {
+        font-size: 0.8rem;
+        color: #fbbf24;
+        margin-bottom: 1rem;
+    }
+    .product-rating span {
+        color: rgba(255, 255, 255, 0.5);
+    }
+    .tlux-off .product-rating span {
+        color: #999;
+    }
+
+    .product-btn {
+        width: 100%;
+        padding: 0.6rem;
+        border-radius: 6px;
+        background: var(--translux-pink-500, #ec4899);
+        color: white;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 0.85rem;
+    }
+    .tlux-off .product-btn {
+        background: #6366f1;
+    }
+
+    /* ── BLOG ── */
+    .blog-tag {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--translux-pink-400, #f472b6);
+        margin-bottom: 0.75rem;
+        letter-spacing: 0.06em;
+    }
+    .tlux-off .blog-tag {
+        color: #6366f1;
+    }
+    .blog-title {
+        font-size: 1rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        line-height: 1.3;
+    }
+    .blog-excerpt {
+        font-size: 0.8rem;
+        opacity: 0.75;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+    }
+    .blog-meta {
+        font-size: 0.75rem;
+        opacity: 0.6;
+        margin-bottom: 0.75rem;
+    }
+    .blog-dot {
+        margin: 0 0.25rem;
+    }
+    .blog-read-link {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--translux-pink-500, #ec4899);
+        text-decoration: none;
+    }
+    .tlux-off .blog-read-link {
+        color: #6366f1;
+    }
+
+    /* ── DASHBOARD ── */
+    .dash-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+    .dash-card-title {
+        font-size: 0.8rem;
+        font-weight: 600;
+        opacity: 0.7;
+    }
+    .dash-badge {
+        font-size: 0.7rem;
+        padding: 0.15rem 0.5rem;
+        border-radius: 4px;
+        font-weight: 700;
+    }
+    .dash-badge.up {
+        background: rgba(16, 185, 129, 0.2);
+        color: #34d399;
+    }
+    .dash-big-num {
+        font-size: 1.75rem;
+        font-weight: 900;
+        margin-bottom: 1rem;
+        color: var(--translux-pink-300, #f9a8d4);
+    }
+    .tlux-off .dash-big-num {
+        color: #6366f1;
+    }
+    .mini-chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 4px;
+        height: 60px;
+        margin-bottom: 0.75rem;
+    }
+    .bar {
+        flex: 1;
+        background: rgba(236, 72, 153, 0.3);
+        border-radius: 2px 2px 0 0;
+        transition: background 0.3s;
+    }
+    .bar.active {
+        background: var(--translux-pink-500, #ec4899);
+    }
+    .tlux-off .bar {
+        background: rgba(99, 102, 241, 0.25);
+    }
+    .tlux-off .bar.active {
+        background: #6366f1;
+    }
+    .dash-sub {
+        font-size: 0.7rem;
+        opacity: 0.5;
+    }
+
+    /* ── AUTH ── */
+    .auth-logo {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 0.75rem;
+    }
+    .auth-title {
+        text-align: center;
+        font-size: 1.1rem;
+        font-weight: 800;
+        margin: 0 0 1.25rem;
+    }
+    .auth-field {
+        margin-bottom: 0.75rem;
+    }
+    .auth-field label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        opacity: 0.65;
+        display: block;
+        margin-bottom: 0.25rem;
+    }
+    .auth-input {
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.7);
+        font-family: monospace;
+    }
+    .tlux-off .auth-input {
+        background: #f9f9f9;
+        border-color: #ddd;
+        color: #555;
+    }
+    .auth-btn {
+        width: 100%;
+        padding: 0.65rem;
+        margin-top: 0.25rem;
+        border-radius: 6px;
+        background: var(--translux-pink-500, #ec4899);
+        color: white;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .tlux-off .auth-btn {
+        background: #6366f1;
+    }
+    .auth-footer {
+        font-size: 0.75rem;
+        text-align: center;
+        margin-top: 0.75rem;
+        opacity: 0.6;
+    }
+    .auth-footer a {
+        color: var(--translux-pink-400, #f472b6);
+    }
+
+    @media (max-width: 768px) {
+        .slide-inner {
+            grid-template-columns: 1fr;
+        }
+        .slide-code-block {
+            display: none;
+        }
+    }
+</style>

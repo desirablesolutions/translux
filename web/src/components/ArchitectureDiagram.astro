@@ -1,0 +1,362 @@
+---
+
+---
+
+<div class="arch-container">
+    <div class="arch-header">
+        <h3 class="arch-title">🏗️ Framework Architecture</h3>
+        <p class="arch-sub">
+            The TRANSLUX context engine drives a 4-state Finite State Machine
+            (FSM) across all bound surfaces, using native CSS nested selectors
+            and zero runtime overhead.
+        </p>
+    </div>
+
+    <div class="arch-diagram">
+        <!-- FSM States flow -->
+        <div class="fsm-flow">
+            <div class="fsm-node node-idle">
+                <div class="node-icon">💤</div>
+                <div class="node-label">IDLE</div>
+                <div class="node-desc">
+                    Default surface state. Glass effect applied. No interaction
+                    detected.
+                </div>
+            </div>
+            <div class="fsm-arrow">
+                <div class="arrow-label">mouseenter</div>
+                <div class="arrow-line">→</div>
+            </div>
+            <div class="fsm-node node-observed">
+                <div class="node-icon">👁️</div>
+                <div class="node-label">OBSERVED</div>
+                <div class="node-desc">
+                    Pointer within bounds. Glow intensifies. Nested children
+                    stay dark.
+                </div>
+            </div>
+            <div class="fsm-arrow">
+                <div class="arrow-label">focus / click</div>
+                <div class="arrow-line">→</div>
+            </div>
+            <div class="fsm-node node-engaged">
+                <div class="node-icon">🔥</div>
+                <div class="node-label">ENGAGED</div>
+                <div class="node-desc">
+                    Focused element. Pink outline visible. Nested
+                    `*:focus-visible *` cleared.
+                </div>
+            </div>
+            <div class="fsm-arrow">
+                <div class="arrow-label">input / drag</div>
+                <div class="arrow-line">→</div>
+            </div>
+            <div class="fsm-node node-interacting">
+                <div class="node-icon">⚡</div>
+                <div class="node-label">INTERACTING</div>
+                <div class="node-desc">
+                    Active input. Maximum translucency shift. Sub-elements
+                    engaged.
+                </div>
+            </div>
+        </div>
+
+        <!-- Adapter Layer -->
+        <div class="adapter-layer">
+            <div class="adapter-title">Framework Adapters</div>
+            <div class="adapters">
+                <div class="adapter-pill">
+                    <svg
+                        class="adapter-icon"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        ><path
+                            d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                        ></path></svg
+                    >
+                    React
+                </div>
+                <div class="adapter-pill">
+                    <svg
+                        class="adapter-icon"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        ><polygon points="12 2 22 20 2 20"></polygon></svg
+                    >
+                    Vue
+                </div>
+                <div class="adapter-pill">
+                    <svg
+                        class="adapter-icon"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        ><circle cx="12" cy="12" r="10"></circle><path
+                            d="M16 8l-8 8M8 8l8 8"></path></svg
+                    >
+                    Solid
+                </div>
+                <div class="adapter-pill">
+                    <svg
+                        class="adapter-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        ><rect x="3" y="3" width="18" height="18" rx="2"
+                        ></rect><path d="M9 9h6M9 12h6M9 15h4"></path></svg
+                    >
+                    Vanilla
+                </div>
+                <div class="adapter-pill">
+                    <svg
+                        class="adapter-icon"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        ><path
+                            d="M12 2a10 10 0 110 20A10 10 0 0112 2zm0 1.5a8.5 8.5 0 100 17 8.5 8.5 0 000-17z"
+                        ></path></svg
+                    >
+                    Astro
+                </div>
+            </div>
+        </div>
+
+        <!-- Key constraints -->
+        <div class="constraints-row">
+            <div class="constraint-item">
+                <span class="constraint-icon">🔒</span>
+                <span class="constraint-text"
+                    >Nested selectors via CSS `:has()` — zero JS event bridging
+                    required</span
+                >
+            </div>
+            <div class="constraint-item">
+                <span class="constraint-icon">🎨</span>
+                <span class="constraint-text"
+                    >Single CSS variable sheet: `--glass-bg`, `--glass-blur`,
+                    `--glass-shadow`, `--glass-border`</span
+                >
+            </div>
+            <div class="constraint-item">
+                <span class="constraint-icon">⚖️</span>
+                <span class="constraint-text"
+                    >IEEE-830 spec compliant state model — spec shipped with the
+                    library</span
+                >
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .arch-container {
+        background: var(--glass-bg);
+        backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        padding: 2.5rem;
+        margin: 2rem 0;
+        box-shadow: var(--glass-shadow);
+    }
+
+    .arch-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .arch-title {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--sl-color-text);
+        margin: 0 0 0.5rem;
+    }
+
+    .arch-sub {
+        color: var(--sl-color-text-accent);
+        font-size: 0.9rem;
+        margin: 0;
+        max-width: 65ch;
+    }
+
+    /* FSM Flow */
+    .fsm-flow {
+        display: flex;
+        align-items: stretch;
+        gap: 0;
+        overflow-x: auto;
+        padding-bottom: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .fsm-node {
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 12px;
+        padding: 1.25rem;
+        flex: 1;
+        min-width: 140px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.4rem;
+        border: 2px solid transparent;
+        transition: all 0.3s;
+        cursor: default;
+    }
+
+    .fsm-node:hover {
+        transform: translateY(-4px);
+    }
+
+    .node-idle {
+        border-color: rgba(148, 163, 184, 0.3);
+    }
+    .node-idle:hover {
+        border-color: rgba(148, 163, 184, 0.7);
+        box-shadow: 0 8px 20px rgba(148, 163, 184, 0.15);
+    }
+
+    .node-observed {
+        border-color: rgba(96, 165, 250, 0.3);
+    }
+    .node-observed:hover {
+        border-color: rgba(96, 165, 250, 0.7);
+        box-shadow: 0 8px 20px rgba(96, 165, 250, 0.2);
+    }
+
+    .node-engaged {
+        border-color: rgba(236, 72, 153, 0.4);
+    }
+    .node-engaged:hover {
+        border-color: rgba(236, 72, 153, 0.9);
+        box-shadow: 0 8px 20px rgba(236, 72, 153, 0.25);
+    }
+
+    .node-interacting {
+        border-color: rgba(251, 191, 36, 0.4);
+    }
+    .node-interacting:hover {
+        border-color: rgba(251, 191, 36, 0.9);
+        box-shadow: 0 8px 20px rgba(251, 191, 36, 0.2);
+    }
+
+    .node-icon {
+        font-size: 1.75rem;
+    }
+
+    .node-label {
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--sl-color-text);
+    }
+
+    .node-desc {
+        font-size: 0.72rem;
+        color: var(--sl-color-text-accent);
+        line-height: 1.4;
+    }
+
+    .fsm-arrow {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0 0.5rem;
+        gap: 0.25rem;
+        flex-shrink: 0;
+    }
+
+    .arrow-label {
+        font-size: 0.65rem;
+        color: rgba(244, 114, 182, 0.6);
+        white-space: nowrap;
+        font-family: monospace;
+    }
+
+    .arrow-line {
+        font-size: 1.5rem;
+        color: rgba(244, 114, 182, 0.5);
+    }
+
+    /* Adapters */
+    .adapter-layer {
+        margin-bottom: 2rem;
+    }
+
+    .adapter-title {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--sl-color-text-accent);
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+    }
+
+    .adapters {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+
+    .adapter-pill {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        background: rgba(236, 72, 153, 0.08);
+        border: 1px solid rgba(236, 72, 153, 0.2);
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--sl-color-text);
+        cursor: default;
+        transition: all 0.2s;
+    }
+
+    .adapter-pill:hover {
+        background: rgba(236, 72, 153, 0.2);
+        border-color: rgba(236, 72, 153, 0.5);
+    }
+
+    .adapter-icon {
+        width: 16px;
+        height: 16px;
+        color: var(--translux-pink-400);
+    }
+
+    /* Constraints */
+    .constraints-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 0.75rem;
+    }
+
+    .constraint-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        background: rgba(0, 0, 0, 0.15);
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        font-size: 0.8rem;
+        color: var(--sl-color-text-accent);
+        line-height: 1.45;
+    }
+
+    .constraint-icon {
+        flex-shrink: 0;
+        font-size: 1rem;
+    }
+
+    @media (max-width: 640px) {
+        .fsm-flow {
+            flex-direction: column;
+        }
+        .fsm-arrow {
+            flex-direction: row;
+            padding: 0.25rem 0;
+            transform: rotate(90deg);
+        }
+    }
+</style>
