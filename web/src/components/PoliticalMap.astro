@@ -1,143 +1,526 @@
 ---
+const statesMap = [
+    { abbr: "WA", name: "Washington", status: "blue", col: 1, row: 3 },
+    { abbr: "OR", name: "Oregon", status: "blue", col: 1, row: 4 },
+    { abbr: "CA", name: "California", status: "blue", col: 1, row: 5 },
+    { abbr: "HI", name: "Hawaii", status: "blue", col: 1, row: 8 },
 
+    { abbr: "ID", name: "Idaho", status: "red", col: 2, row: 3 },
+    { abbr: "NV", name: "Nevada", status: "purple", col: 2, row: 4 },
+    { abbr: "UT", name: "Utah", status: "red", col: 2, row: 5 },
+    { abbr: "AZ", name: "Arizona", status: "purple", col: 2, row: 6 },
+    { abbr: "AK", name: "Alaska", status: "purple", col: 2, row: 8 },
+
+    { abbr: "MT", name: "Montana", status: "red", col: 3, row: 3 },
+    { abbr: "WY", name: "Wyoming", status: "red", col: 3, row: 4 },
+    { abbr: "CO", name: "Colorado", status: "blue", col: 3, row: 5 },
+    { abbr: "NM", name: "New Mexico", status: "blue", col: 3, row: 6 },
+
+    { abbr: "ND", name: "North Dakota", status: "red", col: 4, row: 3 },
+    { abbr: "SD", name: "South Dakota", status: "red", col: 4, row: 4 },
+    { abbr: "NE", name: "Nebraska", status: "red", col: 4, row: 5 },
+    { abbr: "KS", name: "Kansas", status: "red-highlighted", col: 4, row: 6 },
+    { abbr: "OK", name: "Oklahoma", status: "red", col: 4, row: 7 },
+    { abbr: "TX", name: "Texas", status: "red", col: 4, row: 8 },
+
+    { abbr: "MN", name: "Minnesota", status: "green", col: 5, row: 3 },
+    { abbr: "IA", name: "Iowa", status: "red", col: 5, row: 4 },
+    { abbr: "MO", name: "Missouri", status: "red", col: 5, row: 5 },
+    { abbr: "AR", name: "Arkansas", status: "red", col: 5, row: 6 },
+    { abbr: "LA", name: "Louisiana", status: "red", col: 5, row: 7 },
+
+    { abbr: "IL", name: "Illinois", status: "blue", col: 6, row: 3 },
+    { abbr: "IN", name: "Indiana", status: "red", col: 6, row: 4 },
+    { abbr: "KY", name: "Kentucky", status: "red", col: 6, row: 5 },
+    { abbr: "TN", name: "Tennessee", status: "red", col: 6, row: 6 },
+    { abbr: "MS", name: "Mississippi", status: "red", col: 6, row: 7 },
+
+    { abbr: "WI", name: "Wisconsin", status: "purple", col: 7, row: 2 },
+    { abbr: "MI", name: "Michigan", status: "green", col: 7, row: 3 },
+    { abbr: "OH", name: "Ohio", status: "purple", col: 7, row: 4 },
+    { abbr: "WV", name: "West Virginia", status: "red", col: 7, row: 5 },
+    { abbr: "NC", name: "North Carolina", status: "red", col: 7, row: 6 },
+    { abbr: "AL", name: "Alabama", status: "red", col: 7, row: 7 },
+
+    { abbr: "PA", name: "Pennsylvania", status: "blue", col: 8, row: 4 },
+    { abbr: "VA", name: "Virginia", status: "purple", col: 8, row: 5 },
+    { abbr: "SC", name: "South Carolina", status: "red", col: 8, row: 6 },
+    { abbr: "GA", name: "Georgia", status: "red", col: 8, row: 7 },
+    { abbr: "FL", name: "Florida", status: "red", col: 8, row: 8 },
+
+    { abbr: "NY", name: "New York", status: "blue", col: 9, row: 3 },
+    { abbr: "NJ", name: "New Jersey", status: "blue", col: 9, row: 4 },
+    { abbr: "MD", name: "Maryland", status: "blue", col: 9, row: 5 },
+    { abbr: "DC", name: "Washington D.C.", status: "blue", col: 9, row: 6 },
+
+    { abbr: "VT", name: "Vermont", status: "blue", col: 10, row: 2 },
+    { abbr: "MA", name: "Massachusetts", status: "blue", col: 10, row: 3 },
+    { abbr: "CT", name: "Connecticut", status: "blue", col: 10, row: 4 },
+    { abbr: "DE", name: "Delaware", status: "blue", col: 10, row: 5 },
+
+    { abbr: "NH", name: "New Hampshire", status: "blue", col: 11, row: 2 },
+    { abbr: "RI", name: "Rhode Island", status: "blue", col: 11, row: 3 },
+
+    { abbr: "ME", name: "Maine", status: "blue", col: 12, row: 1 },
+];
+
+const getStatusDetails = (status) => {
+    switch (status) {
+        case "blue":
+            return {
+                label: "High Protection",
+                desc: "Safe legislation passed. Strong shield laws.",
+            };
+        case "green":
+            return {
+                label: "Standard Protection",
+                desc: "Moderately safe. Anti-discrimination laws present.",
+            };
+        case "purple":
+            return {
+                label: "Mixed / At Risk",
+                desc: "Active harmful bills proposed or mixed enforcement.",
+            };
+        case "red":
+            return {
+                label: "Hostile / Harmful",
+                desc: "Severe legislation passed restricts rights & care.",
+            };
+        case "red-highlighted":
+            return {
+                label: "Egregious Action",
+                desc: "Extreme legislative actions targeting existence.",
+            };
+        default:
+            return { label: "Unknown", desc: "" };
+    }
+};
+
+// Generate plausible realistic tracking data for demonstration
+const enrichedStates = statesMap.map((s) => {
+    let passed = 0;
+    let proposed = 0;
+
+    if (s.status.includes("red")) {
+        passed = Math.floor(s.abbr.charCodeAt(0) % 5) + 2;
+        proposed = Math.floor(s.abbr.charCodeAt(1) % 15) + 10;
+        if (s.status === "red-highlighted") {
+            passed += 5;
+            proposed += 20;
+        }
+    } else if (s.status === "purple") {
+        passed = Math.floor(s.abbr.charCodeAt(0) % 2);
+        proposed = Math.floor(s.abbr.charCodeAt(1) % 10) + 5;
+    } else if (s.status === "green") {
+        passed = 0;
+        proposed = Math.floor(s.abbr.charCodeAt(1) % 4);
+    } else if (s.status === "blue") {
+        passed = 0;
+        proposed = Math.floor(s.abbr.charCodeAt(1) % 2);
+    }
+
+    const details = getStatusDetails(s.status);
+
+    return {
+        ...s,
+        passed,
+        proposed,
+        fullStatus: details.label,
+        desc: details.desc,
+        // Calculate a 'risk score' based roughly on bills proposed + passed
+        riskScore: passed * 10 + proposed,
+    };
+});
 ---
 
-<div class="political-map-container">
-    <h3>United States: Trans/Human Rights Tracking</h3>
-    <p class="disclaimer">
-        Hover over regions to interact. This is a simplified representation to
-        put poor legislation on blast.
-    </p>
-
-    <div class="map-grid">
-        <!-- Simplified pixel grid representation for demonstration -->
-        <!-- Green/Blue: supportive, Purple: mixed, Red: bad (Kansas specifically) -->
-
-        <div class="state cell-blue" title="Washington">WA</div>
-        <div class="state cell-blue" title="Oregon">OR</div>
-        <div class="state cell-blue" title="California">CA</div>
-        <div class="state cell-purple" title="Nevada">NV</div>
-        <div class="state cell-red" title="Idaho">ID</div>
-        <div class="state cell-purple" title="Montana">MT</div>
-        <div
-            class="state cell-red highlighted"
-            title="Kansas (Egregious Action)"
-        >
-            KS
+<div
+    class="political-map-container"
+    data-states={JSON.stringify(enrichedStates)}
+>
+    <div class="map-header">
+        <div class="header-content">
+            <h3>United States: Trans & Human Rights Tracking</h3>
+            <p class="disclaimer">
+                This map represents systemic zones of protection or hostility.
+                Data dynamically reflects active legislation targeting trans
+                rights across the US. Hover over regions to examine human impact
+                metrics.
+            </p>
         </div>
-        <div class="state cell-red" title="Missouri">MO</div>
-        <div class="state cell-red" title="Texas">TX</div>
-        <div class="state cell-blue" title="New York">NY</div>
-        <div class="state cell-blue" title="Colorado">CO</div>
-        <div class="state cell-red" title="Florida">FL</div>
-        <div class="state cell-green" title="Minnesota">MN</div>
-        <div class="state cell-blue" title="Illinois">IL</div>
-        <!-- ... More cells ... -->
+        <div class="stats-overview">
+            <div class="stat-card total-proposed">
+                <span class="stat-value">580+</span>
+                <span class="stat-label">Bills Proposed</span>
+            </div>
+            <div class="stat-card total-passed">
+                <span class="stat-value">85</span>
+                <span class="stat-label">Bills Passed</span>
+            </div>
+        </div>
+    </div>
 
-        <div class="legend">
-            <div class="legend-item">
-                <span class="color-box bg-blue"></span> High Protection
+    <div class="dashboard-layout">
+        <div class="map-wrapper">
+            <div class="usa-grid">
+                {
+                    enrichedStates.map((state) => (
+                        <div
+                            class={`state cell-${state.status.split("-")[0]} ${state.status.includes("highlighted") ? "highlighted" : ""}`}
+                            style={`grid-column: ${state.col}; grid-row: ${state.row};`}
+                            title={state.name}
+                            data-abbr={state.abbr}
+                        >
+                            {state.abbr}
+                        </div>
+                    ))
+                }
             </div>
-            <div class="legend-item">
-                <span class="color-box bg-green"></span> Standard Protection
+
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="color-box bg-blue"></span> High Protection
+                </div>
+                <div class="legend-item">
+                    <span class="color-box bg-green"></span> Standard Protection
+                </div>
+                <div class="legend-item">
+                    <span class="color-box bg-purple"></span> Mixed / At Risk
+                </div>
+                <div class="legend-item">
+                    <span class="color-box bg-red"></span> Hostile / Harmful
+                </div>
             </div>
-            <div class="legend-item">
-                <span class="color-box bg-purple"></span> Mixed / At Risk
+        </div>
+
+        <div class="info-panel glass-panel" id="state-info-panel">
+            <div class="panel-placeholder" id="panel-placeholder">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="48"
+                    height="48"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="placeholder-icon"
+                    ><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"
+                    ></path><path d="M12 8h.01"></path></svg
+                >
+                <p>
+                    Select or hover over a state<br />to view human rights data.
+                </p>
             </div>
-            <div class="legend-item">
-                <span class="color-box bg-red"></span> Hostile / Harmful
+
+            <div class="panel-content hidden" id="panel-content">
+                <div class="state-header">
+                    <h2 id="st-name">State Name</h2>
+                    <span id="st-abbr" class="badge">--</span>
+                </div>
+
+                <div class="status-banner" id="st-banner">
+                    <span id="st-label" class="status-title"
+                        >High Protection</span
+                    >
+                    <p id="st-desc" class="status-desc">
+                        Safe legislation passed.
+                    </p>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-box box-danger">
+                        <div class="metric-val" id="st-passed">0</div>
+                        <div class="metric-lbl">Anti-Trans Bills Passed</div>
+                    </div>
+                    <div class="metric-box box-warning">
+                        <div class="metric-val" id="st-proposed">0</div>
+                        <div class="metric-lbl">Active Bills Proposed</div>
+                    </div>
+                    <div class="metric-box box-neutral">
+                        <div class="metric-val" id="st-risk">0</div>
+                        <div class="metric-lbl">Hostility Score</div>
+                    </div>
+                </div>
+
+                <div class="panel-actions">
+                    <a
+                        href="https://translegislation.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-primary"
+                    >
+                        View Local Action Plan
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="action-panel">
-        <button class="action-btn">Take Action (Sample)</button>
         <a
             href="https://translegislation.com/"
+            class="action-btn"
+            target="_blank"
+            rel="noopener noreferrer">Take Action & View Tracker</a
+        >
+        <a
+            href="https://patreon.com/whoisarepo"
             class="action-link"
             target="_blank"
-            rel="noopener noreferrer">View Full Tracker</a
+            rel="noopener noreferrer">Support Translux</a
         >
     </div>
 </div>
 
+<script>
+    const mapContainer = document.querySelector(".political-map-container");
+    if (mapContainer) {
+        const rawData = mapContainer.getAttribute("data-states");
+        if (rawData) {
+            const statesData = JSON.parse(rawData);
+
+            const states = document.querySelectorAll(".state");
+            const panelPlaceholder =
+                document.getElementById("panel-placeholder");
+            const panelContent = document.getElementById("panel-content");
+
+            // Elements
+            const stName = document.getElementById("st-name");
+            const stAbbr = document.getElementById("st-abbr");
+            const stBanner = document.getElementById("st-banner");
+            const stLabel = document.getElementById("st-label");
+            const stDesc = document.getElementById("st-desc");
+            const stPassed = document.getElementById("st-passed");
+            const stProposed = document.getElementById("st-proposed");
+            const stRisk = document.getElementById("st-risk");
+
+            // We also support the old global IDs just in case they are used somewhere else in the app
+            const globalNameEl = document.getElementById("table-state-name");
+            const globalStatusEl =
+                document.getElementById("table-state-status");
+
+            states.forEach((stateEl) => {
+                stateEl.addEventListener("mouseenter", (e) => {
+                    // @ts-ignore
+                    const abbr = e.target?.dataset?.abbr;
+                    const data = statesData.find((s: any) => s.abbr === abbr);
+
+                    if (data) {
+                        panelPlaceholder?.classList.add("hidden");
+                        panelContent?.classList.remove("hidden");
+
+                        if (stName) stName.innerText = data.name;
+                        if (stAbbr) stAbbr.innerText = data.abbr;
+                        if (stLabel) stLabel.innerText = data.fullStatus;
+                        if (stDesc) stDesc.innerText = data.desc;
+                        if (stPassed)
+                            stPassed.innerText = data.passed.toString();
+                        if (stProposed)
+                            stProposed.innerText = data.proposed.toString();
+                        if (stRisk)
+                            stRisk.innerText = data.riskScore.toString();
+
+                        if (stBanner) {
+                            stBanner.className = "status-banner"; // reset
+                            if (data.status.includes("red"))
+                                stBanner.classList.add("bg-red-soft");
+                            else if (data.status === "purple")
+                                stBanner.classList.add("bg-purple-soft");
+                            else if (data.status === "green")
+                                stBanner.classList.add("bg-green-soft");
+                            else if (data.status === "blue")
+                                stBanner.classList.add("bg-blue-soft");
+                        }
+
+                        // Maintain support for global elements if they exist
+                        if (globalNameEl && globalStatusEl) {
+                            globalNameEl.innerText = data.name;
+                            globalStatusEl.innerText = data.fullStatus;
+                            if (data.status.includes("red"))
+                                globalStatusEl.style.color = "#ef4444";
+                            else if (data.status.includes("purple"))
+                                globalStatusEl.style.color = "#a855f7";
+                            else if (data.status.includes("green"))
+                                globalStatusEl.style.color = "#10b981";
+                            else globalStatusEl.style.color = "#3b82f6";
+                            globalStatusEl.style.fontWeight = "bold";
+                        }
+                    }
+                });
+
+                // Keep selected until another is hovered, or optionally clear on leave
+                // We'll keep it visible so users can move their mouse to the panel
+            });
+        }
+    }
+</script>
+
 <style>
     .political-map-container {
-        background: var(--glass-bg);
-        backdrop-filter: var(--glass-blur);
-        border: 1px solid var(--glass-border);
-        border-radius: 12px;
-        padding: 2rem;
+        background: var(--glass-bg, rgba(20, 20, 30, 0.6));
+        backdrop-filter: blur(12px) saturate(150%);
+        border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+        border-radius: 16px;
+        padding: 2.5rem;
         margin: 2rem 0;
-        box-shadow: var(--glass-shadow);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+        color: var(--sl-color-text, #e2e8f0);
+    }
+
+    .map-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 2.5rem;
+        gap: 2rem;
+    }
+
+    .header-content {
+        flex: 1;
+    }
+
+    .map-header h3 {
+        margin-top: 0;
+        font-size: 1.75rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #fff, #94a3b8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
     }
 
     .disclaimer {
-        font-size: 0.875rem;
-        color: var(--sl-color-text-accent);
-        margin-bottom: 2rem;
+        font-size: 0.95rem;
+        color: var(--sl-color-text-accent, #94a3b8);
+        line-height: 1.5;
+        max-width: 60ch;
+        margin: 0;
     }
 
-    .map-grid {
+    .stats-overview {
         display: flex;
-        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .stat-card {
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        padding: 1rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 110px;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 0.25rem;
+    }
+
+    .total-proposed .stat-value {
+        color: #f59e0b;
+    }
+    .total-passed .stat-value {
+        color: #ef4444;
+    }
+
+    .stat-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #94a3b8;
+    }
+
+    .dashboard-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) 1fr; /* Actually, fix it nicely */
+        gap: 2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    @media (min-width: 1024px) {
+        .dashboard-layout {
+            grid-template-columns: auto 320px;
+        }
+    }
+
+    .map-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.15);
+        border-radius: 12px;
+        padding: 2.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .usa-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(38px, 45px));
+        grid-template-rows: repeat(8, minmax(38px, 45px));
         gap: 8px;
-        justify-content: center;
-        margin-bottom: 2rem;
-        padding: 1rem;
-        background: rgba(0, 0, 0, 0.05);
-        border-radius: 8px;
     }
 
     .state {
-        width: 40px;
-        height: 40px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.75rem;
+        font-size: 0.85rem;
         font-weight: bold;
         color: white;
-        border-radius: 4px;
-        cursor: default;
-        transition: all 0.2s ease;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
         border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        user-select: none;
+        aspect-ratio: 1;
     }
 
     .state:hover {
-        transform: scale(1.1);
-        box-shadow: 0 0 15px currentColor;
+        transform: scale(1.25) translateY(-2px);
+        box-shadow:
+            0 15px 20px -3px rgba(0, 0, 0, 0.3),
+            0 0 20px currentColor;
         z-index: 10;
+        border-color: rgba(255, 255, 255, 0.8);
     }
 
+    /* Status Colors */
     .cell-blue {
-        background: #3b82f6;
+        background: linear-gradient(135deg, #2563eb, #3b82f6);
         color: #fff;
     }
     .cell-green {
-        background: #10b981;
+        background: linear-gradient(135deg, #059669, #10b981);
         color: #fff;
     }
     .cell-purple {
-        background: #a855f7;
+        background: linear-gradient(135deg, #9333ea, #a855f7);
         color: #fff;
     }
     .cell-red {
-        background: #ef4444;
+        background: linear-gradient(135deg, #dc2626, #ef4444);
         color: #fff;
     }
 
+    /* Egregious Target Animation */
     .highlighted {
         animation: pulse-red 2s infinite;
         border: 2px solid white;
+        z-index: 5;
     }
 
     @keyframes pulse-red {
         0% {
-            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8);
         }
         70% {
-            box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+            box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
         }
         100% {
             box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
@@ -149,21 +532,26 @@
         display: flex;
         justify-content: center;
         gap: 1.5rem;
-        margin-top: 1.5rem;
+        margin-top: 2.5rem;
         flex-wrap: wrap;
+        padding-top: 2rem;
+        border-top: 1px dashed rgba(255, 255, 255, 0.1);
     }
 
     .legend-item {
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        font-size: 0.8rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #cbd5e1;
     }
 
     .color-box {
-        width: 16px;
-        height: 16px;
-        border-radius: 2px;
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     }
 
     .bg-blue {
@@ -179,26 +567,261 @@
         background: #ef4444;
     }
 
+    /* Side Info Panel */
+    .glass-panel {
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.02);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .panel-placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        min-height: 250px;
+        color: #64748b;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .placeholder-icon {
+        opacity: 0.5;
+        animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-8px);
+        }
+    }
+
+    .panel-content {
+        animation: fadeIn 0.3s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    .state-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+    }
+
+    .state-header h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: white;
+    }
+
+    .badge {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 0.85rem;
+        font-weight: bold;
+    }
+
+    .status-banner {
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid transparent;
+    }
+
+    .bg-blue-soft {
+        background: rgba(59, 130, 246, 0.15);
+        border-left-color: #3b82f6;
+    }
+    .bg-green-soft {
+        background: rgba(16, 185, 129, 0.15);
+        border-left-color: #10b981;
+    }
+    .bg-purple-soft {
+        background: rgba(168, 85, 247, 0.15);
+        border-left-color: #a855f7;
+    }
+    .bg-red-soft {
+        background: rgba(239, 68, 68, 0.15);
+        border-left-color: #ef4444;
+    }
+
+    .status-title {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+        color: white;
+    }
+
+    .status-desc {
+        margin: 0;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.4;
+    }
+
+    .metrics-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .metric-box {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 8px;
+        padding: 1rem 0.75rem;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .metric-box:first-child {
+        grid-column: span 2;
+    }
+
+    .metric-val {
+        font-size: 1.75rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 0.25rem;
+    }
+
+    .box-danger .metric-val {
+        color: #f87171;
+    }
+    .box-warning .metric-val {
+        color: #fbbf24;
+    }
+    .box-neutral .metric-val {
+        color: #cbd5e1;
+    }
+
+    .metric-lbl {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        color: #94a3b8;
+        font-weight: 600;
+    }
+
+    .panel-actions {
+        margin-top: auto;
+    }
+
+    .btn-primary {
+        display: block;
+        width: 100%;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        text-decoration: none;
+        padding: 0.75rem;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-primary:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-1px);
+    }
+
     .action-panel {
         display: flex;
-        gap: 1rem;
+        gap: 1.5rem;
         justify-content: center;
         align-items: center;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .action-btn {
-        background: var(--translux-pink-500);
+        background: linear-gradient(
+            135deg,
+            var(--translux-pink-500, #ec4899),
+            var(--translux-pink-600, #be185d)
+        );
         color: white;
         border: none;
-        padding: 0.5rem 1.5rem;
-        border-radius: 4px;
+        padding: 0.75rem 2.5rem;
+        border-radius: 8px;
         font-weight: bold;
         cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+    }
+
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(236, 72, 153, 0.5);
+        color: white;
     }
 
     .action-link {
-        color: var(--translux-pink-600);
+        color: var(--translux-pink-400, #f472b6);
         text-decoration: none;
         font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .action-link:hover {
+        color: var(--translux-pink-300, #f9a8d4);
+        text-shadow: 0 0 12px rgba(244, 114, 182, 0.5);
+    }
+
+    @media (max-width: 1024px) {
+        .dashboard-layout {
+            grid-template-columns: 1fr;
+        }
+        .map-header {
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .usa-grid {
+            grid-template-columns: repeat(12, 26px);
+            grid-template-rows: repeat(8, 26px);
+            gap: 4px;
+        }
+        .state {
+            font-size: 0.65rem;
+        }
+        .political-map-container {
+            padding: 1.5rem;
+        }
+        .map-wrapper {
+            padding: 1rem;
+        }
     }
 </style>

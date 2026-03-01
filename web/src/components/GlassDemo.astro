@@ -1,0 +1,200 @@
+---
+
+---
+
+<div class="glass-demo-container">
+    <div class="demo-controls">
+        <h3>Design System Controls</h3>
+
+        <div class="control-group">
+            <label for="blur-dial"
+                >Backdrop Blur: <span id="blur-val">16</span>px</label
+            >
+            <input type="range" id="blur-dial" min="0" max="64" value="16" />
+        </div>
+
+        <div class="control-group">
+            <label for="opacity-dial"
+                >Background Opacity: <span id="opacity-val">65</span>%</label
+            >
+            <input
+                type="range"
+                id="opacity-dial"
+                min="0"
+                max="100"
+                value="65"
+            />
+        </div>
+
+        <div class="control-group">
+            <label for="glow-dial"
+                >Glow Intensity: <span id="glow-val">15</span>%</label
+            >
+            <input type="range" id="glow-dial" min="0" max="100" value="15" />
+        </div>
+    </div>
+
+    <div class="preview-stage">
+        <div class="interactive-glass-card" tabindex="0">
+            <h4>Interactive Target</h4>
+            <p>
+                I am bound by the TRANSLUX explicit FSM. I utilize native
+                nested-selector outline removal.
+            </p>
+            <div class="nested-interactive" tabindex="0">
+                Nested Focusable (Outline hidden on parent focus via
+                `*:focus-visible *`)
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const blurDial = document.getElementById("blur-dial");
+    const opacityDial = document.getElementById("opacity-dial");
+    const glowDial = document.getElementById("glow-dial");
+
+    const blurVal = document.getElementById("blur-val");
+    const opacityVal = document.getElementById("opacity-val");
+    const glowVal = document.getElementById("glow-val");
+
+    function updateStyles() {
+        const blur = blurDial.value;
+        const opacity = (opacityDial.value / 100).toFixed(2);
+        const glow = (glowDial.value / 100).toFixed(2);
+
+        blurVal.innerText = blur;
+        opacityVal.innerText = opacityDial.value;
+        glowVal.innerText = glowDial.value;
+
+        // Apply via CSS variables to the document root safely, falling back to local if needed
+        document.documentElement.style.setProperty(
+            "--glass-blur",
+            `blur(${blur}px)`,
+        );
+        document.documentElement.style.setProperty(
+            "--glass-bg",
+            `rgba(253, 242, 248, ${opacity})`,
+        );
+
+        // In dark mode we use a specific dark-theme variable color, let's keep it robust
+        const isDark =
+            document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+            document.documentElement.style.setProperty(
+                "--glass-bg",
+                `rgba(20, 5, 12, ${opacity})`,
+            );
+            document.documentElement.style.setProperty(
+                "--glass-shadow",
+                `0 8px 32px 0 rgba(219, 39, 119, ${glow})`,
+            );
+        } else {
+            document.documentElement.style.setProperty(
+                "--glass-shadow",
+                `0 8px 32px 0 rgba(236, 72, 153, ${glow})`,
+            );
+        }
+    }
+
+    blurDial.addEventListener("input", updateStyles);
+    opacityDial.addEventListener("input", updateStyles);
+    glowDial.addEventListener("input", updateStyles);
+</script>
+
+<style>
+    .glass-demo-container {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 2rem;
+        margin: 3rem 0;
+        padding: 2rem;
+        background: var(--glass-bg);
+        backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        box-shadow: var(--glass-shadow);
+    }
+
+    .demo-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .control-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .control-group label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--sl-color-text);
+    }
+
+    .control-group input[type="range"] {
+        width: 100%;
+        cursor: pointer;
+        accent-color: var(--translux-pink-500);
+    }
+
+    .preview-stage {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: url("https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&q=80")
+            center/cover;
+        border-radius: 8px;
+        padding: 3rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .preview-stage::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+    .interactive-glass-card {
+        position: relative;
+        background: var(--glass-bg);
+        backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
+        padding: 2rem;
+        border-radius: 12px;
+        color: var(--sl-color-text);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .interactive-glass-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px 0 rgba(236, 72, 153, 0.3);
+    }
+
+    .nested-interactive {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        border: 1px dashed var(--translux-pink-400);
+        border-radius: 6px;
+        text-align: center;
+        font-size: 0.85rem;
+        transition: all 0.2s;
+        cursor: text;
+    }
+
+    .nested-interactive:hover {
+        background: rgba(244, 114, 182, 0.1);
+    }
+
+    @media (max-width: 768px) {
+        .glass-demo-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
