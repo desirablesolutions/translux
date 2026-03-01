@@ -1,21 +1,28 @@
 ---
-import type { Props } from '@astrojs/starlight/props';
-import Default from '@astrojs/starlight/components/Footer.astro';
+import type { Props } from "@astrojs/starlight/props";
+import Default from "@astrojs/starlight/components/Footer.astro";
+import Cursor from "./Cursor.astro";
 ---
+
+<Cursor />
 
 <Default {...Astro.props}>
   <slot />
 </Default>
 
 <div class="trans-solidarity-footer">
-  <p>
-    Built with TRANSLUX. Showing solidarity with human and trans rights. 
-  </p>
-  <a href="https://translegislation.com/" target="_blank" rel="noopener noreferrer" class="flag-avatar" aria-label="Support Trans Rights">
+  <p>Built with TRANSLUX. Showing solidarity with human and trans rights.</p>
+  <a
+    href="https://translegislation.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="flag-avatar"
+    aria-label="Support Trans Rights"
+  >
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
-      <path fill="#5BCEFA" d="M0 0h1200v720H0z"/>
-      <path fill="#F5A9B8" d="M0 144h1200v432H0z"/>
-      <path fill="#FFF" d="M0 288h1200v144H0z"/>
+      <path fill="#5BCEFA" d="M0 0h1200v720H0z"></path>
+      <path fill="#F5A9B8" d="M0 144h1200v432H0z"></path>
+      <path fill="#FFF" d="M0 288h1200v144H0z"></path>
     </svg>
   </a>
 </div>
@@ -33,7 +40,7 @@ import Default from '@astrojs/starlight/components/Footer.astro';
     background: var(--glass-bg);
     border-radius: 8px;
   }
-  
+
   .trans-solidarity-footer p {
     font-size: 0.875rem;
     color: var(--sl-color-text);
@@ -48,7 +55,9 @@ import Default from '@astrojs/starlight/components/Footer.astro';
     display: inline-block;
     border: 2px solid var(--translux-pink-500);
     box-shadow: 0 0 10px rgba(244, 114, 182, 0.5);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
   }
 
   .flag-avatar:hover {

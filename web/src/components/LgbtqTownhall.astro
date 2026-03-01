@@ -1,174 +1,7 @@
 ---
 import PoliticalMap from "./PoliticalMap.astro";
 import ShowcaseCarousel from "./ShowcaseCarousel.astro";
-
-// ─── Executive Actions (curated public record, sourced) ───────────────────────
-const executiveActions = [
-    {
-        date: "Jan 20, 2025",
-        title: "Ending Government DEI Programs",
-        impact: "critical",
-        summary:
-            "EO signed revoking all federal diversity, equity & inclusion programs — disproportionately impacting LGBTQ+ federal workers.",
-        source: "https://www.whitehouse.gov/presidential-actions/2025/01/ending-illegal-discrimination-and-restoring-merit-based-opportunity/",
-        tag: "Employment",
-    },
-    {
-        date: "Jan 20, 2025",
-        title: "Gender Only Recognizes Two Sexes",
-        impact: "critical",
-        summary:
-            "EO directing all federal agencies to recognize only 'male' and 'female', effectively erasing non-binary and trans identities from federal records.",
-        source: "https://www.whitehouse.gov/presidential-actions/2025/01/defending-women-from-gender-ideology-extremism-and-restoring-biological-truth-to-the-federal-government/",
-        tag: "Identity",
-    },
-    {
-        date: "Jan 22, 2025",
-        title: "Reversing Military Trans Inclusion",
-        impact: "critical",
-        summary:
-            "EO reversing Biden-era policy and reinstating ban on transgender individuals serving in the US military.",
-        source: "https://www.whitehouse.gov/presidential-actions/2025/01/restoring-america-s-fighting-force/",
-        tag: "Military",
-    },
-    {
-        date: "Jan 28, 2025",
-        title: "Targeting CDC LGBTQ+ Health Resources",
-        impact: "high",
-        summary:
-            "Administration directed the CDC to remove LGBTQ+-specific health data resources, including HIV prevention materials, from public-facing websites.",
-        source: "https://www.hhs.gov/",
-        tag: "Healthcare",
-    },
-    {
-        date: "Feb 5, 2025",
-        title: "Education Anti-Trans Guidance",
-        impact: "high",
-        summary:
-            "Dept. of Education issued guidance threatening to withdraw Title IX funding from schools that allow transgender students to use facilities matching their gender identity.",
-        source: "https://www.ed.gov/",
-        tag: "Education",
-    },
-    {
-        date: "Feb 13, 2025",
-        title: "Prisons: Transgender Inmate Policy",
-        impact: "high",
-        summary:
-            "Federal Bureau of Prisons directed to house all inmates based on biological sex only, ending protections for incarcerated transgender people.",
-        source: "https://www.justice.gov/",
-        tag: "Incarceration",
-    },
-];
-
-// ─── Lawmakers on Record ──────────────────────────────────────────────────────
-const lawmakers = [
-    {
-        name: "Ron DeSantis",
-        role: "Former Governor",
-        state: "FL",
-        party: "R",
-        bills: ["HB 1557 (Don't Say Gay)", "SB 254 (Trans Healthcare)"],
-        action: "Signed",
-    },
-    {
-        name: "Greg Abbott",
-        role: "Governor",
-        state: "TX",
-        party: "R",
-        bills: ["SB 14 (Trans Youth Healthcare Ban)"],
-        action: "Signed",
-    },
-    {
-        name: "Mike Johnson",
-        role: "House Speaker",
-        state: "LA",
-        party: "R",
-        bills: ["SAFE Act (national gender care ban)"],
-        action: "Sponsored",
-    },
-    {
-        name: "Marjorie Taylor Greene",
-        role: "Representative",
-        state: "GA",
-        party: "R",
-        bills: ["Protect Children's Innocence Act"],
-        action: "Sponsored",
-    },
-    {
-        name: "Matt Gaetz",
-        role: "Former Representative",
-        state: "FL",
-        party: "R",
-        bills: ["Military trans ban bills"],
-        action: "Co-Sponsored",
-    },
-    {
-        name: "Ted Cruz",
-        role: "Senator",
-        state: "TX",
-        party: "R",
-        bills: ["Women's Bill of Rights (trans exclusion)"],
-        action: "Co-Sponsored",
-    },
-    {
-        name: "Tom Cotton",
-        role: "Senator",
-        state: "AR",
-        party: "R",
-        bills: ["Uniformed Services Protection Act"],
-        action: "Sponsored",
-    },
-    {
-        name: "Josh Hawley",
-        role: "Senator",
-        state: "MO",
-        party: "R",
-        bills: ["Parents Bill of Rights (anti-LGBTQ+)"],
-        action: "Sponsored",
-    },
-    {
-        name: "Sarah Huckabee Sanders",
-        role: "Governor",
-        state: "AR",
-        party: "R",
-        bills: ["Save Adolescents from Experimentation Act"],
-        action: "Signed",
-    },
-    {
-        name: "Kim Reynolds",
-        role: "Governor",
-        state: "IA",
-        party: "R",
-        bills: ["SF 538 (Trans Healthcare & Education)"],
-        action: "Signed",
-    },
-];
-
-// ─── Data Sources ─────────────────────────────────────────────────────────────
-const resources = [
-    {
-        name: "ACLU: Track LGBTQ+ Legislation",
-        url: "https://www.aclu.org/legislative-attacks-on-lgbtq-rights",
-        icon: "⚖️",
-    },
-    {
-        name: "Trans Legislation Tracker",
-        url: "https://translegislation.com/",
-        icon: "🏳️‍⚧️",
-    },
-    {
-        name: "Human Rights Campaign",
-        url: "https://www.hrc.org/resources/state-maps",
-        icon: "🌈",
-    },
-    { name: "Lambda Legal", url: "https://lambdalegal.org/", icon: "🏛️" },
-    { name: "GLAAD: Anti-LGBTQ+ Bills", url: "https://glaad.org/", icon: "📢" },
-    {
-        name: "Movement Advancement Project",
-        url: "https://www.lgbtmap.org/",
-        icon: "📊",
-    },
-];
+import { executiveActions, lawmakers, resources } from "../configs/townhall";
 ---
 
 <div class="townhall-root">
@@ -179,7 +12,16 @@ const resources = [
                 <section class="profile-card glass-panel">
                     <div class="profile-header">
                         <span class="profile-flag">🏳️‍🌈</span>
-                        <h2 class="profile-name">Rights Tracker</h2>
+                        <h3 class="profile-name">
+                            Arepo Desir <span
+                                class="verified-badge"
+                                title="Verified Advocate"
+                                aria-label="Verified Advocate">☑️</span
+                            >
+                        </h3>
+                        <span class="profile-role"
+                            >Digital Defense Architect</span
+                        >
                     </div>
                     <p class="profile-bio">
                         Monitoring legislative hostility and civic protection in
@@ -249,7 +91,15 @@ const resources = [
             <!-- THE FEED: EXECUTIVE ACTIONS -->
             <section id="actions" class="feed-section">
                 <div class="feed-header">
-                    <h2 class="section-title">⚡ Executive Action Feed</h2>
+                    <div class="header-main-row">
+                        <h2 class="section-title">⚡ Executive Action Feed</h2>
+                        <div class="feed-filters">
+                            <button class="filter-btn active">Live</button>
+                            <button class="filter-btn">Passed</button>
+                            <button class="filter-btn">Drafts</button>
+                        </div>
+                    </div>
+
                     <div class="live-ticker">
                         <div class="ticker-inner">
                             <span class="ticker-item"
@@ -315,16 +165,20 @@ const resources = [
                         <tbody>
                             {
                                 lawmakers.map((lm) => (
-                                    <tr>
-                                        <td>
-                                            <div class="lm-info">
-                                                <span class="lm-name">
-                                                    {lm.name}
+                                    <tr class="lm-row">
+                                        <td class="lm-info">
+                                            <span class="lm-name">
+                                                {lm.name}{" "}
+                                                <span
+                                                    class="verified-badge-small"
+                                                    title="Verified Official"
+                                                >
+                                                    ☑️
                                                 </span>
-                                                <span class="lm-role">
-                                                    {lm.role}
-                                                </span>
-                                            </div>
+                                            </span>
+                                            <span class="lm-role">
+                                                {lm.role}
+                                            </span>
                                         </td>
                                         <td>
                                             <span class="state-badge">
@@ -497,12 +351,13 @@ const resources = [
 
     /* ─── SHARED PANELS ───────────────────────────────────────────────────── */
     .glass-panel {
-        background: rgba(20, 10, 20, 0.6);
-        backdrop-filter: blur(12px) saturate(150%);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.15); /* UX Tweak: 15% requested */
+        backdrop-filter: var(--glass-blur);
+        -webkit-backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
         border-radius: 16px;
         padding: 1.5rem;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     }
 
     .widget-title {

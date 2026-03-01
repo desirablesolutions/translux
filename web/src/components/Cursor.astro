@@ -1,0 +1,110 @@
+---
+// Custom Cursor Component for the Translux Web Interface
+---
+
+<div id="tx-cursor" class="tx-cursor" aria-hidden="true"></div>
+
+<script>
+    const cursor = document.getElementById("tx-cursor");
+
+    // Performance check: don't run on touch devices
+    const isTouchDevice =
+        "ontouchstart" in window || navigator.maxTouchPoints > 0;
+
+    if (cursor && !isTouchDevice) {
+        let mouseX = 0;
+        let mouseY = 0;
+        let cursorX = 0;
+        let cursorY = 0;
+        let isHovering = false;
+
+        // Hide default cursor on body
+        document.body.style.cursor = "none";
+
+        // Track exact mouse coords
+        document.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        // Add hover effects for interactive elements
+        const interactiveSelectors =
+            'a, button, input, [role="button"], .state, .feed-item';
+
+        const attachHoverListeners = () => {
+            document.querySelectorAll(interactiveSelectors).forEach((el) => {
+                // Prevent duplicate listeners
+                if (el.hasAttribute("data-tx-cursor-bound")) return;
+                el.setAttribute("data-tx-cursor-bound", "true");
+
+                el.addEventListener("mouseenter", () => (isHovering = true));
+                el.addEventListener("mouseleave", () => (isHovering = false));
+            });
+        };
+
+        // Attach initially
+        attachHoverListeners();
+
+        // Re-attach if DOM changes (e.g. Astro page transitions)
+        const observer = new MutationObserver(() => {
+            attachHoverListeners();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+
+        // Animation Loop using requestAnimationFrame (60+ FPS)
+        const render = () => {
+            // Tween logic: current pos + (target - current) * friction
+            cursorX += (mouseX - cursorX) * 0.15;
+            cursorY += (mouseY - cursorY) * 0.15;
+
+            // Apply transforms + scale based on hover state
+            const scale = isHovering ? 2.5 : 1;
+            const opacity = isHovering ? 0.4 : 0.8;
+
+            cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%) scale(${scale})`;
+            cursor.style.opacity = opacity.toString();
+
+            requestAnimationFrame(render);
+        };
+
+        requestAnimationFrame(render);
+    } else if (cursor && isTouchDevice) {
+        cursor.style.display = "none";
+    }
+</script>
+
+<style>
+    .tx-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: screen;
+        background: radial-gradient(
+            circle at center,
+            var(--translux-pink-400, #f472b6) 0%,
+            rgba(59, 130, 246, 0.5) 100%
+        );
+        box-shadow:
+            0 0 15px var(--translux-pink-500, #ec4899),
+            0 0 30px rgba(96, 165, 250, 0.6);
+        will-change: transform;
+        transition: opacity 0.3s ease;
+        /* Ensure it starts off-screen until first mousemove to prevent flicker in topleft */
+        transform: translate3d(-100px, -100px, 0);
+    }
+
+    /* Target global interactive elements to hide their specific cursors if our custom one is active */
+    @media (hover: hover) and (pointer: fine) {
+        :global(a),
+        :global(button),
+        :global(input),
+        :global(.state) {
+            cursor: none !important;
+        }
+    }
+</style>
