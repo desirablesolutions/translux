@@ -427,23 +427,23 @@ import RepScorecard from "./RepScorecard.astro";
 <style>
     /* ─── GRID LAYOUT ──────────────────────────────────────────────────────── */
     .townhall-root {
-        max-width: 1800px;
+        width: 100%;
         margin: 0 auto;
-        padding: 3rem 5%;
+        padding: 2rem 3%;
         background: #0a0508;
         min-height: 100vh;
         color: #e2e8f0;
+        box-sizing: border-box;
+        overflow-x: hidden;
     }
 
     .townhall-grid {
         display: grid;
-        grid-template-columns: clamp(300px, 22vw, 400px) 1fr clamp(
-                320px,
-                25vw,
-                450px
-            );
-        gap: 4rem;
+        grid-template-columns: 280px 1fr 320px;
+        gap: 2rem;
         align-items: start;
+        max-width: 1600px;
+        margin: 0 auto;
     }
 
     .sticky-wrapper {
@@ -1039,9 +1039,10 @@ import RepScorecard from "./RepScorecard.astro";
     }
 
     /* ─── MOBILE RESPONSIVENESS ───────────────────────────────────────────── */
-    @media (max-width: 1200px) {
+    @media (max-width: 1024px) {
         .townhall-grid {
-            grid-template-columns: 240px 1fr;
+            grid-template-columns: 260px 1fr;
+            gap: 1.5rem;
         }
         .right-col {
             display: none;

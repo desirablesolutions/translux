@@ -29,20 +29,18 @@ const campaigns = [
             campaigns.map((c) => (
                 <div class="aid-item">
                     <div class="aid-header">
-                        <h4>{c.title}</h4>
-                        <span>
-                            {c.raised} / {c.goal}
+                        <span class="aid-title">{c.title}</span>
+                        <span class="aid-stats">
+                            <span class="glow-text">{c.raised}</span> / {c.goal}
                         </span>
                     </div>
-                    <div class="progress-bar">
+                    <div class="progress-container">
                         <div
                             class="progress-fill"
                             style={`width: ${c.progress}%`}
                         />
                     </div>
-                    <button class="social-action-btn action-form-btn">
-                        Fund Now
-                    </button>
+                    <button class="fund-btn">Fund Impact</button>
                 </div>
             ))
         }
@@ -50,25 +48,59 @@ const campaigns = [
 </section>
 
 <style>
+    .aid-feed {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
     .aid-item {
-        margin-bottom: 1.5rem;
+        display: flex;
+        flex-direction: column;
     }
     .aid-header {
         display: flex;
         justify-content: space-between;
-        margin-bottom: 0.5rem;
-        font-size: 0.9rem;
+        align-items: center;
+        margin-bottom: 0.75rem;
+        font-size: 0.85rem;
     }
-    .progress-bar {
-        background: rgba(255, 255, 255, 0.1);
-        height: 8px;
-        border-radius: 4px;
+    .aid-title {
+        font-weight: 600;
+        color: #fff;
+    }
+    .aid-stats {
+        opacity: 0.7;
+        font-feature-settings: "tnum";
+    }
+    .progress-container {
+        background: rgba(255, 255, 255, 0.05);
+        height: 6px;
+        border-radius: 3px;
         overflow: hidden;
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.05);
     }
     .progress-fill {
-        background: #10b981;
+        background: linear-gradient(90deg, var(--translux-pink-500), #a855f7);
         height: 100%;
-        transition: width 0.5s ease;
+        transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+    }
+    .fund-btn {
+        background: transparent;
+        border: 1px solid rgba(236, 72, 153, 0.4);
+        color: #fff;
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        align-self: flex-start;
+    }
+    .fund-btn:hover {
+        background: rgba(236, 72, 153, 0.1);
+        border-color: var(--translux-pink-400);
+        box-shadow: 0 0 12px rgba(236, 72, 153, 0.2);
     }
 </style>

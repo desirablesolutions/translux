@@ -26,13 +26,11 @@ const actions = [
             actions.map((a) => (
                 <div class="ally-item">
                     <div class="ally-header">
-                        <h4>{a.title}</h4>
+                        <h4 class="glow-text">{a.title}</h4>
                         <span class="time-badge">⏱️ {a.time}</span>
                     </div>
-                    <p>{a.steps}</p>
-                    <button class="social-action-btn action-form-btn">
-                        Take Action
-                    </button>
+                    <p class="action-steps">{a.steps}</p>
+                    <button class="action-btn">Activate Now</button>
                 </div>
             ))
         }
@@ -40,26 +38,67 @@ const actions = [
 </section>
 
 <style>
+    .actions-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
     .ally-item {
-        background: rgba(255, 255, 255, 0.05);
-        padding: 1rem;
-        border-radius: 8px;
-        margin-bottom: 1rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 1.25rem;
+        border-radius: 12px;
+        transition:
+            border-color 0.2s ease,
+            background 0.2s ease;
+    }
+    .ally-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(236, 72, 153, 0.2);
     }
     .ally-header {
         display: flex;
         justify-content: space-between;
-        margin-bottom: 0.5rem;
+        align-items: center;
+        margin-bottom: 0.75rem;
     }
     .ally-header h4 {
         margin: 0;
-        font-size: 1rem;
-        color: #60a5fa;
+        font-size: 0.95rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
     }
     .time-badge {
-        font-size: 0.75rem;
-        background: rgba(0, 0, 0, 0.3);
-        padding: 0.2rem 0.5rem;
-        border-radius: 4px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 0.2rem 0.6rem;
+        border-radius: 20px;
+        color: var(--translux-cyan-400);
+        font-feature-settings: "tnum";
+    }
+    .action-steps {
+        font-size: 0.85rem;
+        line-height: 1.5;
+        opacity: 0.8;
+        margin-bottom: 1.25rem;
+    }
+    .action-btn {
+        background: transparent;
+        border: 1px solid var(--translux-pink-500);
+        color: #fff;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        width: 100%;
+    }
+    .action-btn:hover {
+        background: var(--translux-pink-500);
+        box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+        transform: translateY(-2px);
     }
 </style>

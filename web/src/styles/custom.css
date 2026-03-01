@@ -107,3 +107,48 @@ button:hover {
   text-shadow: 0 0 8px var(--translux-pink-300);
   transform: translateY(-1px);
 }
+
+/* ─── TOWNHALL FULL-WIDTH BREAKOUT ────────────────────────────────────
+   Starlight wraps content in several nested divs with max-width and
+   padding constraints. We need to nuke ALL of them so the Townhall
+   component fills the full viewport. We target every possible ancestor 
+   class that Starlight uses. ──────────────────────────────────────── */
+
+/* The splash template main content area */
+.sl-markdown-content:has(.townhall-root) {
+  max-width: none !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+/* Starlight content-panel wrapper */
+.content-panel:has(.townhall-root) {
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+/* The main content container */
+main:has(.townhall-root) {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Starlight generic containers */
+.page:has(.townhall-root),
+.sl-container:has(.townhall-root),
+[data-page-content]:has(.townhall-root),
+.main-pane:has(.townhall-root) {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Nuke the hero section spacing when townhall follows */
+.hero:has(+ .townhall-root) {
+  padding: 0 !important;
+}

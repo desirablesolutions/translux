@@ -20,23 +20,17 @@ const groups = [
 ---
 
 <section class="local-action-network glass-panel">
-    <div class="header-main-row">
-        <h3 class="widget-title">📍 Local Action Network</h3>
-    </div>
+    <h3 class="widget-title">📍 Local Action Network</h3>
     <ul class="action-list">
         {
             groups.map((g) => (
                 <li class="action-item">
-                    <span class="action-area">
-                        {g.area} - {g.name}
-                    </span>
-                    <span class="action-desc">{g.actions}</span>
-                    <button
-                        class="social-action-btn bookmark-btn"
-                        title="Save Event"
-                    >
-                        Sign Up
-                    </button>
+                    <div class="action-header">
+                        <span class="action-area glow-text">{g.area}</span>
+                        <span class="group-name">{g.name}</span>
+                    </div>
+                    <span class="action-details">{g.actions}</span>
+                    <button class="join-btn">Connect & Act</button>
                 </li>
             ))
         }
@@ -48,20 +42,57 @@ const groups = [
         list-style: none;
         padding: 0;
         margin: 0;
-    }
-    .action-item {
-        padding: 1rem 0;
-        border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
         display: flex;
         flex-direction: column;
-        gap: 0.3rem;
+        gap: 1.25rem;
+    }
+    .action-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .action-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+    .action-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
     }
     .action-area {
-        font-weight: 700;
-        color: #f472b6;
+        font-weight: 800;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
     }
-    .action-desc {
+    .group-name {
+        font-size: 0.8rem;
+        opacity: 0.6;
+    }
+    .action-details {
         font-size: 0.85rem;
-        opacity: 0.8;
+        color: #fff;
+        opacity: 0.9;
+        line-height: 1.4;
+    }
+    .join-btn {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        align-self: flex-start;
+    }
+    .join-btn:hover {
+        background: rgba(236, 72, 153, 0.2);
+        border-color: var(--translux-pink-500);
+        box-shadow: 0 0 10px rgba(236, 72, 153, 0.2);
     }
 </style>

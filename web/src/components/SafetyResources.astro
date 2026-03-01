@@ -20,14 +20,12 @@ const hotlines = [
 ---
 
 <section class="safety-resources glass-panel">
-    <div class="header-main-row">
-        <h2 class="section-title">🛡️ Emergency & Safety</h2>
-    </div>
-    <div class="feed-container">
+    <h2 class="widget-title">🛡️ Emergency & Safety</h2>
+    <div class="safety-list">
         {
             hotlines.map((h) => (
                 <div class="safety-item">
-                    <h3>{h.name}</h3>
+                    <h3 class="glow-text">{h.name}</h3>
                     <p>{h.desc}</p>
                     <a href={`tel:${h.phone}`} class="call-btn">
                         📞 {h.phone}
@@ -39,25 +37,47 @@ const hotlines = [
 </section>
 
 <style>
+    .safety-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
     .safety-item {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 1.25rem;
         border-radius: 12px;
+        transition: background 0.2s ease;
+    }
+    .safety-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+    }
+    .safety-item h3 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1rem;
+    }
+    .safety-item p {
+        font-size: 0.85rem;
+        opacity: 0.8;
         margin-bottom: 1rem;
+        line-height: 1.4;
     }
     .call-btn {
-        display: inline-block;
-        background: rgba(236, 72, 153, 0.2);
-        color: white;
-        padding: 0.5rem 1rem;
-        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        background: rgba(236, 72, 153, 0.15);
+        border: 1px solid rgba(236, 72, 153, 0.3);
+        color: #fff;
+        padding: 0.6rem 1.25rem;
+        border-radius: 8px;
         text-decoration: none;
-        font-weight: bold;
-        margin-top: 0.5rem;
-        transition: background 0.2s;
+        font-weight: 700;
+        font-size: 0.9rem;
+        transition: all 0.2s;
     }
     .call-btn:hover {
-        background: rgba(236, 72, 153, 0.4);
+        background: var(--translux-pink-500);
+        box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+        transform: scale(1.02);
     }
 </style>

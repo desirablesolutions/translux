@@ -14,6 +14,23 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'TRANSLUX',
+			favicon: '/favicon.svg',
+			head: [
+				{
+					tag: 'link',
+					attrs: {
+						rel: 'apple-touch-icon',
+						href: '/apple-touch-icon.png',
+					},
+				},
+				{
+					tag: 'link',
+					attrs: {
+						rel: 'manifest',
+						href: '/manifest.webmanifest',
+					},
+				},
+			],
 			sidebar: [
 				{ label: 'LGBTQ+ Rights Townhall', slug: 'dashboard' },
 				{
