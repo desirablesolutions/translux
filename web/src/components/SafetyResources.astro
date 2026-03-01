@@ -1,0 +1,63 @@
+---
+// ─── Safety & Emergency Resources ─────────────────────────────────────
+const hotlines = [
+    {
+        name: "Trans Lifeline",
+        phone: "877-565-8860",
+        desc: "Peer support hotline run by and for trans people.",
+    },
+    {
+        name: "The Trevor Project",
+        phone: "866-488-7386",
+        desc: "24/7 crisis intervention for LGBTQ young people.",
+    },
+    {
+        name: "National Suicide Prevention Lifeline",
+        phone: "988",
+        desc: "Free, confidential 24/7 support.",
+    },
+];
+---
+
+<section class="safety-resources glass-panel">
+    <div class="header-main-row">
+        <h2 class="section-title">🛡️ Emergency & Safety</h2>
+    </div>
+    <div class="feed-container">
+        {
+            hotlines.map((h) => (
+                <div class="safety-item">
+                    <h3>{h.name}</h3>
+                    <p>{h.desc}</p>
+                    <a href={`tel:${h.phone}`} class="call-btn">
+                        📞 {h.phone}
+                    </a>
+                </div>
+            ))
+        }
+    </div>
+</section>
+
+<style>
+    .safety-item {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+    }
+    .call-btn {
+        display: inline-block;
+        background: rgba(236, 72, 153, 0.2);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 0.5rem;
+        transition: background 0.2s;
+    }
+    .call-btn:hover {
+        background: rgba(236, 72, 153, 0.4);
+    }
+</style>

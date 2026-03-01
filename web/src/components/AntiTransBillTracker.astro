@@ -1,0 +1,83 @@
+---
+// ─── Anti-Trans Bill Tracker ─────────────────────────────────────────
+const bills = [
+    { state: "Texas", name: "SB 14", status: "Passed", type: "Healthcare" },
+    { state: "Florida", name: "HB 1521", status: "Active", type: "Bathroom" },
+    {
+        state: "Ohio",
+        name: "HB 68",
+        status: "Vetoed (Overridden)",
+        type: "Youth",
+    },
+    { state: "Idaho", name: "HB 71", status: "Injunction", type: "Healthcare" },
+];
+---
+
+<section class="bill-tracker glass-panel">
+    <h3 class="widget-title">📜 Critical Bill Tracker</h3>
+    <table class="bill-table">
+        <thead>
+            <tr>
+                <th>State</th>
+                <th>Bill</th>
+                <th>Target</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {
+                bills.map((b) => (
+                    <tr>
+                        <td>{b.state}</td>
+                        <td>
+                            <strong>{b.name}</strong>
+                        </td>
+                        <td>{b.type}</td>
+                        <td>
+                            <span
+                                class={`status-badge ${b.status.toLowerCase().replace(/[^a-z]/g, "")}`}
+                            >
+                                {b.status}
+                            </span>
+                        </td>
+                    </tr>
+                ))
+            }
+        </tbody>
+    </table>
+</section>
+
+<style>
+    .bill-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+    .bill-table th {
+        text-align: left;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .bill-table td {
+        padding: 0.5rem 0;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+    .status-badge {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.4rem;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.1);
+    }
+    .passed {
+        background: rgba(239, 68, 68, 0.2);
+        color: #fca5a5;
+    }
+    .active {
+        background: rgba(245, 158, 11, 0.2);
+        color: #fcd34d;
+    }
+    .injunction {
+        background: rgba(16, 185, 129, 0.2);
+        color: #6ee7b7;
+    }
+</style>

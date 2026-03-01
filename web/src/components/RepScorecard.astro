@@ -1,0 +1,106 @@
+---
+// ─── Representative Scorecard ───────────────────────────────────────────
+const reps = [
+    {
+        name: "Jeff Jackson",
+        state: "NC",
+        score: "A",
+        repType: "Rep",
+        trend: "up",
+    },
+    {
+        name: "Cori Bush",
+        state: "MO",
+        score: "A+",
+        repType: "Rep",
+        trend: "up",
+    },
+    {
+        name: "John Fetterman",
+        state: "PA",
+        score: "B",
+        repType: "Sen",
+        trend: "down",
+    },
+    {
+        name: "Kyrsten Sinema",
+        state: "AZ",
+        score: "F",
+        repType: "Sen",
+        trend: "down",
+    },
+];
+---
+
+<section class="rep-scorecard glass-panel">
+    <h3 class="widget-title">🗳️ Rep Scorecard</h3>
+    <ul class="scorecard-list">
+        {
+            reps.map((r) => (
+                <li class="scorecard-item">
+                    <div class="scorecard-info">
+                        <strong>{r.name}</strong>
+                        <span>
+                            ({r.state} - {r.repType})
+                        </span>
+                    </div>
+                    <div
+                        class={`score-badge score-${r.score.replace("+", "plus")}`}
+                    >
+                        {r.score}
+                    </div>
+                </li>
+            ))
+        }
+    </ul>
+    <button class="social-action-btn search-rep-btn">🔍 Look Up My Reps</button>
+</section>
+
+<style>
+    .scorecard-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .scorecard-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.8rem 0;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+    .scorecard-info span {
+        font-size: 0.8rem;
+        opacity: 0.6;
+    }
+    .score-badge {
+        font-weight: 900;
+        font-size: 1.2rem;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+    }
+    .score-A,
+    .score-Aplus {
+        color: #34d399;
+    }
+    .score-B {
+        color: #fbbf24;
+    }
+    .score-F {
+        color: #f87171;
+    }
+
+    .search-rep-btn {
+        width: 100%;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.05);
+        margin-top: 1rem;
+        padding: 0.8rem;
+        border-radius: 8px;
+    }
+</style>

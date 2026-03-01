@@ -1,0 +1,63 @@
+---
+// ─── Protest Calendar ────────────────────────────────────────────────
+const events = [
+    { date: "Mar 12", title: "Protect Trans Kids Rally", loc: "Columbus, OH" },
+    {
+        date: "Mar 15",
+        title: "Trans Day of Visibility March",
+        loc: "Washington, DC",
+    },
+    { date: "Mar 20", title: "Statehouse Sit-In", loc: "Boise, ID" },
+];
+---
+
+<section class="protest-calendar glass-panel">
+    <h3 class="widget-title">🗓️ Protest Calendar</h3>
+    <div class="events-feed">
+        {
+            events.map((ev) => (
+                <div class="cal-event">
+                    <div class="cal-date">{ev.date}</div>
+                    <div class="cal-info">
+                        <h4>{ev.title}</h4>
+                        <span>{ev.loc}</span>
+                    </div>
+                </div>
+            ))
+        }
+    </div>
+</section>
+
+<style>
+    .events-feed {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .cal-event {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 0.8rem;
+        border-radius: 8px;
+    }
+    .cal-date {
+        font-size: 1.1rem;
+        font-weight: 900;
+        background: #ec4899;
+        color: white;
+        padding: 0.5rem;
+        border-radius: 6px;
+        text-align: center;
+        min-width: 60px;
+    }
+    .cal-info h4 {
+        margin: 0 0 0.2rem 0;
+        font-size: 0.95rem;
+    }
+    .cal-info span {
+        font-size: 0.8rem;
+        opacity: 0.7;
+    }
+</style>

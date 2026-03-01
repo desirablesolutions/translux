@@ -1,19 +1,28 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
+import partytown from '@astrojs/partytown';
+import compress from '@playform/compress';
+import format from '@playform/format';
+import inline from '@playform/inline';
+import icon from 'astro-icon';
 
 // https://astro.build/config
 export default defineConfig({
+	site: 'https://translux.dev',
 	integrations: [
 		starlight({
 			title: 'TRANSLUX',
 			sidebar: [
-				{ label: 'LGBTQ+ Rights', slug: 'dashboard' },
+				{ label: 'LGBTQ+ Rights Townhall', slug: 'dashboard' },
 				{
 					label: 'Guides',
 					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
+						{ label: 'Installation', slug: 'guides/installation' },
+						{ label: 'Core Interfaces', slug: 'guides/interfaces' },
+						{ label: 'Usage & API', slug: 'guides/usage' },
+						{ label: 'Townhall Deep-Dive', slug: 'guides/townhall' },
 					],
 				},
 				{
@@ -29,5 +38,11 @@ export default defineConfig({
 				SiteTitle: './src/components/SiteTitle.astro',
 			},
 		}),
+		sitemap(),
+		partytown({ config: { forward: ["dataLayer.push"] } }),
+		compress(),
+		format(),
+		inline(),
+		icon(),
 	],
 });

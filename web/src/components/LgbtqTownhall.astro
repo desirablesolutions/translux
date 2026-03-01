@@ -2,6 +2,14 @@
 import PoliticalMap from "./PoliticalMap.astro";
 import ShowcaseCarousel from "./ShowcaseCarousel.astro";
 import { executiveActions, lawmakers, resources } from "../configs/townhall";
+
+import SafetyResources from "./SafetyResources.astro";
+import MutualAidBoard from "./MutualAidBoard.astro";
+import LocalActionNetwork from "./LocalActionNetwork.astro";
+import ProtestCalendar from "./ProtestCalendar.astro";
+import AllyActions from "./AllyActions.astro";
+import AntiTransBillTracker from "./AntiTransBillTracker.astro";
+import RepScorecard from "./RepScorecard.astro";
 ---
 
 <div class="townhall-root">
@@ -95,6 +103,9 @@ import { executiveActions, lawmakers, resources } from "../configs/townhall";
                     </div>
                     <div class="poll-meta">1,240 votes • 2h left</div>
                 </section>
+
+                <MutualAidBoard />
+                <AllyActions />
             </div>
         </aside>
 
@@ -108,6 +119,8 @@ import { executiveActions, lawmakers, resources } from "../configs/townhall";
                 </div>
                 <PoliticalMap />
             </section>
+
+            <AntiTransBillTracker />
 
             <!-- THE FEED: EXECUTIVE ACTIONS -->
             <section id="actions" class="feed-section">
@@ -300,6 +313,10 @@ import { executiveActions, lawmakers, resources } from "../configs/townhall";
         <!-- ═══ RIGHT SIDEBAR: COMMUNITY & EXTRAS ═════════════════════════════ -->
         <aside class="side-col right-col">
             <div class="sticky-wrapper">
+                <LocalActionNetwork />
+                <ProtestCalendar />
+                <RepScorecard />
+
                 <section id="leaderboard" class="community-widget glass-panel">
                     <h3 class="widget-title">🏆 Top Advocates</h3>
                     <ul class="leaderboard-list">
@@ -347,6 +364,8 @@ import { executiveActions, lawmakers, resources } from "../configs/townhall";
                         }
                     </div>
                 </section>
+
+                <SafetyResources />
 
                 <section class="discussion-widget glass-panel">
                     <h3 class="widget-title">💬 Community Intelligence</h3>
@@ -408,9 +427,9 @@ import { executiveActions, lawmakers, resources } from "../configs/townhall";
 <style>
     /* ─── GRID LAYOUT ──────────────────────────────────────────────────────── */
     .townhall-root {
-        max-width: 1440px;
+        max-width: 1800px;
         margin: 0 auto;
-        padding: 2rem;
+        padding: 3rem 5%;
         background: #0a0508;
         min-height: 100vh;
         color: #e2e8f0;
@@ -418,60 +437,65 @@ import { executiveActions, lawmakers, resources } from "../configs/townhall";
 
     .townhall-grid {
         display: grid;
-        grid-template-columns: 280px 1fr 320px;
-        gap: 2rem;
+        grid-template-columns: clamp(300px, 22vw, 400px) 1fr clamp(
+                320px,
+                25vw,
+                450px
+            );
+        gap: 4rem;
         align-items: start;
     }
 
     .sticky-wrapper {
         position: sticky;
-        top: 2rem;
+        top: 3rem;
         display: flex;
         flex-direction: column;
-        gap: 1.5rem;
+        gap: 2rem;
     }
 
     /* ─── COLUMNS ─────────────────────────────────────────────────────────── */
     .side-col {
         display: flex;
         flex-direction: column;
-        gap: 1.5rem;
+        gap: 2rem;
     }
 
     .main-col {
         display: flex;
         flex-direction: column;
-        gap: 2rem;
+        gap: 3rem;
         min-width: 0; /* Fix flex overflow */
     }
 
     /* ─── SHARED PANELS ───────────────────────────────────────────────────── */
     .glass-panel {
-        background: rgba(255, 255, 255, 0.15); /* UX Tweak: 15% requested */
+        background: rgba(255, 255, 255, 0.1);
         backdrop-filter: var(--glass-blur);
         -webkit-backdrop-filter: var(--glass-blur);
         border: 1px solid var(--glass-border);
-        border-radius: 16px;
-        padding: 1.5rem;
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        border-radius: 20px;
+        padding: 2.25rem;
+        box-shadow: 0 4px 60px rgba(0, 0, 0, 0.2);
     }
 
     .widget-title {
-        font-size: 0.85rem;
+        font-size: 1rem;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: rgba(251, 207, 232, 0.5);
-        margin: 0 0 1.25rem;
+        letter-spacing: 0.15em;
+        color: rgba(251, 207, 232, 0.4);
+        margin: 0 0 1.75rem;
     }
 
     .section-title {
-        font-size: 1.5rem;
-        font-weight: 800;
+        font-size: 2.25rem;
+        font-weight: 900;
         margin: 0;
         background: linear-gradient(135deg, #fff, #f9a8d4);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
+        letter-spacing: -0.02em;
     }
 
     /* ─── LEFT COLUMN COMPONENTS ──────────────────────────────────────────── */
@@ -587,13 +611,18 @@ import { executiveActions, lawmakers, resources } from "../configs/townhall";
     /* ─── MAIN COLUMN COMPONENTS ──────────────────────────────────────────── */
     .map-pinned-widget {
         position: relative;
-        padding: 2rem;
+        padding: 3rem;
+        background: radial-gradient(
+            circle at top right,
+            rgba(236, 72, 153, 0.05),
+            transparent
+        );
     }
     .widget-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 2rem;
+        margin-bottom: 3rem;
     }
 
     .live-ticker {
@@ -662,19 +691,25 @@ import { executiveActions, lawmakers, resources } from "../configs/townhall";
     .feed-container {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 1rem;
+        gap: 2rem;
     }
 
     .feed-item {
         background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-radius: 12px;
-        padding: 1.5rem;
-        transition: transform 0.2s;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 18px;
+        padding: 2rem;
+        transition:
+            transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+            box-shadow 0.3s ease;
     }
     .feed-item:hover {
-        transform: scale(1.01);
-        border-color: rgba(236, 72, 153, 0.2);
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(236, 72, 153, 0.4);
+        box-shadow:
+            0 10px 40px rgba(0, 0, 0, 0.3),
+            0 0 20px rgba(236, 72, 153, 0.1);
     }
 
     .feed-item-meta {

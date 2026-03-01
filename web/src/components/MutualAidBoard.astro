@@ -1,0 +1,74 @@
+---
+// ─── Mutual Aid Board ────────────────────────────────────────────────
+const campaigns = [
+    {
+        title: "Legal Defense Fund - OK",
+        raised: "$14k",
+        goal: "$20k",
+        progress: 70,
+    },
+    {
+        title: "Relocation Fund - TX Teens",
+        raised: "$45k",
+        goal: "$50k",
+        progress: 90,
+    },
+    {
+        title: "Florida HRT Access Program",
+        raised: "$3k",
+        goal: "$10k",
+        progress: 30,
+    },
+];
+---
+
+<section class="mutual-aid-board glass-panel">
+    <h3 class="widget-title">💸 Mutual Aid Board</h3>
+    <div class="aid-feed">
+        {
+            campaigns.map((c) => (
+                <div class="aid-item">
+                    <div class="aid-header">
+                        <h4>{c.title}</h4>
+                        <span>
+                            {c.raised} / {c.goal}
+                        </span>
+                    </div>
+                    <div class="progress-bar">
+                        <div
+                            class="progress-fill"
+                            style={`width: ${c.progress}%`}
+                        />
+                    </div>
+                    <button class="social-action-btn action-form-btn">
+                        Fund Now
+                    </button>
+                </div>
+            ))
+        }
+    </div>
+</section>
+
+<style>
+    .aid-item {
+        margin-bottom: 1.5rem;
+    }
+    .aid-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+    .progress-bar {
+        background: rgba(255, 255, 255, 0.1);
+        height: 8px;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+    }
+    .progress-fill {
+        background: #10b981;
+        height: 100%;
+        transition: width 0.5s ease;
+    }
+</style>

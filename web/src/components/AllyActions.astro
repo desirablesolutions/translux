@@ -1,0 +1,65 @@
+---
+// ─── Ally Actions ───────────────────────────────────────────────────
+const actions = [
+    {
+        title: "Defend Title IX",
+        steps: "Call DOE rep. Use provided script.",
+        time: "5 min",
+    },
+    {
+        title: "Fund HRT",
+        steps: "Donate to specific GoFundMes.",
+        time: "2 min",
+    },
+    {
+        title: "Signal Boost",
+        steps: "Retweet @TransLawCenter injunction.",
+        time: "1 min",
+    },
+];
+---
+
+<section class="ally-actions glass-panel">
+    <h3 class="widget-title">🤝 Ally Action Items</h3>
+    <div class="actions-list">
+        {
+            actions.map((a) => (
+                <div class="ally-item">
+                    <div class="ally-header">
+                        <h4>{a.title}</h4>
+                        <span class="time-badge">⏱️ {a.time}</span>
+                    </div>
+                    <p>{a.steps}</p>
+                    <button class="social-action-btn action-form-btn">
+                        Take Action
+                    </button>
+                </div>
+            ))
+        }
+    </div>
+</section>
+
+<style>
+    .ally-item {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+    }
+    .ally-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+    }
+    .ally-header h4 {
+        margin: 0;
+        font-size: 1rem;
+        color: #60a5fa;
+    }
+    .time-badge {
+        font-size: 0.75rem;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+    }
+</style>
