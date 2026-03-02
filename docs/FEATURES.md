@@ -5,3 +5,4 @@
 - 🗺️ **Trans Politics Tracker**: A pixelated, interactive US map shaped specifically to track political environments intuitively.
 - ⚙️ **FSM Driven Structure**: Built not on chaos, but on a rigid Finite State Machine modeling true `IDLE`, `OBSERVED`, `ENGAGED`, and `INTERACTING` DOM states.
 - 🧑‍💻 **Human Made**: Zero generative LLM transformations without explicit human oversight and architectural approval.
+

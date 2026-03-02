@@ -1,676 +1,1246 @@
 ---
+import {
+    executiveActions,
+    lawmakers,
+    bills,
+    reps,
+    resources,
+    mutualAid,
+    localActions,
+    protestEvents,
+    allyActions,
+    hotlines,
+    organizations,
+    glossary,
+    timeline,
+    quizQuestions,
+    testimonies,
+    mediaLiteracyTips,
+    stateResources,
+    toolkitScripts,
+} from "../configs/townhall";
 import PoliticalMap from "./PoliticalMap.astro";
-import ShowcaseCarousel from "./ShowcaseCarousel.astro";
-import { executiveActions, lawmakers, resources } from "../configs/townhall";
-
-import SafetyResources from "./SafetyResources.astro";
-import MutualAidBoard from "./MutualAidBoard.astro";
-import LocalActionNetwork from "./LocalActionNetwork.astro";
-import ProtestCalendar from "./ProtestCalendar.astro";
-import AllyActions from "./AllyActions.astro";
-import AntiTransBillTracker from "./AntiTransBillTracker.astro";
-import RepScorecard from "./RepScorecard.astro";
 ---
 
-<div class="townhall-root">
-    <div class="townhall-grid">
-        <!-- ═══ LEFT SIDEBAR: PROFILE & QUICK STATS ══════════════════════════ -->
-        <aside class="side-col left-col">
-            <div class="sticky-wrapper">
-                <section class="profile-card glass-panel">
-                    <div class="profile-header">
-                        <span class="profile-flag">🏳️‍🌈</span>
-                        <h3 class="profile-name">
-                            Arepo Desir <span
-                                class="verified-badge"
-                                title="Verified Advocate"
-                                aria-label="Verified Advocate">☑️</span
-                            >
-                        </h3>
-                        <span class="profile-role"
-                            >Digital Defense Architect</span
-                        >
-                    </div>
-                    <p class="profile-bio">
-                        Monitoring legislative hostility and civic protection in
-                        real-time.
-                    </p>
+<div
+    class="townhall-root"
+    data-quiz={JSON.stringify(quizQuestions)}
+    data-states={JSON.stringify(stateResources)}
+    data-toolkit={JSON.stringify(toolkitScripts)}
+>
+    <!-- ═══ READING PROGRESS BAR ═══ -->
+    <div class="th-progress-indicator" id="th-reading-progress">
+        <div class="th-progress-fill"></div>
+    </div>
+    <!-- ═══ TOAST CONTAINER ═══ -->
+    <div id="th-toast-container" class="th-toast-container"></div>
+    <!-- ═══ THREAT BANNER ═══ -->
+    <div id="th-threat" class="th-threat" role="alert">
+        <span class="th-pulse-dot"></span>
+        <span class="th-threat-text"
+            >NATIONAL THREAT LEVEL: <strong>ELEVATED</strong> — 530+ anti-LGBTQ+ bills
+            tracked</span
+        >
+        <button class="th-threat-x" aria-label="Dismiss">✕</button>
+    </div>
 
-                    <div class="auth-box">
-                        <span class="auth-label">Connect to Intelligence</span>
-                        <div class="auth-buttons">
-                            <button class="auth-btn google">G</button>
-                            <button class="auth-btn x">𝕏</button>
-                            <button class="auth-btn github">🐙</button>
-                        </div>
-                    </div>
+    <!-- ═══ PILLAR TABS ═══ -->
+    <!-- ═══ LAST UPDATED ═══ -->
+    <div class="th-last-updated" id="th-last-updated">
+        Last updated: <time></time>
+    </div>
 
-                    <div class="profile-actions">
-                        <a
-                            href="https://patreon.com/whoisarepo"
-                            class="btn-patreon-mini">Support Translux</a
-                        >
-                    </div>
-                </section>
+    <nav class="th-tabs" role="tablist" aria-label="Pillar Navigation">
+        <button
+            class="th-tab active"
+            data-pillar="social"
+            role="tab"
+            aria-selected="true"
+            >🏳️‍🌈 Social <span class="th-tab-badge">8</span></button
+        >
+        <button
+            class="th-tab"
+            data-pillar="politics"
+            role="tab"
+            aria-selected="false"
+            >⚖️ Politics <span class="th-tab-badge th-tab-badge-alert">6</span
+            ></button
+        >
+        <button
+            class="th-tab"
+            data-pillar="education"
+            role="tab"
+            aria-selected="false"
+            >📚 Education <span class="th-tab-badge">5</span></button
+        >
+        <button
+            class="th-tab"
+            data-pillar="resources"
+            role="tab"
+            aria-selected="false"
+            >🛡️ Resources <span class="th-tab-badge">4</span></button
+        >
+    </nav>
 
-                <section class="mini-stats glass-panel">
-                    <h3 class="widget-title">Live Indicators</h3>
-                    <div class="stat-row red">
-                        <span class="stat-label">Anti-LGBTQ+ Bills</span>
-                        <span class="stat-val">530+</span>
+    <!-- ═══════ SOCIAL PILLAR ═══════ -->
+    <div class="th-pillar th-pillar-active" data-view="social">
+        <div class="th-section">
+            <div class="th-card-title">📊 Live Indicators</div>
+            <div class="th-stat-grid">
+                <div class="th-stat danger">
+                    <div class="th-stat-num">530+</div><div class="th-stat-lbl">
+                        Anti-LGBTQ+ Bills
                     </div>
-                    <div class="stat-row orange">
-                        <span class="stat-label">Signed Laws</span>
-                        <span class="stat-val">85+</span>
+                </div>
+                <div class="th-stat warning">
+                    <div class="th-stat-num">85+</div><div class="th-stat-lbl">
+                        Signed Laws
                     </div>
-                    <div class="stat-row yellow">
-                        <span class="stat-label">Hostile States</span>
-                        <span class="stat-val">26</span>
+                </div>
+                <div class="th-stat safe">
+                    <div class="th-stat-num">17</div><div class="th-stat-lbl">
+                        Shield States
                     </div>
-                    <div class="stat-row blue">
-                        <span class="stat-label">Shield States</span>
-                        <span class="stat-val">17</span>
+                </div>
+                <div class="th-stat info">
+                    <div class="th-stat-num">26</div><div class="th-stat-lbl">
+                        Hostile States
                     </div>
-                </section>
-
-                <section class="navigation-widget glass-panel">
-                    <h3 class="widget-title">Jump To</h3>
-                    <nav class="widget-nav">
-                        <a href="#map">🗺️ Rights Map</a>
-                        <a href="#actions">⚡ Latest Actions</a>
-                        <a href="#leaderboard">🏆 Leaderboard</a>
-                        <a href="#resources">🔗 Resources</a>
-                    </nav>
-                </section>
-
-                <section class="mini-poll glass-panel">
-                    <h3 class="widget-title">Community Sentiment</h3>
-                    <div class="poll-question">
-                        Should we prioritize legal defense funds or mutual aid?
-                    </div>
-                    <div class="poll-options">
-                        <button
-                            class="poll-btn"
-                            aria-label="Vote Legal Defense"
-                        >
-                            <span class="poll-bar" style="width: 65%;"></span>
-                            <span class="poll-label">Legal Defense (65%)</span>
-                        </button>
-                        <button class="poll-btn" aria-label="Vote Mutual Aid">
-                            <span class="poll-bar" style="width: 35%;"></span>
-                            <span class="poll-label">Mutual Aid (35%)</span>
-                        </button>
-                    </div>
-                    <div class="poll-meta">1,240 votes • 2h left</div>
-                </section>
-
-                <MutualAidBoard />
-                <AllyActions />
+                </div>
             </div>
-        </aside>
-
-        <!-- ═══ CENTER COLUMN: THE FEED & PINNED MAP ══════════════════════════ -->
-        <main class="main-col">
-            <!-- PINNED MAP WIDGET -->
-            <section id="map" class="map-pinned-widget glass-panel">
-                <div class="widget-header">
-                    <h2 class="section-title">🗺️ Interactive Rights Map</h2>
-                    <span class="live-pulse">LIVE TRACKING</span>
-                </div>
-                <PoliticalMap />
-            </section>
-
-            <AntiTransBillTracker />
-
-            <!-- THE FEED: EXECUTIVE ACTIONS -->
-            <section id="actions" class="feed-section">
-                <div class="feed-header">
-                    <div class="header-main-row">
-                        <h2 class="section-title">⚡ Executive Action Feed</h2>
-                        <div class="feed-filters">
-                            <button class="filter-btn active">Live</button>
-                            <button class="filter-btn">Passed</button>
-                            <button class="filter-btn">Drafts</button>
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">🗳️ Community Sentiment</div>
+            <p class="th-muted-sm">
+                Should we prioritize legal defense funds or mutual aid?
+            </p>
+            <div id="th-poll">
+                <button class="th-poll-opt" data-vote="legal"
+                    ><span class="th-poll-fill" style="width:65%"></span><span
+                        class="th-poll-text"
+                        >Legal Defense <strong>65%</strong></span
+                    ></button
+                >
+                <button class="th-poll-opt" data-vote="mutual"
+                    ><span class="th-poll-fill" style="width:35%"></span><span
+                        class="th-poll-text"
+                        >Mutual Aid <strong>35%</strong></span
+                    ></button
+                >
+            </div>
+            <div class="th-muted-xs" style="text-align:right;margin-top:.5rem">
+                1,240 votes • 2h left
+            </div>
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">💸 Mutual Aid Board</div>
+            {
+                mutualAid.map((c) => (
+                    <div class="th-feed-item">
+                        <div class="th-row-between">
+                            <>
+                                <h4>{c.title}</h4>
+                                <span class="th-muted-sm">
+                                    {c.raised} / {c.goal}
+                                </span>
+                            </>
+                        </div>
+                        <div class="th-progress">
+                            <div
+                                class="th-progress-bar"
+                                style={`width:${c.progress}%`}
+                            />
+                        </div>
+                        <div class="th-feed-actions">
+                            <button class="th-action-btn th-pink-btn">
+                                💜 Fund Impact
+                            </button>
                         </div>
                     </div>
-
-                    <div class="live-ticker">
-                        <div class="ticker-inner">
-                            <span class="ticker-item"
-                                >🚨 FL: HB 1557 expansion imminent</span
-                            >
-                            <span class="ticker-item"
-                                >⚖️ TX: SB 14 court hearing today</span
-                            >
-                            <span class="ticker-item"
-                                >🏳️‍⚧️ NY: Shield laws fully active</span
-                            >
+                ))
+            }
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">💬 Community Voices</div>
+            {
+                testimonies.map((t) => (
+                    <div class="th-testimony">
+                        <>
+                            <p>{t.text}</p>
+                            <div class="th-testimony-author">{t.author}</div>
+                        </>
+                    </div>
+                ))
+            }
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">🏆 Top Advocates</div>
+            {
+                [
+                    { n: "Jamie D.", s: "12k" },
+                    { n: "Alex T.", s: "9.4k" },
+                    { n: "Org_Equality", s: "8.1k" },
+                    { n: "Rivera M.", s: "7.2k" },
+                    { n: "Sam K.", s: "6.8k" },
+                ].map((e, i) => (
+                    <div class="th-lb-item">
+                        <>
+                            <span class="th-lb-rank" data-rank={i + 1}>
+                                {i + 1}
+                            </span>
+                            <span class="th-lb-name">{e.n}</span>
+                            <span class="th-lb-score">{e.s}</span>
+                        </>
+                    </div>
+                ))
+            }
+            <a
+                href="https://patreon.com/whoisarepo"
+                class="th-btn-outline"
+                target="_blank">Join Network</a
+            >
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">📍 Local Action Network</div>
+            {
+                localActions.map((g) => (
+                    <div class="th-feed-item">
+                        <div class="th-row-between">
+                            <>
+                                <strong class="glow-text">{g.area}</strong>
+                                <span class="th-muted-xs">{g.name}</span>
+                            </>
+                        </div>
+                        <p class="th-muted-sm">{g.action}</p>
+                        <div class="th-feed-actions">
+                            <button class="th-action-btn" style="color:#10b981">
+                                ✊ Connect & Act
+                            </button>
                         </div>
                     </div>
-                </div>
-                <div class="feed-container">
-                    {
-                        executiveActions.map((action) => (
-                            <div class={`feed-item impact-${action.impact}`}>
-                                <div class="feed-item-meta">
-                                    <span class="item-date">{action.date}</span>
-                                    <span
-                                        class={`item-tag tag-${action.tag.toLowerCase()}`}
-                                    >
-                                        {action.tag}
+                ))
+            }
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">🗓️ Upcoming Events</div>
+            {
+                protestEvents.map((ev) => {
+                    const [month, day] = ev.date.split(" ");
+                    return (
+                        <div class="th-cal-item">
+                            <div class="th-cal-date">
+                                <>
+                                    <span class="th-cal-day">{day}</span>
+                                    <span class="th-cal-month">{month}</span>
+                                </>
+                            </div>
+                            <div>
+                                <>
+                                    <h4>{ev.title}</h4>
+                                    <span class="th-muted-xs">📍 {ev.loc}</span>
+                                </>
+                            </div>
+                        </div>
+                    );
+                })
+            }
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">🔖 Saved Items</div>
+            <div id="th-bookmarks">
+                <p class="th-muted-sm" style="text-align:center;padding:1rem">
+                    No saved items yet. Bookmark actions and bills to see them
+                    here.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ POLITICS PILLAR ═══════ -->
+    <div class="th-pillar" data-view="politics">
+        <div class="th-section">
+            <div class="th-card-title">
+                ⚡ Executive Action Feed <span class="th-live-badge">LIVE</span>
+            </div>
+            <div class="th-chips" data-filter-target="actions-feed">
+                <button class="th-chip active">All</button><button
+                    class="th-chip">Employment</button
+                ><button class="th-chip">Identity</button><button
+                    class="th-chip">Healthcare</button
+                ><button class="th-chip">Education</button>
+            </div>
+            <div id="actions-feed">
+                {
+                    executiveActions.map((a, i) => (
+                        <div class="th-feed-item" data-tag={a.tag}>
+                            <div class="th-feed-meta">
+                                <>
+                                    <span class="th-date">{a.date}</span>
+                                    <span class={`th-badge th-badge-pink`}>
+                                        {a.tag}
                                     </span>
                                     <span
-                                        class={`item-impact badge-${action.impact}`}
+                                        class={`th-badge th-badge-${a.impact === "critical" ? "red" : "amber"}`}
                                     >
-                                        {action.impact === "critical"
+                                        {a.impact === "critical"
                                             ? "🔴 Critical"
                                             : "🟠 High"}
                                     </span>
-                                </div>
-                                <h3 class="item-title">{action.title}</h3>
-                                <p class="item-summary">{action.summary}</p>
-                                <a
-                                    href={action.source}
-                                    target="_blank"
-                                    class={`item-link ${action.impact === "critical" ? "pulse-link" : ""}`}
-                                >
-                                    View Impact Report ↗
-                                </a>
-
-                                {action.impact === "critical" && (
-                                    <div class="threaded-reply">
-                                        <div class="thread-line" />
-                                        <div class="thread-content">
-                                            <span class="item-date">
-                                                2h ago
-                                            </span>
-                                            <p>
-                                                <strong>Update:</strong> ACLU
-                                                and Lambda Legal{" "}
-                                                <a
-                                                    href="#"
-                                                    class="mention-link"
-                                                >
-                                                    @LambdaLegal
-                                                </a>{" "}
-                                                have filed a joint injunction.
-                                                Follow{" "}
-                                                <a
-                                                    href="#"
-                                                    class="mention-link"
-                                                >
-                                                    @TransLawCenter
-                                                </a>{" "}
-                                                for live updates on the hearing.
-                                            </p>
-                                        </div>
-                                    </div>
-                                )}
-
-                                <div class="feed-item-actions">
-                                    <button
-                                        class="social-action-btn amplify-btn"
-                                        title="Amplify to network"
-                                    >
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            width="16"
-                                            height="16"
-                                            fill="currentColor"
-                                        >
-                                            <path d="M19 7a1 1 0 0 0-1-1h-8v2h7v5h-3l3.969 5L22 13h-3V7zM5 17a1 1 0 0 0 1 1h8v-2H7v-5h3L6.031 6 2 11h3v6z" />
-                                        </svg>
-                                        Amplify
-                                    </button>
-                                    <button
-                                        class="social-action-btn bookmark-btn"
-                                        title="Save for later"
-                                    >
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            width="16"
-                                            height="16"
-                                            fill="currentColor"
-                                        >
-                                            <path d="M6 3v18l6-4.5 6 4.5V3H6z" />
-                                        </svg>
-                                        Save
-                                    </button>
-                                    <button
-                                        class="social-action-btn action-form-btn"
-                                        title="Generate Call Script"
-                                    >
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            width="16"
-                                            height="16"
-                                            fill="currentColor"
-                                        >
-                                            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
-                                        </svg>
-                                        Take Action
-                                    </button>
-                                </div>
+                                </>
                             </div>
-                        ))
-                    }
-                </div>
-            </section>
-
-            <!-- LAWMAKERS SECTION -->
-            <section class="lawmakers-feed-section">
-                <div class="feed-header">
-                    <h2 class="section-title">🏛️ Legislative Accountability</h2>
-                </div>
-                <div class="table-wrapper glass-panel">
-                    <table class="lawmakers-table">
-                        <thead>
-                            <tr>
-                                <th>Politician</th>
-                                <th>State</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {
-                                lawmakers.map((lm) => (
-                                    <tr class="lm-row">
-                                        <td class="lm-info">
-                                            <span class="lm-name">
-                                                {lm.name}{" "}
-                                                <span
-                                                    class="verified-badge-small"
-                                                    title="Verified Official"
-                                                >
-                                                    ☑️
-                                                </span>
-                                            </span>
-                                            <span class="lm-role">
-                                                {lm.role}
-                                            </span>
+                            <>
+                                <h4>{a.title}</h4>
+                                <p class="th-muted-sm">{a.summary}</p>
+                            </>
+                            <a href={a.source} target="_blank" class="th-link">
+                                View Impact Report ↗
+                            </a>
+                            <div class="th-feed-actions">
+                                <button class="th-action-btn th-amplify">
+                                    🔁 Amplify
+                                </button>
+                                <button
+                                    class="th-action-btn th-bookmark-btn"
+                                    data-id={`a-${i}`}
+                                    data-title={a.title}
+                                    data-desc={a.tag}
+                                >
+                                    🔖 Save
+                                </button>
+                                <button
+                                    class="th-action-btn th-share-btn"
+                                    data-title={a.title}
+                                    data-desc={a.summary.substring(0, 80)}
+                                >
+                                    ↗ Share
+                                </button>
+                            </div>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">📜 Critical Bill Tracker</div>
+            <div class="th-chips" data-filter-target="bills-table">
+                <button class="th-chip active">All</button><button
+                    class="th-chip">Healthcare</button
+                ><button class="th-chip">Education</button><button
+                    class="th-chip">Identity</button
+                ><button class="th-chip">Sports</button>
+            </div>
+            <div class="th-table-wrap" id="bills-table">
+                <table class="th-table">
+                    <thead
+                        ><tr
+                            ><th>State</th><th>Bill</th><th>Target</th><th
+                                >Status</th
+                            ></tr
+                        ></thead
+                    >
+                    <tbody
+                        >{
+                            bills.map((b) => (
+                                <tr data-tag={b.type}>
+                                    <>
+                                        <td>{b.state}</td>
+                                        <td>
+                                            <strong class="glow-text">
+                                                {b.name}
+                                            </strong>
+                                        </td>
+                                    </>
+                                    <td class="th-mono th-cyan">{b.type}</td>
+                                    <td>
+                                        <span
+                                            class={`th-badge th-badge-${b.status === "Passed" ? "red" : b.status === "Injunction" ? "green" : "amber"}`}
+                                        >
+                                            {b.status}
+                                        </span>
+                                    </td>
+                                </tr>
+                            ))
+                        }</tbody
+                    >
+                </table>
+            </div>
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">
+                🗺️ Interactive Rights Map
+            </div><PoliticalMap />
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">🏛️ Legislative Accountability</div>
+            <div class="th-table-wrap">
+                <table class="th-table">
+                    <thead
+                        ><tr
+                            ><th>Politician</th><th>State</th><th>Bills</th><th
+                                >Action</th
+                            ></tr
+                        ></thead
+                    >
+                    <tbody
+                        >{
+                            lawmakers.map((lm) => (
+                                <tr>
+                                    <>
+                                        <td>
+                                            <>
+                                                <strong>{lm.name}</strong>
+                                                <div class="th-muted-xs">
+                                                    {lm.role}
+                                                </div>
+                                            </>
                                         </td>
                                         <td>
-                                            <span class="state-badge">
+                                            <span class="th-badge th-badge-blue">
                                                 {lm.state}
                                             </span>
                                         </td>
+                                        <td
+                                            class="th-muted-sm"
+                                            style="max-width:150px"
+                                        >
+                                            {lm.bills}
+                                        </td>
                                         <td>
-                                            <span
-                                                class={`party-badge party-${lm.party.toLowerCase()}`}
-                                            >
-                                                {lm.party} - {lm.action}
+                                            <span class="th-badge th-badge-red">
+                                                {lm.party} — {lm.action}
                                             </span>
                                         </td>
-                                    </tr>
-                                ))
-                            }
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-        </main>
-
-        <!-- ═══ RIGHT SIDEBAR: COMMUNITY & EXTRAS ═════════════════════════════ -->
-        <aside class="side-col right-col">
-            <div class="sticky-wrapper">
-                <LocalActionNetwork />
-                <ProtestCalendar />
-                <RepScorecard />
-
-                <section id="leaderboard" class="community-widget glass-panel">
-                    <h3 class="widget-title">🏆 Top Advocates</h3>
-                    <ul class="leaderboard-list">
-                        <li>
-                            <span class="rank">1</span>
-                            <span class="name">Jamie D.</span>
-                            <span class="score">12k</span>
-                        </li>
-                        <li>
-                            <span class="rank">2</span>
-                            <span class="name">Alex T.</span>
-                            <span class="score">9.4k</span>
-                        </li>
-                        <li>
-                            <span class="rank">3</span>
-                            <span class="name">Org_Equality</span>
-                            <span class="score">8.1k</span>
-                        </li>
-                    </ul>
-                    <a
-                        href="https://patreon.com/whoisarepo"
-                        class="btn-outline-widget">Join Network</a
-                    >
-                </section>
-
-                <section class="allies-widget glass-panel">
-                    <h3 class="widget-title">🏢 Corporate Allies</h3>
-                    <ShowcaseCarousel />
-                </section>
-
-                <section id="resources" class="resources-widget glass-panel">
-                    <h3 class="widget-title">🔗 Key Data Sources</h3>
-                    <div class="resource-links">
-                        {
-                            resources.slice(0, 4).map((res) => (
-                                <a
-                                    href={res.url}
-                                    target="_blank"
-                                    class="res-link"
-                                    key={res.name}
-                                >
-                                    <span>{res.icon}</span> {res.name}
-                                </a>
+                                    </>
+                                </tr>
                             ))
-                        }
-                    </div>
-                </section>
-
-                <SafetyResources />
-
-                <section class="discussion-widget glass-panel">
-                    <h3 class="widget-title">💬 Community Intelligence</h3>
-                    <div id="giscus-parent" class="giscus-wrapper">
-                        <div id="giscus-loader" class="loader-placeholder">
-                            Initializing Secure Feed...
-                        </div>
-                        <!-- Giscus Script will be mounted here via JS for reliability -->
-                    </div>
-                </section>
+                        }</tbody
+                    >
+                </table>
             </div>
-        </aside>
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">🗳️ Representative Scorecard</div>
+            {
+                reps.map((r) => (
+                    <div class="th-lb-item">
+                        <div style="flex:1">
+                            <>
+                                <strong class="glow-text">{r.name}</strong>
+                                <div class="th-muted-xs">
+                                    {r.state} · {r.repType}
+                                </div>
+                            </>
+                        </div>
+                        <span
+                            class={`th-badge th-badge-${r.score.startsWith("A") ? "green" : r.score === "F" ? "red" : "blue"}`}
+                        >
+                            {r.score}
+                        </span>
+                    </div>
+                ))
+            }
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">📞 Advocacy Toolkit</div>
+            <div class="th-toolkit-tabs" id="toolkit-tabs"></div>
+            <div class="th-toolkit-body">
+                <pre id="toolkit-text"></pre><button
+                    class="th-copy-btn"
+                    id="toolkit-copy">📋 Copy to Clipboard</button
+                >
+            </div>
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">🏛️ State Lookup</div>
+            <select class="th-select" id="vote-state"
+                ><option value="">Select your state...</option>
+                {
+                    Object.keys(stateResources)
+                        .sort()
+                        .map((s) => <option value={s}>{s}</option>)
+                }</select
+            >
+            <div id="state-result"></div>
+        </div>
     </div>
 
-    <!-- ═══ CLIENT SCRIPT FOR GISCUS FIX & DYNAMIC THEME ════════════════════ -->
-    <script is:inline>
-        function loadGiscus() {
-            const container = document.getElementById("giscus-parent");
-            if (!container) return;
+    <!-- ═══════ EDUCATION PILLAR ═══════ -->
+    <div class="th-pillar" data-view="education">
+        <div class="th-section">
+            <div class="th-card-title">🧠 Know Your Rights Quiz</div><div
+                id="quiz-container"
+            >
+            </div>
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">📖 LGBTQ+ Glossary</div>
+            <input
+                type="search"
+                id="glossary-search"
+                placeholder="Search terms..."
+                class="th-input"
+            />
+            <div id="glossary-list">
+                {
+                    glossary.map((g) => (
+                        <div
+                            class="th-glossary-item"
+                            data-term={g.term.toLowerCase()}
+                        >
+                            <>
+                                <div class="th-gl-term">{g.term}</div>
+                                <div class="th-gl-def">{g.def}</div>
+                            </>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">📅 Historical Timeline</div>
+            <div class="th-timeline">
+                {
+                    timeline.map((t) => (
+                        <div class="th-tl-item">
+                            <>
+                                <div class="th-tl-year">{t.year}</div>
+                                <div class="th-tl-title">{t.title}</div>
+                                <div class="th-tl-desc">{t.desc}</div>
+                            </>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">🔍 Media Literacy Guide</div>
+            <p class="th-muted-sm" style="margin-bottom:1rem">
+                Tools for identifying misinformation about LGBTQ+ issues.
+            </p>
+            {
+                mediaLiteracyTips.map((tip) => (
+                    <div class="th-feed-item">
+                        <>
+                            <h4>{tip.title}</h4>
+                            <p class="th-muted-sm">{tip.desc}</p>
+                        </>
+                    </div>
+                ))
+            }
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">🤝 Ally Action Items</div>
+            {
+                allyActions.map((a) => (
+                    <div class="th-feed-item">
+                        <>
+                            <div class="th-row-between">
+                                <>
+                                    <h4>{a.title}</h4>
+                                    <span class="th-badge th-badge-blue">
+                                        ⏱️ {a.time}
+                                    </span>
+                                </>
+                            </div>
+                            <p class="th-muted-sm">{a.steps}</p>
+                        </>
+                        <div class="th-feed-actions">
+                            <button class="th-action-btn th-pink-btn">
+                                🚀 Activate Now
+                            </button>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
 
-            const script = document.createElement("script");
-            script.src = "https://giscus.app/client.js";
-            script.setAttribute("data-repo", "arepodesir/translux");
-            script.setAttribute("data-repo-id", "R_kgDOONl13w");
-            script.setAttribute("data-category", "Announcements");
-            script.setAttribute("data-category-id", "DIC_kwDOONl13M4Cmq1c");
-            script.setAttribute("data-mapping", "specific");
-            script.setAttribute("data-term", "lgbtq-rights-townhall");
-            script.setAttribute("data-strict", "0");
-            script.setAttribute("data-reactions-enabled", "1");
-            script.setAttribute("data-emit-metadata", "0");
-            script.setAttribute("data-input-position", "top");
-            script.setAttribute("data-theme", "dark_dimmed");
-            script.setAttribute("data-lang", "en");
-            script.setAttribute("crossorigin", "anonymous");
-            script.async = true;
+    <!-- ═══════ RESOURCES PILLAR ═══════ -->
+    <div class="th-pillar" data-view="resources">
+        <div class="th-section">
+            <div class="th-card-title">🆘 Emergency & Crisis Lines</div>
+            {
+                hotlines.map((h) => (
+                    <div class="th-hotline">
+                        <>
+                            <h4>
+                                {h.icon} {h.name}
+                            </h4>
+                            <p class="th-muted-sm">{h.desc}</p>
+                            <a href={`tel:${h.phone}`} class="th-phone-btn">
+                                📞 {h.phone}
+                            </a>
+                        </>
+                    </div>
+                ))
+            }
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">📍 State Resource Finder</div>
+            <select class="th-select" id="resource-state"
+                ><option value="">Find resources by state...</option>
+                {
+                    Object.keys(stateResources)
+                        .sort()
+                        .map((s) => <option value={s}>{s}</option>)
+                }</select
+            >
+            <div id="resource-result"></div>
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">🏢 Organization Directory</div>
+            <div class="th-chips" data-filter-target="org-dir">
+                <button class="th-chip active" data-cat="all">All</button
+                ><button class="th-chip" data-cat="legal">Legal</button><button
+                    class="th-chip"
+                    data-cat="advocacy">Advocacy</button
+                ><button class="th-chip" data-cat="support">Support</button
+                ><button class="th-chip" data-cat="education">Education</button>
+            </div>
+            <div id="org-dir">
+                {
+                    organizations.map((o) => (
+                        <a
+                            href={o.url}
+                            target="_blank"
+                            class="th-org-card"
+                            data-category={o.category}
+                        >
+                            <>
+                                <span class="th-org-icon">{o.icon}</span>
+                                <div class="th-org-info">
+                                    <>
+                                        <h4>{o.name}</h4>
+                                        <div class="th-muted-xs">{o.desc}</div>
+                                    </>
+                                </div>
+                                <span class="th-org-link">Visit ↗</span>
+                            </>
+                        </a>
+                    ))
+                }
+            </div>
+        </div>
+        <div class="th-section">
+            <div class="th-card-title">🔗 Key Data Sources</div>
+            <div class="th-resources-grid">
+                {
+                    resources.map((r) => (
+                        <a href={r.url} target="_blank" class="th-res-link">
+                            <span>{r.icon}</span> {r.name}
+                        </a>
+                    ))
+                }
+            </div>
+        </div>
+        <div
+            class="th-section"
+            style="text-align:center;background:linear-gradient(135deg,rgba(236,72,153,.06),rgba(168,85,247,.04));border-radius:20px;padding:2.5rem"
+        >
+            <div style="font-size:2rem;margin-bottom:.75rem">🏳️‍🌈</div><h3
+                style="font-weight:800;margin-bottom:.5rem"
+            >
+                Support TRANSLUX
+            </h3>
+            <p class="th-muted-sm" style="margin-bottom:1rem">
+                Keep this civic intelligence platform free and open.
+            </p>
+            <a
+                href="https://patreon.com/whoisarepo"
+                target="_blank"
+                class="th-btn-primary">💜 Support on Patreon</a
+            >
+        </div>
+    </div>
 
-            script.onload = () => {
-                const loader = document.getElementById("giscus-loader");
-                if (loader) loader.style.display = "none";
-            };
+    <!-- ═══ SHARE MODAL ═══ -->
+    <div id="th-share-modal" class="th-modal th-hidden">
+        <div class="th-modal-card">
+            <button class="th-modal-close">✕</button><h3>Share This</h3><div
+                id="th-share-preview"
+                class="th-share-preview"
+            >
+            </div>
+            <div class="th-share-btns">
+                <button class="th-share-btn" data-p="twitter"
+                    >𝕏 / Twitter</button
+                ><button class="th-share-btn" data-p="mastodon">Mastodon</button
+                ><button class="th-share-btn" data-p="bluesky">Bluesky</button
+                ><button class="th-share-btn" data-p="copy">📋 Copy</button>
+            </div>
+        </div>
+    </div>
 
-            container.appendChild(script);
-        }
+    <!-- ═══ BACK TO TOP ═══ -->
+    <button
+        class="th-btt"
+        id="th-btt"
+        aria-label="Back to top"
+        title="Back to top">↑</button
+    >
 
-        // Run on load
-        window.addEventListener("load", loadGiscus);
-    </script>
+    <!-- ═══ FLOATING ACTION BUTTON ═══ -->
+    <div class="th-fab-container" id="th-fab">
+        <button class="th-fab-toggle" aria-label="Quick actions">⚡</button>
+        <div class="th-fab-menu th-hidden">
+            <a href="tel:988" class="th-fab-item th-fab-emergency"
+                >🆘 Crisis Line</a
+            >
+            <button class="th-fab-item" id="th-fab-bookmark"
+                >🔖 Bookmarks</button
+            >
+            <button class="th-fab-item" id="th-fab-top">⬆ Top</button>
+        </div>
+    </div>
 
-    <!-- ═══ FOOTER ════════════════════════════════════════════════════════════ -->
-    <div class="townhall-footer">
-        <p>
-            TRANSLUX Civic Intelligence &middot; Data via ACLU & MAP &middot;
-            2025
-        </p>
+    <!-- ═══ FOOTER ═══ -->
+    <div class="th-footer">
+        TRANSLUX Civic Intelligence · Data via ACLU & MAP · 2025
     </div>
 </div>
 
+<script is:inline>
+    (function () {
+        const root = document.querySelector(".townhall-root");
+        if (!root) return;
+        const quiz = JSON.parse(root.dataset.quiz || "[]");
+        const stateRes = JSON.parse(root.dataset.states || "{}");
+        const toolkit = JSON.parse(root.dataset.toolkit || "[]");
+
+        // ─── PILLAR TABS ─────────────────────────────────
+        root.querySelectorAll(".th-tab").forEach((tab) => {
+            tab.addEventListener("click", () => {
+                root.querySelectorAll(".th-tab").forEach((t) => {
+                    t.classList.remove("active");
+                    t.setAttribute("aria-selected", "false");
+                });
+                tab.classList.add("active");
+                tab.setAttribute("aria-selected", "true");
+                const p = tab.dataset.pillar;
+                root.querySelectorAll(".th-pillar").forEach((v) =>
+                    v.classList.toggle(
+                        "th-pillar-active",
+                        v.dataset.view === p,
+                    ),
+                );
+                root.querySelector(".th-pillar-active")?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                });
+            });
+        });
+
+        // ─── THREAT DISMISS ──────────────────────────────
+        root.querySelector(".th-threat-x")?.addEventListener("click", () => {
+            root.querySelector(".th-threat")?.classList.add("th-hidden");
+        });
+
+        // ─── POLL ────────────────────────────────────────
+        root.querySelectorAll(".th-poll-opt").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                if (localStorage.getItem("th-voted")) return;
+                localStorage.setItem("th-voted", btn.dataset.vote);
+                root.querySelectorAll(".th-poll-opt").forEach((o) => {
+                    o.style.pointerEvents = "none";
+                });
+                btn.style.borderColor = "var(--translux-pink-500)";
+            });
+        });
+
+        // ─── FILTER CHIPS ────────────────────────────────
+        root.querySelectorAll(".th-chips").forEach((row) => {
+            const targetId = row.dataset.filterTarget;
+            row.querySelectorAll(".th-chip").forEach((chip) => {
+                chip.addEventListener("click", () => {
+                    row.querySelectorAll(".th-chip").forEach((c) =>
+                        c.classList.remove("active"),
+                    );
+                    chip.classList.add("active");
+                    const val = chip.textContent.trim();
+                    const cat = chip.dataset.cat;
+                    const container = document.getElementById(targetId);
+                    if (!container) return;
+                    if (cat !== undefined) {
+                        container
+                            .querySelectorAll("[data-category]")
+                            .forEach((el) => {
+                                el.style.display =
+                                    cat === "all" || el.dataset.category === cat
+                                        ? ""
+                                        : "none";
+                            });
+                    } else {
+                        const items = container.querySelectorAll("[data-tag]");
+                        items.forEach((el) => {
+                            el.style.display =
+                                val === "All" || el.dataset.tag === val
+                                    ? ""
+                                    : "none";
+                        });
+                    }
+                });
+            });
+        });
+
+        // ─── QUIZ ────────────────────────────────────────
+        let qIdx = 0,
+            qScore = 0,
+            qAnswered = false;
+        function renderQuiz() {
+            const c = document.getElementById("quiz-container");
+            if (!c) return;
+            if (qIdx >= quiz.length) {
+                const pct = Math.round((qScore / quiz.length) * 100);
+                c.innerHTML = `<div style="text-align:center;padding:2rem"><div class="th-score-circle">${pct}%</div><h3 style="margin:.75rem 0 .5rem">You scored ${qScore}/${quiz.length}</h3><p class="th-muted-sm">${pct >= 70 ? "Great job!" : "Keep learning — check the glossary below!"}</p><button class="th-btn-primary" id="quiz-retry">🔄 Try Again</button></div>`;
+                document
+                    .getElementById("quiz-retry")
+                    ?.addEventListener("click", () => {
+                        qIdx = 0;
+                        qScore = 0;
+                        qAnswered = false;
+                        renderQuiz();
+                    });
+                return;
+            }
+            const q = quiz[qIdx];
+            c.innerHTML = `<div class="th-muted-xs" style="margin-bottom:.5rem">Question ${qIdx + 1} of ${quiz.length}</div>
+      <div class="th-progress" style="margin-bottom:1rem"><div class="th-progress-bar" style="width:${(qIdx / quiz.length) * 100}%"></div></div>
+      <h4 style="margin-bottom:1rem">${q.q}</h4>
+      ${q.options.map((o, i) => `<button class="th-quiz-opt" data-idx="${i}">${o}</button>`).join("")}`;
+            c.querySelectorAll(".th-quiz-opt").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    if (qAnswered) return;
+                    qAnswered = true;
+                    const idx = parseInt(btn.dataset.idx);
+                    c.querySelectorAll(".th-quiz-opt").forEach((b, i) => {
+                        if (i === q.correct) b.classList.add("th-correct");
+                        else if (i === idx) b.classList.add("th-wrong");
+                        b.style.pointerEvents = "none";
+                    });
+                    if (idx === q.correct) qScore++;
+                    setTimeout(() => {
+                        qIdx++;
+                        qAnswered = false;
+                        renderQuiz();
+                    }, 1200);
+                });
+            });
+        }
+        renderQuiz();
+
+        // ─── GLOSSARY SEARCH ─────────────────────────────
+        document
+            .getElementById("glossary-search")
+            ?.addEventListener("input", function () {
+                const q = this.value.toLowerCase();
+                document.querySelectorAll(".th-glossary-item").forEach((el) => {
+                    el.style.display = el.dataset.term.includes(q)
+                        ? ""
+                        : "none";
+                });
+            });
+
+        // ─── BOOKMARKS ───────────────────────────────────
+        function renderBookmarks() {
+            const bk = JSON.parse(localStorage.getItem("th-bookmarks") || "[]");
+            const c = document.getElementById("th-bookmarks");
+            if (!c) return;
+            if (!bk.length) {
+                c.innerHTML =
+                    '<p class="th-muted-sm" style="text-align:center;padding:1rem">No saved items yet.</p>';
+                return;
+            }
+            c.innerHTML = bk
+                .map(
+                    (b) =>
+                        `<div class="th-feed-item"><h4>${b.title}</h4><p class="th-muted-xs">${b.desc || ""}</p><button class="th-action-btn th-rm-bk" data-id="${b.id}">🗑️ Remove</button></div>`,
+                )
+                .join("");
+            c.querySelectorAll(".th-rm-bk").forEach((btn) =>
+                btn.addEventListener("click", () => {
+                    const list = JSON.parse(
+                        localStorage.getItem("th-bookmarks") || "[]",
+                    ).filter((b) => b.id !== btn.dataset.id);
+                    localStorage.setItem("th-bookmarks", JSON.stringify(list));
+                    renderBookmarks();
+                }),
+            );
+        }
+        renderBookmarks();
+        root.querySelectorAll(".th-bookmark-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const bk = JSON.parse(
+                    localStorage.getItem("th-bookmarks") || "[]",
+                );
+                if (bk.find((b) => b.id === btn.dataset.id)) return;
+                bk.push({
+                    id: btn.dataset.id,
+                    title: btn.dataset.title,
+                    desc: btn.dataset.desc,
+                });
+                localStorage.setItem("th-bookmarks", JSON.stringify(bk));
+                btn.textContent = "✅ Saved!";
+                setTimeout(() => {
+                    btn.textContent = "🔖 Save";
+                }, 1500);
+                renderBookmarks();
+            });
+        });
+
+        // ─── SHARE ───────────────────────────────────────
+        const shareModal = document.getElementById("th-share-modal");
+        root.querySelectorAll(".th-share-btn-trigger, .th-share-btn").forEach(
+            (btn) => {},
+        );
+        root.querySelectorAll(".th-share-btn[data-title]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.getElementById("th-share-preview").innerHTML =
+                    `<strong>${btn.dataset.title}</strong><br><span class="th-muted-sm">${btn.dataset.desc || ""}</span>`;
+                shareModal?.classList.remove("th-hidden");
+            });
+        });
+        // Share action buttons inside modal
+        shareModal?.querySelectorAll(".th-share-btn[data-p]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const preview =
+                    document.getElementById("th-share-preview")?.textContent ||
+                    "";
+                const url = window.location.href;
+                if (btn.dataset.p === "twitter")
+                    window.open(
+                        `https://twitter.com/intent/tweet?text=${encodeURIComponent(preview)}&url=${encodeURIComponent(url)}`,
+                        "_blank",
+                    );
+                else if (btn.dataset.p === "mastodon")
+                    window.open(
+                        `https://mastodon.social/share?text=${encodeURIComponent(preview + " " + url)}`,
+                        "_blank",
+                    );
+                else if (btn.dataset.p === "bluesky")
+                    window.open(
+                        `https://bsky.app/intent/compose?text=${encodeURIComponent(preview + " " + url)}`,
+                        "_blank",
+                    );
+                else if (btn.dataset.p === "copy") {
+                    navigator.clipboard.writeText(preview + " " + url);
+                    btn.textContent = "✅ Copied!";
+                    setTimeout(() => {
+                        btn.textContent = "📋 Copy";
+                    }, 2000);
+                }
+            });
+        });
+        shareModal
+            ?.querySelector(".th-modal-close")
+            ?.addEventListener("click", () =>
+                shareModal.classList.add("th-hidden"),
+            );
+
+        // ─── TOOLKIT ─────────────────────────────────────
+        const tkTabs = document.getElementById("toolkit-tabs");
+        const tkText = document.getElementById("toolkit-text");
+        if (tkTabs && tkText && toolkit.length) {
+            tkTabs.innerHTML = toolkit
+                .map(
+                    (t, i) =>
+                        `<button class="th-tk-tab${i === 0 ? " active" : ""}" data-idx="${i}">${t.label}</button>`,
+                )
+                .join("");
+            tkText.textContent = toolkit[0].text;
+            tkTabs.querySelectorAll(".th-tk-tab").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    tkTabs
+                        .querySelectorAll(".th-tk-tab")
+                        .forEach((b) => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    tkText.textContent =
+                        toolkit[parseInt(btn.dataset.idx)].text;
+                });
+            });
+        }
+        document
+            .getElementById("toolkit-copy")
+            ?.addEventListener("click", function () {
+                navigator.clipboard.writeText(tkText?.textContent || "");
+                this.textContent = "✅ Copied!";
+                setTimeout(() => {
+                    this.textContent = "📋 Copy to Clipboard";
+                }, 2000);
+            });
+
+        // ─── STATE LOOKUP ────────────────────────────────
+        function stateLookup(selectId, resultId) {
+            document
+                .getElementById(selectId)
+                ?.addEventListener("change", function () {
+                    const r = document.getElementById(resultId);
+                    const s = stateRes[this.value];
+                    if (!r) return;
+                    if (!s) {
+                        r.innerHTML = "";
+                        return;
+                    }
+                    const cls =
+                        s.status === "Hostile"
+                            ? "th-badge-red"
+                            : s.status === "Protective"
+                              ? "th-badge-green"
+                              : "th-badge-amber";
+                    r.innerHTML = `<div class="th-feed-item" style="margin-top:.75rem"><div class="th-row-between"><h4>${this.value}</h4><span class="th-badge ${cls}">${s.status}</span></div><p class="th-muted-sm">${s.notes}</p><div class="th-muted-xs" style="margin-top:.5rem"><strong>Organizations:</strong> ${s.orgs.join(", ")}</div></div>`;
+                });
+        }
+        stateLookup("vote-state", "state-result");
+        stateLookup("resource-state", "resource-result");
+
+        // ─── FEATURE: TOAST NOTIFICATIONS ────────────────
+        function toast(msg, type) {
+            var c = document.getElementById("th-toast-container");
+            if (!c) return;
+            var t = document.createElement("div");
+            t.className = "th-toast th-toast-" + (type || "info");
+            t.textContent = msg;
+            c.appendChild(t);
+            requestAnimationFrame(function () {
+                t.classList.add("th-toast-show");
+            });
+            setTimeout(function () {
+                t.classList.remove("th-toast-show");
+                setTimeout(function () {
+                    t.remove();
+                }, 300);
+            }, 2500);
+        }
+        // Patch bookmark to use toast
+        root.querySelectorAll(".th-bookmark-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var bk = JSON.parse(
+                    localStorage.getItem("th-bookmarks") || "[]",
+                );
+                if (
+                    bk.find(function (b) {
+                        return b.id === btn.dataset.id;
+                    })
+                ) {
+                    toast("Already saved", "warn");
+                    return;
+                }
+                bk.push({
+                    id: btn.dataset.id,
+                    title: btn.dataset.title,
+                    desc: btn.dataset.desc,
+                });
+                localStorage.setItem("th-bookmarks", JSON.stringify(bk));
+                btn.textContent = "✅ Saved!";
+                setTimeout(function () {
+                    btn.textContent = "🔖 Save";
+                }, 1500);
+                renderBookmarks();
+                toast("Bookmarked: " + btn.dataset.title, "success");
+            });
+        });
+
+        // ─── FEATURE: BACK TO TOP ────────────────────────
+        var bttBtn = document.getElementById("th-btt");
+        window.addEventListener("scroll", function () {
+            if (bttBtn)
+                bttBtn.classList.toggle("th-btt-show", window.scrollY > 400);
+        });
+        if (bttBtn)
+            bttBtn.addEventListener("click", function () {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+
+        // ─── FEATURE: READING PROGRESS BAR ───────────────
+        var progFill = root.querySelector(".th-progress-fill");
+        window.addEventListener("scroll", function () {
+            if (!progFill) return;
+            var max =
+                document.documentElement.scrollHeight - window.innerHeight;
+            progFill.style.width =
+                Math.min(100, (window.scrollY / max) * 100) + "%";
+        });
+
+        // ─── FEATURE: FAB MENU ───────────────────────────
+        var fabToggle = root.querySelector(".th-fab-toggle");
+        var fabMenu = root.querySelector(".th-fab-menu");
+        if (fabToggle && fabMenu) {
+            fabToggle.addEventListener("click", function () {
+                fabMenu.classList.toggle("th-hidden");
+            });
+            var fabBk = document.getElementById("th-fab-bookmark");
+            if (fabBk)
+                fabBk.addEventListener("click", function () {
+                    root.querySelector(
+                        '.th-tab[data-pillar="social"]',
+                    )?.click();
+                    setTimeout(function () {
+                        document
+                            .getElementById("th-bookmarks")
+                            ?.scrollIntoView({ behavior: "smooth" });
+                    }, 300);
+                    fabMenu.classList.add("th-hidden");
+                });
+            var fabTop = document.getElementById("th-fab-top");
+            if (fabTop)
+                fabTop.addEventListener("click", function () {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    fabMenu.classList.add("th-hidden");
+                });
+        }
+
+        // ─── FEATURE: ANIMATED STAT COUNTERS ─────────────
+        root.querySelectorAll(".th-stat-num").forEach(function (el) {
+            var raw = el.textContent.trim();
+            var num = parseInt(raw.replace(/[^\d]/g, ""));
+            var suffix = raw.replace(/[\d]/g, "");
+            if (isNaN(num)) return;
+            var start = 0;
+            var duration = 1200;
+            var step = function (ts) {
+                if (!start) start = ts;
+                var pct = Math.min((ts - start) / duration, 1);
+                var ease = 1 - Math.pow(1 - pct, 3);
+                el.textContent = Math.round(ease * num) + suffix;
+                if (pct < 1) requestAnimationFrame(step);
+            };
+            var obs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) {
+                        requestAnimationFrame(step);
+                        obs.disconnect();
+                    }
+                });
+            });
+            obs.observe(el);
+        });
+
+        // ─── FEATURE: KEYBOARD TAB NAVIGATION ────────────
+        var tabsNav = root.querySelector(".th-tabs");
+        if (tabsNav) {
+            tabsNav.addEventListener("keydown", function (e) {
+                var tabs = Array.from(root.querySelectorAll(".th-tab"));
+                var idx = tabs.indexOf(document.activeElement);
+                if (idx < 0) return;
+                if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                    e.preventDefault();
+                    tabs[(idx + 1) % tabs.length].focus();
+                    tabs[(idx + 1) % tabs.length].click();
+                }
+                if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    tabs[(idx - 1 + tabs.length) % tabs.length].focus();
+                    tabs[(idx - 1 + tabs.length) % tabs.length].click();
+                }
+            });
+        }
+
+        // ─── FEATURE: LAST UPDATED TIMESTAMP ─────────────
+        var timeEl = root.querySelector(".th-last-updated time");
+        if (timeEl) {
+            var now = new Date();
+            timeEl.textContent = now.toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+            });
+            timeEl.setAttribute("datetime", now.toISOString());
+        }
+
+        // ─── FEATURE: TESTIMONY CAROUSEL ─────────────────
+        var testimonies = root.querySelectorAll(".th-testimony");
+        if (testimonies.length > 1) {
+            var tIdx = 0;
+            testimonies.forEach(function (t, i) {
+                if (i > 0) t.style.display = "none";
+            });
+            setInterval(function () {
+                testimonies[tIdx].style.display = "none";
+                tIdx = (tIdx + 1) % testimonies.length;
+                testimonies[tIdx].style.display = "";
+                testimonies[tIdx].style.animation = "th-fadeIn .5s ease";
+            }, 5000);
+        }
+
+        // ─── FEATURE: COLLAPSIBLE SECTIONS ───────────────
+        root.querySelectorAll(".th-card-title").forEach(function (title) {
+            title.style.cursor = "pointer";
+            title.setAttribute("role", "button");
+            title.setAttribute("tabindex", "0");
+            var chevron = document.createElement("span");
+            chevron.className = "th-chevron";
+            chevron.textContent = "▾";
+            title.appendChild(chevron);
+            title.addEventListener("click", function () {
+                var section = title.parentElement;
+                var children = Array.from(section.children).slice(1);
+                var collapsed = section.classList.toggle("th-collapsed");
+                chevron.textContent = collapsed ? "▸" : "▾";
+                children.forEach(function (c) {
+                    c.style.display = collapsed ? "none" : "";
+                });
+            });
+        });
+
+        // ─── FEATURE: ENHANCED POLL WITH ANIMATION ───────
+        root.querySelectorAll(".th-poll-opt").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                if (localStorage.getItem("th-voted")) return;
+                localStorage.setItem("th-voted", btn.dataset.vote);
+                root.querySelectorAll(".th-poll-opt").forEach(function (o) {
+                    o.style.pointerEvents = "none";
+                    o.classList.add("th-poll-voted");
+                });
+                btn.classList.add("th-poll-selected");
+                toast("Vote recorded! Thank you.", "success");
+            });
+        });
+    })();
+</script>
+
 <style>
-    /* ─── GRID LAYOUT ──────────────────────────────────────────────────────── */
+    /* ═══ TOWNHALL REDESIGN — FOUR PILLAR SPA ═══ */
     .townhall-root {
         width: 100%;
         margin: 0 auto;
-        padding: 2rem 3%;
-        background: #0a0508;
-        min-height: 100vh;
+        padding: 1rem;
         color: #e2e8f0;
+        min-height: 100vh;
         box-sizing: border-box;
         overflow-x: hidden;
+        max-width: 960px;
+    }
+    .th-hidden {
+        display: none !important;
     }
 
-    .townhall-grid {
-        display: grid;
-        grid-template-columns: 280px 1fr 320px;
-        gap: 2rem;
-        align-items: start;
-        max-width: 1600px;
-        margin: 0 auto;
-    }
-
-    .sticky-wrapper {
-        position: sticky;
-        top: 3rem;
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-    }
-
-    /* ─── COLUMNS ─────────────────────────────────────────────────────────── */
-    .side-col {
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-    }
-
-    .main-col {
-        display: flex;
-        flex-direction: column;
-        gap: 3rem;
-        min-width: 0; /* Fix flex overflow */
-    }
-
-    /* ─── SHARED PANELS ───────────────────────────────────────────────────── */
-    .glass-panel {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: var(--glass-blur);
-        -webkit-backdrop-filter: var(--glass-blur);
-        border: 1px solid var(--glass-border);
-        border-radius: 20px;
-        padding: 2.25rem;
-        box-shadow: 0 4px 60px rgba(0, 0, 0, 0.2);
-    }
-
-    .widget-title {
-        font-size: 1rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.15em;
-        color: rgba(251, 207, 232, 0.4);
-        margin: 0 0 1.75rem;
-    }
-
-    .section-title {
-        font-size: 2.25rem;
-        font-weight: 900;
-        margin: 0;
-        background: linear-gradient(135deg, #fff, #f9a8d4);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        letter-spacing: -0.02em;
-    }
-
-    /* ─── LEFT COLUMN COMPONENTS ──────────────────────────────────────────── */
-    .profile-header {
+    /* ─── THREAT ─── */
+    .th-threat {
         display: flex;
         align-items: center;
-        gap: 1rem;
+        gap: 0.75rem;
+        padding: 0.6rem 1rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: linear-gradient(
+            90deg,
+            rgba(239, 68, 68, 0.85),
+            rgba(236, 72, 153, 0.85)
+        );
+        color: #fff;
+        border-radius: 12px;
         margin-bottom: 1rem;
     }
-    .profile-flag {
-        font-size: 2.5rem;
-        filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.5));
-    }
-    .profile-name {
-        font-size: 1.25rem;
-        font-weight: 900;
-        margin: 0;
-    }
-    .profile-bio {
-        font-size: 0.9rem;
-        color: rgba(255, 255, 255, 0.6);
-        line-height: 1.5;
-        margin-bottom: 1.25rem;
-    }
-
-    .auth-box {
-        margin-bottom: 1.5rem;
-        padding-top: 1rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
-    }
-    .auth-label {
-        display: block;
-        font-size: 0.65rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        color: rgba(251, 207, 232, 0.4);
-        margin-bottom: 0.75rem;
-        letter-spacing: 0.05em;
-    }
-    .auth-buttons {
-        display: flex;
-        gap: 0.5rem;
-    }
-    .auth-btn {
-        flex: 1;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 6px;
-        color: white;
-        padding: 0.5rem;
-        font-size: 0.8rem;
-        cursor: pointer;
-        transition: all 0.2s;
-        font-weight: bold;
-    }
-    .auth-btn:hover {
-        background: rgba(255, 255, 255, 0.15);
-        border-color: var(--translux-pink-500);
-    }
-
-    .stat-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0.75rem 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-    .stat-row:last-child {
-        border: none;
-    }
-    .stat-label {
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: rgba(255, 255, 255, 0.7);
-    }
-    .stat-val {
-        font-size: 1.1rem;
-        font-weight: 900;
-    }
-
-    .stat-row.red .stat-val {
-        color: #f87171;
-    }
-    .stat-row.orange .stat-val {
-        color: #fb923c;
-    }
-    .stat-row.yellow .stat-val {
-        color: #fbbf24;
-    }
-    .stat-row.blue .stat-val {
-        color: #60a5fa;
-    }
-
-    .widget-nav {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-    .widget-nav a {
-        padding: 0.75rem 1rem;
-        border-radius: 8px;
-        color: rgba(255, 255, 255, 0.8);
-        text-decoration: none;
-        font-size: 0.9rem;
-        font-weight: 600;
-        transition: all 0.2s;
-    }
-    .widget-nav a:hover {
-        background: rgba(236, 72, 153, 0.1);
-        color: #f472b6;
-    }
-
-    /* ─── MAIN COLUMN COMPONENTS ──────────────────────────────────────────── */
-    .map-pinned-widget {
-        position: relative;
-        padding: 3rem;
-        background: radial-gradient(
-            circle at top right,
-            rgba(236, 72, 153, 0.05),
-            transparent
-        );
-    }
-    .widget-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 3rem;
-    }
-
-    .live-ticker {
-        background: rgba(0, 0, 0, 0.3);
-        border-radius: 999px;
-        padding: 0.3rem 1rem;
-        overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        margin-top: 0.75rem;
-    }
-    .ticker-inner {
-        display: flex;
-        gap: 2rem;
-        white-space: nowrap;
-        animation: ticker 25s linear infinite;
-    }
-    .ticker-item {
-        font-size: 0.7rem;
-        font-weight: 700;
-        color: var(--translux-pink-300);
-    }
-
-    @keyframes ticker {
-        from {
-            transform: translateX(100%);
-        }
-        to {
-            transform: translateX(-100%);
-        }
-    }
-    .live-pulse {
-        font-size: 0.65rem;
-        font-weight: 900;
-        color: #ef4444;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-    }
-    .live-pulse::before {
-        content: "";
+    .th-pulse-dot {
         width: 8px;
         height: 8px;
-        background: currentColor;
+        background: #fff;
         border-radius: 50%;
-        animation: pulse 1.5s infinite;
+        animation: th-pulse 1.5s infinite;
+        flex-shrink: 0;
     }
-
-    @keyframes pulse {
+    @keyframes th-pulse {
         0% {
             transform: scale(1);
             opacity: 1;
@@ -680,411 +1250,1319 @@ import RepScorecard from "./RepScorecard.astro";
             opacity: 0;
         }
     }
-
-    .feed-section,
-    .lawmakers-feed-section {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
+    .th-threat-text {
+        flex: 1;
     }
-
-    .feed-container {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-
-    .feed-item {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 18px;
-        padding: 2rem;
-        transition:
-            transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-            box-shadow 0.3s ease;
-    }
-    .feed-item:hover {
-        transform: translateY(-4px);
-        background: rgba(255, 255, 255, 0.05);
-        border-color: rgba(236, 72, 153, 0.4);
-        box-shadow:
-            0 10px 40px rgba(0, 0, 0, 0.3),
-            0 0 20px rgba(236, 72, 153, 0.1);
-    }
-
-    .feed-item-meta {
-        display: flex;
-        gap: 0.75rem;
-        align-items: center;
-        margin-bottom: 1rem;
-    }
-    .item-date {
+    .th-threat-x {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: #fff;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
         font-size: 0.75rem;
-        color: #94a3b8;
-        font-family: monospace;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
     }
-    .item-tag {
-        font-size: 0.65rem;
-        font-weight: 800;
-        padding: 0.2rem 0.5rem;
-        background: rgba(255, 255, 255, 0.05);
-        border-radius: 4px;
+
+    /* ─── TABS ─── */
+    .th-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(20, 5, 12, 0.9);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        padding: 0.75rem 0;
+        border-radius: 14px;
     }
-    .item-impact {
+    .th-tab {
+        flex: 1;
+        padding: 0.65rem 0.5rem;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 10px;
+        color: rgba(255, 255, 255, 0.4);
         font-size: 0.75rem;
         font-weight: 700;
+        letter-spacing: 0.03em;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+        text-align: center;
     }
-    .badge-critical {
-        color: #f87171;
+    .th-tab:hover {
+        color: rgba(255, 255, 255, 0.7);
     }
-    .badge-high {
-        color: #fb923c;
+    .th-tab.active {
+        background: rgba(236, 72, 153, 0.12);
+        border-color: rgba(236, 72, 153, 0.3);
+        color: #f472b6;
+    }
+    [data-theme="light"] .th-tabs {
+        background: rgba(255, 245, 250, 0.92);
     }
 
-    .item-title {
-        font-size: 1.15rem;
-        margin: 0 0 0.5rem;
-        color: white;
+    /* ─── PILLARS ─── */
+    .th-pillar {
+        display: none;
+        animation: th-fadeIn 0.35s ease;
     }
-    .item-summary {
-        font-size: 0.95rem;
-        color: rgba(255, 255, 255, 0.6);
-        line-height: 1.5;
+    .th-pillar-active {
+        display: block;
+    }
+    @keyframes th-fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ─── SECTIONS ─── */
+    .th-section {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(244, 114, 182, 0.15);
+        border-radius: 18px;
+        padding: 1.5rem;
+        margin-bottom: 1.25rem;
+        transition: border-color 0.2s;
+    }
+    .th-section:hover {
+        border-color: rgba(236, 72, 153, 0.3);
+    }
+    .th-card-title {
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: rgba(251, 207, 232, 0.35);
         margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
     }
-    .item-link {
+
+    /* ─── UTILITIES ─── */
+    .th-muted-sm {
         font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.5;
+    }
+    .th-muted-xs {
+        font-size: 0.7rem;
+        color: rgba(255, 255, 255, 0.3);
+        font-weight: 600;
+    }
+    .th-row-between {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .th-mono {
+        font-family: "JetBrains Mono", monospace;
+    }
+    .th-cyan {
+        color: #22d3ee;
+    }
+    .th-link {
+        font-size: 0.8rem;
         font-weight: 700;
         color: #f472b6;
         text-decoration: none;
     }
-
-    /* ─── V3 Social Features: Feed Actions & Threads ─── */
-    .threaded-reply {
-        position: relative;
-        margin-top: 1rem;
-        padding-left: 1.5rem;
-        font-size: 0.85rem;
-        color: rgba(255, 255, 255, 0.75);
-    }
-    .thread-line {
-        position: absolute;
-        left: 0.25rem;
-        top: 0;
-        bottom: 0;
-        width: 2px;
-        background: rgba(244, 114, 182, 0.3);
-        border-radius: 2px;
-    }
-    .thread-content p {
-        margin: 0.25rem 0 0 0;
-        line-height: 1.4;
-    }
-    .mention-link {
-        color: var(--translux-pink-400);
-        text-decoration: none;
-        font-weight: 600;
-        background: rgba(236, 72, 153, 0.1);
-        padding: 0 0.2rem;
-        border-radius: 4px;
+    .th-link:hover {
+        text-decoration: underline;
     }
 
-    .feed-item-actions {
-        display: flex;
-        gap: 1rem;
-        margin-top: 1.25rem;
-        padding-top: 1rem;
-        border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    /* ─── BADGES ─── */
+    .th-badge {
+        display: inline-flex;
+        padding: 0.12rem 0.45rem;
+        border-radius: 999px;
+        font-size: 0.6rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
     }
-    .social-action-btn {
-        display: flex;
+    .th-badge-red {
+        background: rgba(239, 68, 68, 0.12);
+        color: #fca5a5;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+    .th-badge-green {
+        background: rgba(16, 185, 129, 0.12);
+        color: #6ee7b7;
+        border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    .th-badge-amber {
+        background: rgba(245, 158, 11, 0.12);
+        color: #fcd34d;
+        border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+    .th-badge-blue {
+        background: rgba(59, 130, 246, 0.12);
+        color: #93c5fd;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+    .th-badge-pink {
+        background: rgba(236, 72, 153, 0.12);
+        color: #f9a8d4;
+        border: 1px solid rgba(236, 72, 153, 0.2);
+    }
+    .th-live-badge {
+        font-size: 0.55rem;
+        font-weight: 900;
+        color: #ef4444;
+        display: inline-flex;
         align-items: center;
-        gap: 0.4rem;
-        background: transparent;
-        border: none;
-        color: rgba(255, 255, 255, 0.5);
-        font-size: 0.8rem;
-        font-weight: 600;
-        cursor: pointer;
-        padding: 0.4rem 0.6rem;
-        border-radius: 6px;
-        transition: all 0.2s;
+        gap: 0.35rem;
     }
-    .social-action-btn:hover {
-        background: rgba(255, 255, 255, 0.05);
-        color: white;
-    }
-    .amplify-btn:hover {
-        color: #10b981;
-    } /* Green like retweet */
-    .bookmark-btn:hover {
-        color: #fbbf24;
-    } /* Yelow save */
-    .action-form-btn:hover {
-        color: var(--translux-pink-500);
+    .th-live-badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: currentColor;
+        border-radius: 50%;
+        animation: th-pulse 1.5s infinite;
     }
 
-    /* ─── Community Poll ─── */
-    .mini-poll {
-        margin-top: 1.5rem;
+    /* ─── STATS ─── */
+    .th-stat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
     }
-    .poll-question {
-        font-size: 0.9rem;
-        font-weight: 600;
-        margin-bottom: 1rem;
+    @media (min-width: 600px) {
+        .th-stat-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
     }
-    .poll-options {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
+    .th-stat {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 1rem;
+        text-align: center;
     }
-    .poll-btn {
+    .th-stat-num {
+        font-size: 1.4rem;
+        font-weight: 900;
+        font-family: "JetBrains Mono", monospace;
+    }
+    .th-stat-lbl {
+        font-size: 0.6rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: rgba(255, 255, 255, 0.3);
+        margin-top: 0.2rem;
+    }
+    .th-stat.danger .th-stat-num {
+        color: #f87171;
+    }
+    .th-stat.warning .th-stat-num {
+        color: #fb923c;
+    }
+    .th-stat.safe .th-stat-num {
+        color: #10b981;
+    }
+    .th-stat.info .th-stat-num {
+        color: #60a5fa;
+    }
+
+    /* ─── POLL ─── */
+    .th-poll-opt {
         position: relative;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 6px;
-        padding: 0.75rem;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
         cursor: pointer;
         overflow: hidden;
         text-align: left;
+        margin-bottom: 0.5rem;
+        display: block;
+        color: #fff;
     }
-    .poll-bar {
+    .th-poll-fill {
         position: absolute;
         left: 0;
         top: 0;
         bottom: 0;
-        background: rgba(236, 72, 153, 0.2);
+        background: linear-gradient(
+            90deg,
+            rgba(236, 72, 153, 0.15),
+            rgba(168, 85, 247, 0.08)
+        );
         z-index: 1;
-        transition: width 0.5s ease;
+        transition: width 0.5s;
     }
-    .poll-label {
+    .th-poll-text {
         position: relative;
         z-index: 2;
-        font-size: 0.8rem;
+        font-size: 0.85rem;
         font-weight: 700;
-        color: white;
-    }
-    .poll-btn:hover .poll-bar {
-        background: rgba(236, 72, 153, 0.35);
-    }
-    .poll-meta {
-        font-size: 0.7rem;
-        color: rgba(255, 255, 255, 0.4);
-        margin-top: 0.75rem;
-        text-align: right;
-    }
-
-    .lawmakers-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.9rem;
-    }
-    .lawmakers-table th {
-        text-align: left;
-        opacity: 0.5;
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        padding: 1rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .lawmakers-table td {
-        padding: 1rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-    .lm-info {
         display: flex;
-        flex-direction: column;
+        justify-content: space-between;
     }
-    .lm-name {
-        font-weight: 700;
-        color: white;
-    }
-    .lm-role {
-        font-size: 0.75rem;
-        opacity: 0.6;
-    }
-    .state-badge {
-        background: rgba(255, 255, 255, 0.1);
-        padding: 0.2rem 0.4rem;
-        border-radius: 4px;
-        font-family: monospace;
-        font-size: 0.75rem;
-    }
-    .party-badge {
-        font-size: 0.7rem;
-        font-weight: 700;
-        padding: 0.2rem 0.6rem;
-        border-radius: 4px;
-    }
-    .party-r {
-        background: rgba(239, 68, 68, 0.1);
-        color: #f87171;
+    .th-poll-opt:hover {
+        border-color: rgba(236, 72, 153, 0.3);
     }
 
-    .lm-action-col {
-        text-align: right;
+    /* ─── FEED ITEMS ─── */
+    .th-feed-item {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 14px;
+        padding: 1.25rem;
+        margin-bottom: 0.75rem;
+        transition: all 0.25s;
     }
-    .follow-lawmaker-btn {
+    .th-feed-item:hover {
+        background: rgba(255, 255, 255, 0.04);
+        transform: translateY(-2px);
+        border-color: rgba(236, 72, 153, 0.2);
+    }
+    .th-feed-item h4 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin: 0 0 0.3rem;
+    }
+    .th-feed-meta {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        flex-wrap: wrap;
+    }
+    .th-date {
+        font-size: 0.7rem;
+        color: rgba(255, 255, 255, 0.3);
+        font-family: monospace;
+    }
+    .th-feed-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px dashed rgba(255, 255, 255, 0.06);
+    }
+    .th-action-btn {
         display: inline-flex;
         align-items: center;
         gap: 0.3rem;
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: white;
-        padding: 0.3rem 0.6rem;
-        border-radius: 999px;
-        font-size: 0.7rem;
-        font-weight: bold;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.3rem 0.5rem;
+        border-radius: 6px;
         cursor: pointer;
-        transition: all 0.2s;
+        transition: all 0.15s;
     }
-    .follow-lawmaker-btn:hover {
-        background: white;
-        color: black;
+    .th-action-btn:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+    }
+    .th-pink-btn:hover {
+        color: #f472b6;
+    }
+    .th-amplify:hover {
+        color: #10b981;
     }
 
-    /* ─── RIGHT COLUMN COMPONENTS ─────────────────────────────────────────── */
-    .leaderboard-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-        margin-bottom: 1.25rem;
+    /* ─── PROGRESS ─── */
+    .th-progress {
+        background: rgba(255, 255, 255, 0.05);
+        height: 6px;
+        border-radius: 3px;
+        overflow: hidden;
+        margin: 0.5rem 0;
     }
-    .leaderboard-list li {
+    .th-progress-bar {
+        height: 100%;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--translux-pink-500), #a855f7);
+        box-shadow: 0 0 10px rgba(236, 72, 153, 0.4);
+        transition: width 1s;
+    }
+
+    /* ─── TESTIMONY ─── */
+    .th-testimony {
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 12px;
+        padding: 1.25rem;
+        margin-bottom: 0.75rem;
+        border-left: 3px solid var(--translux-pink-500);
+        position: relative;
+    }
+    .th-testimony::before {
+        content: '"';
+        position: absolute;
+        top: 0.3rem;
+        left: 0.75rem;
+        font-size: 2rem;
+        color: rgba(236, 72, 153, 0.15);
+    }
+    .th-testimony p {
+        font-size: 0.85rem;
+        line-height: 1.6;
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.55);
+        padding-left: 0.5rem;
+        margin: 0;
+    }
+    .th-testimony-author {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #e2e8f0;
+        margin-top: 0.5rem;
+        padding-left: 0.5rem;
+    }
+
+    /* ─── LEADERBOARD ─── */
+    .th-lb-item {
         display: flex;
         align-items: center;
         gap: 1rem;
-        padding: 0.75rem;
-        background: rgba(255, 255, 255, 0.03);
+        padding: 0.7rem;
         border-radius: 8px;
+        background: rgba(255, 255, 255, 0.02);
+        margin-bottom: 0.4rem;
     }
-    .rank {
+    .th-lb-rank {
         font-weight: 900;
-        width: 1.2rem;
+        width: 1.5rem;
         text-align: center;
     }
-    .leaderboard-list li:nth-child(1) .rank {
+    .th-lb-item:nth-child(1) .th-lb-rank {
         color: #fbbf24;
     }
-    .name {
+    .th-lb-item:nth-child(2) .th-lb-rank {
+        color: #d1d5db;
+    }
+    .th-lb-item:nth-child(3) .th-lb-rank {
+        color: #d97706;
+    }
+    .th-lb-name {
         flex: 1;
         font-weight: 600;
         font-size: 0.85rem;
     }
-    .score {
+    .th-lb-score {
         font-family: monospace;
+        font-weight: 700;
         color: #f472b6;
-        font-weight: bold;
     }
 
-    .btn-patreon-mini {
-        display: block;
-        width: 100%;
+    /* ─── CALENDAR ─── */
+    .th-cal-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        border-radius: 12px;
+        padding: 0.75rem;
+        margin-bottom: 0.5rem;
+        transition: all 0.2s;
+    }
+    .th-cal-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+    }
+    .th-cal-date {
+        min-width: 50px;
         text-align: center;
-        background: #f96854;
-        color: white;
-        text-decoration: none;
-        padding: 0.6rem;
-        border-radius: 8px;
-        font-weight: bold;
-        font-size: 0.85rem;
+        background: linear-gradient(
+            135deg,
+            var(--translux-pink-600),
+            var(--translux-pink-400)
+        );
+        border-radius: 10px;
+        padding: 0.5rem;
+        color: #fff;
+    }
+    .th-cal-day {
+        font-size: 1.2rem;
+        font-weight: 900;
+        line-height: 1;
+        display: block;
+    }
+    .th-cal-month {
+        font-size: 0.6rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+    .th-cal-item h4 {
+        margin: 0 0 0.15rem;
+        font-size: 0.9rem;
     }
 
-    .btn-outline-widget {
-        display: block;
+    /* ─── TABLE ─── */
+    .th-table-wrap {
+        overflow-x: auto;
+    }
+    .th-table {
         width: 100%;
-        text-align: center;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: white;
-        text-decoration: none;
-        padding: 0.6rem;
-        border-radius: 8px;
-        font-weight: bold;
+        border-collapse: collapse;
         font-size: 0.8rem;
     }
-
-    .resource-links {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
+    .th-table th {
+        text-align: left;
+        padding: 0.65rem 0.5rem;
+        font-size: 0.6rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: rgba(255, 255, 255, 0.3);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .res-link {
+    .th-table td {
+        padding: 0.7rem 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+    .th-table tr:hover {
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* ─── CHIPS ─── */
+    .th-chips {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+        overflow-x: auto;
+    }
+    .th-chip {
+        padding: 0.3rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+    .th-chip:hover,
+    .th-chip.active {
+        background: rgba(236, 72, 153, 0.12);
+        border-color: rgba(236, 72, 153, 0.25);
+        color: #f472b6;
+    }
+
+    /* ─── QUIZ ─── */
+    .th-quiz-opt {
+        display: block;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.5rem;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #e2e8f0;
+        text-align: left;
+        transition: all 0.2s;
+    }
+    .th-quiz-opt:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(244, 114, 182, 0.3);
+    }
+    .th-correct {
+        background: rgba(16, 185, 129, 0.12) !important;
+        border-color: rgba(16, 185, 129, 0.4) !important;
+        color: #6ee7b7 !important;
+    }
+    .th-wrong {
+        background: rgba(239, 68, 68, 0.1) !important;
+        border-color: rgba(239, 68, 68, 0.3) !important;
+        color: #fca5a5 !important;
+    }
+    .th-score-circle {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        font-weight: 900;
+        background: linear-gradient(
+            135deg,
+            rgba(236, 72, 153, 0.12),
+            rgba(168, 85, 247, 0.12)
+        );
+        border: 2px solid var(--translux-pink-500);
+        color: #f472b6;
+    }
+
+    /* ─── GLOSSARY ─── */
+    .th-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(244, 114, 182, 0.2);
+        color: #e2e8f0;
+        padding: 0.6rem 0.75rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        margin-bottom: 0.75rem;
+        outline: none;
+    }
+    .th-input:focus {
+        border-color: var(--translux-pink-500);
+        box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15);
+    }
+    .th-glossary-item {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .th-gl-term {
+        font-weight: 800;
+        font-size: 0.9rem;
+        color: #f472b6;
+    }
+    .th-gl-def {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 0.2rem;
+        line-height: 1.5;
+    }
+
+    /* ─── TIMELINE ─── */
+    .th-timeline {
+        position: relative;
+        padding-left: 1.5rem;
+    }
+    .th-timeline::before {
+        content: "";
+        position: absolute;
+        left: 0.4rem;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(var(--translux-pink-500), #a855f7);
+        border-radius: 1px;
+    }
+    .th-tl-item {
+        position: relative;
+        padding-bottom: 1.25rem;
+    }
+    .th-tl-item::before {
+        content: "";
+        position: absolute;
+        left: -1.35rem;
+        top: 0.3rem;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--translux-pink-500);
+        box-shadow: 0 0 8px rgba(236, 72, 153, 0.3);
+    }
+    .th-tl-year {
+        font-size: 0.65rem;
+        font-weight: 800;
+        color: #f472b6;
+        font-family: monospace;
+    }
+    .th-tl-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin: 0.1rem 0;
+    }
+    .th-tl-desc {
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.45);
+        line-height: 1.4;
+    }
+
+    /* ─── HOTLINES ─── */
+    .th-hotline {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 1.25rem;
+        margin-bottom: 0.75rem;
+        transition: all 0.2s;
+    }
+    .th-hotline:hover {
+        border-color: rgba(244, 114, 182, 0.2);
+    }
+    .th-hotline h4 {
+        font-size: 0.9rem;
+        margin: 0 0 0.25rem;
+    }
+    .th-phone-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(236, 72, 153, 0.1);
+        border: 1px solid rgba(236, 72, 153, 0.2);
+        color: #fff;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+    .th-phone-btn:hover {
+        background: var(--translux-pink-500);
+        box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+    }
+
+    /* ─── ORGS ─── */
+    .th-org-card {
         display: flex;
         align-items: center;
         gap: 0.75rem;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        border-radius: 10px;
+        padding: 0.75rem;
+        margin-bottom: 0.4rem;
+        transition: all 0.15s;
+        text-decoration: none;
+        color: #e2e8f0;
+    }
+    .th-org-card:hover {
+        background: rgba(255, 255, 255, 0.05);
+        text-decoration: none;
+    }
+    .th-org-icon {
+        font-size: 1.3rem;
+        min-width: 36px;
+        text-align: center;
+    }
+    .th-org-info {
+        flex: 1;
+    }
+    .th-org-info h4 {
+        font-size: 0.8rem;
+        font-weight: 700;
+        margin: 0;
+    }
+    .th-org-link {
+        font-size: 0.65rem;
+        font-weight: 700;
+        color: #f472b6;
+        white-space: nowrap;
+    }
+    .th-resources-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+    .th-res-link {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
         font-size: 0.85rem;
-        color: rgba(255, 255, 255, 0.7);
+        color: rgba(255, 255, 255, 0.6);
         text-decoration: none;
         transition: color 0.2s;
     }
-    .res-link:hover {
-        color: white;
+    .th-res-link:hover {
+        color: #fff;
     }
 
-    .giscus-wrapper {
-        min-height: 200px;
+    /* ─── TOOLKIT ─── */
+    .th-toolkit-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
     }
-
-    /* ─── FOOTER ──────────────────────────────────────────────────────────── */
-    .townhall-footer {
-        margin-top: 4rem;
+    .th-tk-tab {
+        flex: 1;
+        padding: 0.5rem;
         text-align: center;
-        opacity: 0.4;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .th-tk-tab.active {
+        background: rgba(236, 72, 153, 0.1);
+        border-color: rgba(236, 72, 153, 0.2);
+        color: #f472b6;
+    }
+    .th-toolkit-body pre {
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 8px;
+        padding: 1rem;
+        font-size: 0.75rem;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        color: rgba(255, 255, 255, 0.5);
+        overflow-x: auto;
+        font-family: "JetBrains Mono", monospace;
+    }
+    .th-copy-btn {
+        background: var(--translux-pink-500);
+        color: #fff;
+        border: none;
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 0.5rem;
+    }
+
+    /* ─── SELECT ─── */
+    .th-select {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(244, 114, 182, 0.2);
+        color: #e2e8f0;
+        padding: 0.65rem 0.75rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        appearance: none;
+        outline: none;
+    }
+    .th-select:focus {
+        border-color: var(--translux-pink-500);
+    }
+
+    /* ─── BUTTONS ─── */
+    .th-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, var(--translux-pink-500), #a855f7);
+        color: #fff;
+        border: none;
+        padding: 0.7rem 1.25rem;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        box-shadow: 0 4px 20px rgba(236, 72, 153, 0.25);
+    }
+    .th-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(236, 72, 153, 0.3);
+    }
+    .th-btn-outline {
+        display: block;
+        width: 100%;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #fff;
+        text-decoration: none;
+        padding: 0.6rem;
+        border-radius: 8px;
+        font-weight: 700;
         font-size: 0.8rem;
+        margin-top: 1rem;
+    }
+
+    /* ─── MODAL ─── */
+    .th-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1500;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+    .th-modal-card {
+        background: rgba(30, 5, 19, 0.9);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(244, 114, 182, 0.2);
+        border-radius: 18px;
+        padding: 2rem;
+        max-width: 380px;
+        width: 100%;
+        position: relative;
+    }
+    .th-modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 1.1rem;
+        cursor: pointer;
+    }
+    .th-modal-card h3 {
+        font-size: 1rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+    }
+    .th-share-preview {
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 8px;
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+    .th-share-btns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.4rem;
+    }
+    .th-share-btn {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        color: #e2e8f0;
+        padding: 0.55rem;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 0.75rem;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .th-share-btn:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(244, 114, 182, 0.2);
+    }
+
+    /* ─── FOOTER ─── */
+    .th-footer {
+        text-align: center;
+        padding: 2rem 0;
+        opacity: 0.3;
+        font-size: 0.75rem;
         font-weight: 600;
         letter-spacing: 0.05em;
     }
 
-    /* ─── MOBILE RESPONSIVENESS ───────────────────────────────────────────── */
-    @media (max-width: 1024px) {
-        .townhall-grid {
-            grid-template-columns: 260px 1fr;
-            gap: 1.5rem;
-        }
-        .right-col {
-            display: none;
-        }
+    /* ═══ CORRECTION 1: LIGHT MODE TEXT CONTRAST ═══ */
+    :global([data-theme="light"]) .th-muted-sm {
+        color: rgba(30, 5, 30, 0.6);
+    }
+    :global([data-theme="light"]) .th-muted-xs {
+        color: rgba(30, 5, 30, 0.45);
+    }
+    :global([data-theme="light"]) .th-feed-item h4,
+    :global([data-theme="light"]) .th-hotline h4,
+    :global([data-theme="light"]) .th-tl-title,
+    :global([data-theme="light"]) .th-testimony-author {
+        color: #1a0a1f;
+    }
+    :global([data-theme="light"]) .th-feed-item p,
+    :global([data-theme="light"]) .th-testimony p {
+        color: rgba(30, 5, 30, 0.55);
+    }
+    :global([data-theme="light"]) .th-action-btn {
+        color: rgba(30, 5, 30, 0.5);
+    }
+    :global([data-theme="light"]) .th-gl-def {
+        color: rgba(30, 5, 30, 0.55);
+    }
+    :global([data-theme="light"]) .th-tl-desc {
+        color: rgba(30, 5, 30, 0.5);
+    }
+    :global([data-theme="light"]) .th-stat-lbl {
+        color: rgba(30, 5, 30, 0.45);
+    }
+    :global([data-theme="light"]) .th-date {
+        color: rgba(30, 5, 30, 0.4);
     }
 
-    @media (max-width: 768px) {
+    /* ═══ CORRECTION 2: CARD TITLE OPACITY ═══ */
+    .th-card-title {
+        color: rgba(251, 207, 232, 0.6);
+    }
+    :global([data-theme="light"]) .th-card-title {
+        color: rgba(100, 20, 70, 0.55);
+    }
+
+    /* ═══ CORRECTION 3: QUIZ OPTION LETTER LABELS ═══ */
+    .th-quiz-opt::before {
+        content: attr(data-idx);
+        display: inline-flex;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: rgba(236, 72, 153, 0.1);
+        border: 1px solid rgba(236, 72, 153, 0.2);
+        align-items: center;
+        justify-content: center;
+        font-size: 0.65rem;
+        font-weight: 800;
+        margin-right: 0.6rem;
+        flex-shrink: 0;
+        color: #f472b6;
+    }
+    .th-quiz-opt {
+        display: flex;
+        align-items: center;
+    }
+
+    /* ═══ CORRECTION 4: FEED ACTION TOUCH TARGETS ═══ */
+    .th-action-btn {
+        min-height: 36px;
+        min-width: 36px;
+        padding: 0.4rem 0.65rem;
+        font-size: 0.78rem;
+    }
+
+    /* ═══ CORRECTION 5: TABLE ZEBRA STRIPING ═══ */
+    .th-table tbody tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.02);
+    }
+    :global([data-theme="light"]) .th-table tbody tr:nth-child(even) {
+        background: rgba(0, 0, 0, 0.02);
+    }
+    :global([data-theme="light"]) .th-table th {
+        color: rgba(30, 5, 30, 0.4);
+        border-bottom-color: rgba(0, 0, 0, 0.08);
+    }
+    :global([data-theme="light"]) .th-table td {
+        color: rgba(30, 5, 30, 0.7);
+        border-bottom-color: rgba(0, 0, 0, 0.04);
+    }
+
+    /* ═══ CORRECTION 6: LIGHT MODE GLASS SECTIONS ═══ */
+    :global([data-theme="light"]) .th-section {
+        background: rgba(255, 255, 255, 0.55);
+        border-color: rgba(236, 72, 153, 0.12);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+    }
+    :global([data-theme="light"]) .th-feed-item {
+        background: rgba(255, 255, 255, 0.45);
+        border-color: rgba(0, 0, 0, 0.06);
+    }
+
+    /* ═══ CORRECTION 7: ORG CARD HOVER ARROW ═══ */
+    .th-org-link {
+        transition:
+            transform 0.2s,
+            color 0.2s;
+    }
+    .th-org-card:hover .th-org-link {
+        transform: translateX(3px);
+        color: var(--translux-pink-500);
+    }
+
+    /* ═══ CORRECTION 8: TIMELINE DOT HOVER ═══ */
+    .th-tl-item:hover::before {
+        transform: scale(1.6);
+        box-shadow: 0 0 14px rgba(236, 72, 153, 0.5);
+    }
+    .th-tl-item::before {
+        transition: all 0.25s;
+    }
+
+    /* ═══ CORRECTION 9: HOTLINE EMERGENCY ACCENT ═══ */
+    .th-phone-btn {
+        background: rgba(239, 68, 68, 0.12);
+        border-color: rgba(239, 68, 68, 0.25);
+    }
+    .th-phone-btn:hover {
+        background: #ef4444;
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+    }
+
+    /* ═══ CORRECTION 10: POLL VOTE FEEDBACK ═══ */
+    .th-poll-voted {
+        opacity: 0.7;
+    }
+    .th-poll-selected {
+        opacity: 1;
+        border-color: var(--translux-pink-500) !important;
+        box-shadow: 0 0 12px rgba(236, 72, 153, 0.2);
+    }
+
+    /* ═══ CORRECTION 11: TAB ACTIVE STATE ═══ */
+    .th-tab.active {
+        box-shadow: 0 0 15px rgba(236, 72, 153, 0.15);
+        transform: translateY(-1px);
+    }
+
+    /* ═══ CORRECTION 12: GLOSSARY VISUAL HIERARCHY ═══ */
+    .th-glossary-item {
+        padding: 0.85rem 0;
+        border-bottom: 1px solid rgba(244, 114, 182, 0.06);
+        transition: background 0.2s;
+    }
+    .th-glossary-item:hover {
+        background: rgba(236, 72, 153, 0.03);
+        border-radius: 8px;
+        padding-left: 0.5rem;
+    }
+    .th-gl-term {
+        font-size: 0.95rem;
+    }
+    .th-gl-def {
+        margin-top: 0.3rem;
+    }
+
+    /* ═══ NEW FEATURE: TOAST ═══ */
+    .th-toast-container {
+        position: fixed;
+        bottom: 2rem;
+        right: 1.5rem;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        pointer-events: none;
+    }
+    .th-toast {
+        padding: 0.65rem 1.1rem;
+        border-radius: 10px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #fff;
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        pointer-events: auto;
+        backdrop-filter: blur(12px);
+    }
+    .th-toast-show {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    .th-toast-success {
+        background: rgba(16, 185, 129, 0.85);
+    }
+    .th-toast-info {
+        background: rgba(59, 130, 246, 0.85);
+    }
+    .th-toast-warn {
+        background: rgba(245, 158, 11, 0.85);
+    }
+
+    /* ═══ NEW FEATURE: BACK TO TOP ═══ */
+    .th-btt {
+        position: fixed;
+        bottom: 6rem;
+        right: 1.5rem;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--translux-pink-500), #a855f7);
+        color: #fff;
+        border: none;
+        font-size: 1.1rem;
+        font-weight: 900;
+        cursor: pointer;
+        z-index: 1000;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s;
+        box-shadow: 0 4px 20px rgba(236, 72, 153, 0.3);
+    }
+    .th-btt-show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .th-btt:hover {
+        transform: translateY(-3px) scale(1.1);
+    }
+
+    /* ═══ NEW FEATURE: READING PROGRESS ═══ */
+    .th-progress-indicator {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 9999;
+        background: rgba(255, 255, 255, 0.05);
+    }
+    .th-progress-fill {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(
+            90deg,
+            var(--translux-pink-500),
+            #a855f7,
+            #22d3ee
+        );
+        transition: width 0.1s;
+        border-radius: 0 2px 2px 0;
+        box-shadow: 0 0 8px rgba(236, 72, 153, 0.4);
+    }
+
+    /* ═══ NEW FEATURE: FAB ═══ */
+    .th-fab-container {
+        position: fixed;
+        bottom: 1.5rem;
+        left: 1.5rem;
+        z-index: 1000;
+    }
+    .th-fab-toggle {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #a855f7, var(--translux-pink-500));
+        color: #fff;
+        border: none;
+        font-size: 1.3rem;
+        cursor: pointer;
+        box-shadow: 0 4px 25px rgba(168, 85, 247, 0.3);
+        transition: all 0.2s;
+    }
+    .th-fab-toggle:hover {
+        transform: scale(1.1) rotate(15deg);
+    }
+    .th-fab-menu {
+        position: absolute;
+        bottom: 58px;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+    .th-fab-item {
+        display: block;
+        padding: 0.55rem 0.9rem;
+        border-radius: 8px;
+        background: rgba(30, 5, 19, 0.85);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(244, 114, 182, 0.2);
+        color: #e2e8f0;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.15s;
+        text-align: left;
+    }
+    .th-fab-item:hover {
+        background: rgba(236, 72, 153, 0.15);
+        border-color: rgba(236, 72, 153, 0.4);
+    }
+    .th-fab-emergency {
+        border-color: rgba(239, 68, 68, 0.3);
+    }
+    .th-fab-emergency:hover {
+        background: rgba(239, 68, 68, 0.2);
+    }
+
+    /* ═══ NEW FEATURE: LAST UPDATED ═══ */
+    .th-last-updated {
+        font-size: 0.65rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.2);
+        text-align: right;
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.03em;
+    }
+    :global([data-theme="light"]) .th-last-updated {
+        color: rgba(0, 0, 0, 0.25);
+    }
+
+    /* ═══ NEW FEATURE: TAB BADGES ═══ */
+    .th-tab-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 16px;
+        height: 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 0.5rem;
+        font-weight: 900;
+        padding: 0 4px;
+        margin-left: 4px;
+        vertical-align: middle;
+    }
+    .th-tab-badge-alert {
+        background: rgba(239, 68, 68, 0.2);
+        color: #fca5a5;
+        animation: th-pulse 2s infinite;
+    }
+    .th-tab.active .th-tab-badge {
+        background: rgba(236, 72, 153, 0.2);
+        color: #f9a8d4;
+    }
+
+    /* ═══ NEW FEATURE: COLLAPSIBLE CHEVRON ═══ */
+    .th-chevron {
+        margin-left: auto;
+        font-size: 0.65rem;
+        color: rgba(255, 255, 255, 0.2);
+        transition: transform 0.2s;
+    }
+    .th-collapsed .th-chevron {
+        transform: rotate(-90deg);
+    }
+
+    /* ═══ NEW FEATURE: BTN OUTLINE HOVER ═══ */
+    .th-btn-outline:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(236, 72, 153, 0.3);
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 600px) {
         .townhall-root {
+            padding: 0.5rem;
+        }
+        .th-section {
             padding: 1rem;
+            border-radius: 14px;
         }
-        .townhall-grid {
-            grid-template-columns: 1fr;
+        .th-tabs {
+            gap: 0.25rem;
         }
-        .left-col {
+        .th-tab {
+            font-size: 0.6rem;
+            padding: 0.55rem 0.3rem;
+        }
+        .th-tab-badge {
             display: none;
         }
-        .main-col {
-            gap: 1.5rem;
+        .th-btt {
+            bottom: 5rem;
+            right: 1rem;
+            width: 38px;
+            height: 38px;
+            font-size: 1rem;
         }
-
-        /* PINNED MAP ON MOBILE */
-        .map-pinned-widget {
-            position: sticky;
-            top: 1rem;
-            z-index: 100;
-            padding: 1rem;
-            max-height: 400px;
-            overflow: hidden;
-            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        .th-fab-container {
+            bottom: 1rem;
+            left: 1rem;
         }
-        .map-pinned-widget:not(:hover) {
-            max-height: 120px;
-        }
-        .map-pinned-widget :global(.political-map-container) {
-            transform: scale(0.85);
-            transform-origin: top center;
-        }
-        .map-pinned-widget .widget-header {
-            margin-bottom: 0.5rem;
-        }
-        .map-pinned-widget .section-title {
+        .th-fab-toggle {
+            width: 42px;
+            height: 42px;
             font-size: 1.1rem;
+        }
+        .th-toast-container {
+            bottom: 5rem;
+            right: 1rem;
+            left: 1rem;
         }
     }
 </style>

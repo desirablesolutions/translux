@@ -7,7 +7,7 @@
 (def docs-dir (io/file root-dir "docs"))
 (def output-file (io/file root-dir "README.md"))
 
-(def sections ["HEADER" "MISSION" "FEATURES" "INSTALLATION" "USAGE" "ARCHITECTURE" "SUPPORT" "CONTRIBUTING"  "LICENSE"])
+(def sections ["ABOUT" "HEADER" "MISSION" "FEATURES" "INSTALLATION" "USAGE" "ARCHITECTURE" "SUPPORT" "CONTRIBUTING"  "LICENSE"])
 
 (defn read-section [name]
   (let [f (io/file docs-dir (str name ".md"))]

@@ -2,11 +2,11 @@
   "name": "translux",
   "module": "index.ts",
   "type": "module",
-  "private": true,
+  "private": false,
   "scripts": {
-    "sync": "./scripts/sync.bb",
+    "sync": "bb ./scripts/sync-docs.clj",
     "generate:readme": "bb ./build/generate-readme.clj",
-    "build": "bun build ./core/index.ts --outdir ./core/dist",
+    "build": "bun build ./packages/core/index.ts --outdir ./packages/core/dist",
     "test": "bun test"
   },
   "devDependencies": {
