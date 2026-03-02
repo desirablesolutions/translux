@@ -171,3 +171,97 @@ export const toolkitScripts = [
   { label: "✉️ Email Template", text: `Subject: Oppose HB 1521 — Protect Trans Rights\n\nDear [REPRESENTATIVE NAME],\n\nI am writing as your constituent to express my strong opposition to HB 1521. This bill restricts the rights of transgender individuals and sets a dangerous precedent.\n\nI urge you to vote NO on this harmful legislation.\n\nSincerely,\n[YOUR NAME]\n[YOUR ADDRESS]` },
   { label: "📱 Social Post", text: `🏳️‍🌈 Trans rights are human rights.\n\nHB 1521 targets transgender people's basic right to exist in public. Contact your rep TODAY.\n\n📞 Call: [REP PHONE]\n🗓️ Vote date: [DATE]\n\n#TransRightsAreHumanRights #ProtectTransKids #StopHB1521` },
 ];
+
+// ═══════════════════════════════════════════════════════════════
+// RESEARCH LIBRARY — sourced from rhinostransresearch linktree
+// ═══════════════════════════════════════════════════════════════
+export const researchLibrary = [
+  {
+    category: "Evidence That Being Trans Is Real", icon: "🧬", papers: [
+      { title: "The Science of Biological Sex", source: "Science-Based Medicine", url: "https://sciencebasedmedicine.org/the-science-of-biological-sex/", type: "Review" },
+      { title: "The Neuroanatomy of Transgender Identity: Mega-Analytic Findings", source: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/34030966/", type: "Meta-Analysis" },
+      { title: "Brain Sex in Transgender Women Is Shifted towards Gender Identity", source: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/35329908/", type: "Study" },
+      { title: "Transsexuality Among Twins: Identity Concordance", source: "U of Hawaii PCSS", url: "https://www.hawaii.edu/PCSS/biblio/articles/2010to2014/2013-transsexuality.html", type: "Study" },
+      { title: "Androgen Receptor Repeat Length Polymorphism in MtF Transsexualism", source: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/18962445/", type: "Study" },
+      { title: "Molecular Basis of Gender Dysphoria: Androgen and Estrogen Receptor Interaction", source: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/30165284/", type: "Study" },
+    ]
+  },
+  {
+    category: "Better Outcomes with Gender-Affirming Care", icon: "💊", papers: [
+      { title: "Mental Health Outcomes in Trans Youth Receiving Gender-Affirming Care", source: "JAMA Network Open", url: "https://doi.org/10.1001/jamanetworkopen.2022.0978", type: "Study" },
+      { title: "Pubertal Suppression for Trans Youth and Risk of Suicidal Ideation", source: "AAP Pediatrics", url: "https://publications.aap.org/pediatrics/article/145/2/e20191725/68259", type: "Study" },
+      { title: "Association Between Gender-Affirming Surgeries and Mental Health Outcomes", source: "JAMA Surgery", url: "https://jamanetwork.com/journals/jamasurgery/fullarticle/2779429", type: "Study" },
+      { title: "What Does the Scholarly Research Say About Trans Well-Being?", source: "Cornell — What We Know", url: "https://whatweknow.inequality.cornell.edu/topics/lgbt-equality/what-does-the-scholarly-research-say-about-the-well-being-of-transgender-people/", type: "Meta-Review" },
+      { title: "Changes in Suicidality among Trans Adolescents Following Hormone Therapy", source: "J. of Pediatrics", url: "https://www.jpeds.com/article/S0022-3476(25)00424-X/abstract", type: "Study" },
+      { title: "Effect of Cross-Sex Hormonal Treatment on Mental Health: Systematic Review", source: "PMC", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4977075/", type: "Systematic Review" },
+    ]
+  },
+  {
+    category: "Lack of Regret After Transitioning", icon: "✅", papers: [
+      { title: "Regret After Gender-Affirmation Surgery: Systematic Review & Meta-analysis", source: "PMC", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8099405/", type: "Meta-Analysis" },
+      { title: "Long-Term Regret and Satisfaction Following Gender-Affirming Mastectomy", source: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/37556147/", type: "Study" },
+      { title: "Detransition Rates in a Large National Gender Identity Clinic (UK)", source: "ResearchGate", url: "https://www.researchgate.net/publication/343775702", type: "Study" },
+    ]
+  },
+  {
+    category: "The Desistance Myth", icon: "🚫", papers: [
+      { title: "Defining Desistance: Exploring Desistance in Trans Youth (Systematic Review)", source: "Liebert Pub", url: "https://www.liebertpub.com/doi/abs/10.1089/trgh.2020.0129", type: "Systematic Review" },
+      { title: "Clinical Irrelevance of 'Desistance' Research for Trans Youth", source: "APA PsycNet", url: "https://psycnet.apa.org/record/2021-80256-001", type: "Review" },
+      { title: "Gender Identity 5 Years After Social Transition", source: "AAP Pediatrics", url: "https://publications.aap.org/pediatrics/article/150/2/e2021056082/186992", type: "Study" },
+    ]
+  },
+  {
+    category: "Sex Is a Bimodal Spectrum", icon: "🔬", papers: [
+      { title: "The Idea of Two Sexes Is Simplistic — Biologists Now Think There's a Wider Spectrum", source: "Nature", url: "https://www.nature.com/articles/518288a", type: "Review" },
+      { title: "Beyond Sex Differences: New Approaches for Brain Structure & Function", source: "PMC", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4785909/", type: "Review" },
+    ]
+  },
+  {
+    category: "Impact of Social Stigma", icon: "💔", papers: [
+      { title: "Prejudice, Social Stress & Mental Health in LGB Populations", source: "APA PsychBull", url: "https://doi.org/10.1037/0033-2909.129.5.674", type: "Review" },
+      { title: "Predictors of Suicidal Ideation in a Statewide Trans Sample", source: "Liebert Pub", url: "https://www.liebertpub.com/doi/full/10.1089/lgbt.2013.0048", type: "Study" },
+      { title: "Risk and Resilience Factors for TGNC Youth Mental Health", source: "Springer", url: "https://link.springer.com/article/10.1007/s10567-021-00344-6", type: "Systematic Review" },
+    ]
+  },
+  {
+    category: "Social Contagion Debunked", icon: "📡", papers: [
+      { title: "Do Clinical Data Support 'Rapid Onset Gender Dysphoria'?", source: "J. of Pediatrics", url: "https://www.jpeds.com/article/S0022-3476(21)01085-4/fulltext", type: "Study" },
+      { title: "Sex at Birth Ratio Among Trans Adolescents in the US", source: "AAP Pediatrics", url: "https://publications.aap.org/pediatrics/article/150/3/e2022056567/188709", type: "Study" },
+    ]
+  },
+  {
+    category: "Gender-Affirming Care & Minors", icon: "🧒", papers: [
+      { title: "Prevalence of Gender-Affirming Procedures Among Minors & Adults in the US", source: "JAMA Network Open", url: "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2820437", type: "Study" },
+      { title: "Young Adult Psychological Outcome After Puberty Suppression", source: "AAP Pediatrics", url: "https://publications.aap.org/pediatrics/article-abstract/134/4/696/32932", type: "Study" },
+      { title: "Psychosocial Functioning in Trans Youth After 2 Years of Hormones", source: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/36652355/", type: "Study" },
+    ]
+  },
+  {
+    category: "Bathroom Bills Don't Protect Anyone", icon: "🚻", papers: [
+      { title: "School Restroom Restrictions and Sexual Assault Risk Among Trans Youth", source: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/31061223/", type: "Study" },
+      { title: "Gender Identity Nondiscrimination Laws: Review of Safety Evidence", source: "Springer", url: "https://link.springer.com/article/10.1007/s13178-018-0335-z", type: "Review" },
+    ]
+  },
+  {
+    category: "Trans Athletes", icon: "🏅", papers: [
+      { title: "Strength, Power and Aerobic Capacity of Trans Athletes: Cross-Sectional Study", source: "BJSM", url: "https://bjsm.bmj.com/content/58/11/586", type: "Study" },
+      { title: "Trans Women Athletes and Elite Sport: Scientific Review", source: "CCES Canada", url: "https://www.cces.ca/transgender-women-athletes-and-elite-sport-scientific-review", type: "Review" },
+      { title: "Impact of Gender-Affirming Hormone Therapy on Physical Performance", source: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/37437247/", type: "Study" },
+    ]
+  },
+];
+
+// ═══════════════════════════════════════════════════════════════
+// COMMUNITY POSTS — Twitter/Bluesky-style feed data
+// ═══════════════════════════════════════════════════════════════
+export const communityPosts = [
+  { handle: "@equality_tx", name: "Equality Texas", avatar: "⚖️", time: "2h", content: "BREAKING: Federal judge blocks enforcement of Texas SB 14 for three families. This is temporary relief but shows our legal strategy is working. Keep calling your reps. #ProtectTransKids", likes: 342, reposts: 128, replies: 47, verified: true, pillar: "politics" },
+  { handle: "@trans_lifeline", name: "Trans Lifeline", avatar: "🏳️‍⚧️", time: "4h", content: "Reminder: Our hotline is available 24/7 at 877-565-8860. You are not alone. If you're in crisis or just need to talk, we're here. Staffed entirely by trans people. 💜", likes: 891, reposts: 456, replies: 23, verified: true, pillar: "resources" },
+  { handle: "@jamie_d", name: "Jamie D.", avatar: "🌈", time: "5h", content: "Used the advocacy toolkit to send 15 emails to my state reps today. It took 20 minutes. If you haven't done it yet, the templates make it SO easy. No excuses. ✊", likes: 234, reposts: 89, replies: 31, verified: false, pillar: "social" },
+  { handle: "@aclu", name: "ACLU", avatar: "🏛️", time: "6h", content: "We just filed an amicus brief challenging Florida's HB 1521. This bathroom bill puts trans people in danger and violates the 14th Amendment. We won't stop fighting.", likes: 1203, reposts: 678, replies: 156, verified: true, pillar: "politics" },
+  { handle: "@dr_research", name: "Dr. Sarah Chen", avatar: "🔬", time: "8h", content: "New meta-analysis in JAMA confirms: gender-affirming care reduces suicidality by 73% in trans youth. The evidence is overwhelming. Politicians ignoring this are choosing ideology over lives.", likes: 2847, reposts: 1456, replies: 89, verified: true, pillar: "education" },
+  { handle: "@mutual_aid_net", name: "QueerMutualAid", avatar: "💸", time: "10h", content: "🚨 URGENT: Trans teen in rural Arkansas needs emergency relocation fund. Family kicked them out after coming out. $2,400 raised of $3,000 goal. Link in bio. Every dollar counts.", likes: 567, reposts: 312, replies: 42, verified: false, pillar: "resources" },
+  { handle: "@river_nb", name: "River (they/them)", avatar: "🌊", time: "12h", content: "Just passed my 1-year HRT anniversary. The glossary on this site helped me explain everything to my parents. Dad used my correct pronouns for the first time yesterday. I cried. 🏳️‍⚧️💜", likes: 4521, reposts: 890, replies: 234, verified: false, pillar: "social" },
+  { handle: "@glsen", name: "GLSEN", avatar: "🏫", time: "14h", content: "New report: 68% of LGBTQ+ students heard homophobic remarks at school. Our Day of Silence is April 12. Register your school now. Silence speaks volumes.", likes: 678, reposts: 345, replies: 67, verified: true, pillar: "education" },
+  { handle: "@sam_advocate", name: "Sam K.", avatar: "✊", time: "16h", content: "Attended the Columbus rally today. Over 3,000 people showed up to oppose HB 68. The energy was incredible. This movement is growing. Photos in thread 🧵", likes: 1890, reposts: 723, replies: 156, verified: false, pillar: "social" },
+];

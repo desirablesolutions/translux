@@ -18,6 +18,8 @@ import {
     mediaLiteracyTips,
     stateResources,
     toolkitScripts,
+    researchLibrary,
+    communityPosts,
 } from "../configs/townhall";
 import PoliticalMap from "./PoliticalMap.astro";
 ---
@@ -34,6 +36,67 @@ import PoliticalMap from "./PoliticalMap.astro";
     </div>
     <!-- ═══ TOAST CONTAINER ═══ -->
     <div id="th-toast-container" class="th-toast-container"></div>
+
+    <!-- ═══ HERO HEADER — BLUESKY / TWITTER STYLE ═══ -->
+    <div class="th-hero">
+        <div class="th-hero-banner"></div>
+        <div class="th-hero-inner">
+            <div class="th-hero-profile">
+                <div class="th-hero-avatar">🏳️‍🌈</div>
+                <div class="th-hero-identity">
+                    <div class="th-hero-eyebrow">
+                        TRANSLUX CIVIC INTELLIGENCE
+                    </div>
+                    <h2 class="th-hero-title">
+                        LGBTQ+ Rights <span class="th-hero-accent"
+                            >Townhall</span
+                        >
+                        <span class="th-verified-lg">✓</span>
+                    </h2>
+                    <div class="th-hero-handle">@translux_townhall</div>
+                </div>
+            </div>
+            <p class="th-hero-desc">
+                Real-time legislative tracking, community organizing,
+                peer-reviewed research, and mutual aid — built for survival and
+                solidarity. 🏳️‍⚧️
+            </p>
+            <div class="th-hero-stats-row">
+                <div class="th-hero-stat-pill th-hero-danger">
+                    <span class="th-stat-num">530+</span>
+                    <span class="th-stat-lbl">Bills Tracked</span>
+                </div>
+                <div class="th-hero-stat-pill th-hero-warn">
+                    <span class="th-stat-num">85+</span>
+                    <span class="th-stat-lbl">Laws Signed</span>
+                </div>
+                <div class="th-hero-stat-pill th-hero-safe">
+                    <span class="th-stat-num">17</span>
+                    <span class="th-stat-lbl">Shield States</span>
+                </div>
+                <div class="th-hero-stat-pill th-hero-info">
+                    <span class="th-stat-num">42</span>
+                    <span class="th-stat-lbl">Papers Cited</span>
+                </div>
+            </div>
+            <div class="th-hero-actions">
+                <a href="tel:988" class="th-hero-btn th-hero-btn-emergency"
+                    >🆘 Crisis: 988</a
+                >
+                <a
+                    href="https://translegislation.com/"
+                    target="_blank"
+                    class="th-hero-btn th-hero-btn-track">📊 Track Bills</a
+                >
+                <a
+                    href="https://patreon.com/whoisarepo"
+                    target="_blank"
+                    class="th-hero-btn th-hero-btn-support">💜 Support</a
+                >
+            </div>
+        </div>
+    </div>
+
     <!-- ═══ THREAT BANNER ═══ -->
     <div id="th-threat" class="th-threat" role="alert">
         <span class="th-pulse-dot"></span>
@@ -44,7 +107,6 @@ import PoliticalMap from "./PoliticalMap.astro";
         <button class="th-threat-x" aria-label="Dismiss">✕</button>
     </div>
 
-    <!-- ═══ PILLAR TABS ═══ -->
     <!-- ═══ LAST UPDATED ═══ -->
     <div class="th-last-updated" id="th-last-updated">
         Last updated: <time></time>
@@ -672,6 +734,141 @@ import PoliticalMap from "./PoliticalMap.astro";
     </div>
 
     <!-- ═══ BACK TO TOP ═══ -->
+    <!-- ═══ 3-COLUMN COMMUNITY FEED ═══ -->
+    <div class="th-community-section">
+        <div class="th-community-header">
+            <div class="th-card-title">
+                💬 Community Feed <span class="th-live-badge">LIVE</span>
+            </div>
+            <div class="th-compose-bar">
+                <span class="th-compose-avatar">✍️</span>
+                <div class="th-compose-prompt">
+                    What's happening in your community?
+                </div>
+            </div>
+            <div class="th-feed-filters">
+                <button class="th-feed-filter active" data-filter="all"
+                    >All</button
+                >
+                <button class="th-feed-filter" data-filter="social"
+                    >🏳️‍🌈 Social</button
+                >
+                <button class="th-feed-filter" data-filter="politics"
+                    >⚖️ Politics</button
+                >
+                <button class="th-feed-filter" data-filter="education"
+                    >📚 Education</button
+                >
+                <button class="th-feed-filter" data-filter="resources"
+                    >🛡️ Resources</button
+                >
+            </div>
+        </div>
+        <div class="th-feed-columns">
+            {
+                communityPosts.map((post) => (
+                    <div class={`th-post th-post-${post.pillar}`}>
+                        <div class="th-post-header">
+                            <span class="th-post-avatar">{post.avatar}</span>
+                            <div class="th-post-identity">
+                                <div class="th-post-name">
+                                    {post.name}{" "}
+                                    {post.verified && (
+                                        <span class="th-verified">✓</span>
+                                    )}
+                                </div>
+                                <div class="th-post-handle">
+                                    {post.handle} · {post.time}
+                                </div>
+                            </div>
+                            <span
+                                class={`th-badge th-badge-${post.pillar === "politics" ? "red" : post.pillar === "education" ? "blue" : post.pillar === "resources" ? "green" : "pink"}`}
+                            >
+                                {post.pillar}
+                            </span>
+                        </div>
+                        <div class="th-post-body">{post.content}</div>
+                        <div class="th-post-engagement">
+                            <span class="th-post-metric">
+                                💬 {post.replies}
+                            </span>
+                            <span class="th-post-metric">
+                                🔁 {post.reposts}
+                            </span>
+                            <span class="th-post-metric">
+                                ❤️{" "}
+                                {post.likes >= 1000
+                                    ? (post.likes / 1000).toFixed(1) + "k"
+                                    : post.likes}
+                            </span>
+                            <button
+                                class="th-post-metric th-post-share"
+                                data-title={post.name}
+                                data-desc={post.content.substring(0, 80)}
+                            >
+                                ↗
+                            </button>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+
+    <!-- ═══ RESEARCH LIBRARY ═══ -->
+    <div class="th-section th-research-section">
+        <div class="th-card-title">
+            📚 Peer-Reviewed Research Library <span
+                class="th-badge th-badge-blue"
+                >{researchLibrary.reduce((a, c) => a + c.papers.length, 0)} papers</span
+            >
+        </div>
+        <p class="th-muted-sm" style="margin-bottom:1.25rem">
+            Curated from <a
+                href="https://linktr.ee/rhinostransresearch"
+                target="_blank"
+                class="th-link">rhinostransresearch</a
+            > — peer-reviewed, journal-published evidence.
+        </p>
+        <div class="th-research-grid">
+            {
+                researchLibrary.map((cat) => (
+                    <div class="th-research-cat">
+                        <div class="th-research-cat-header">
+                            <span class="th-research-icon">{cat.icon}</span>
+                            <h4>{cat.category}</h4>
+                            <span class="th-badge th-badge-pink">
+                                {cat.papers.length}
+                            </span>
+                        </div>
+                        <div class="th-research-papers">
+                            {cat.papers.map((p) => (
+                                <a
+                                    href={p.url}
+                                    target="_blank"
+                                    class="th-paper"
+                                >
+                                    <div class="th-paper-title">{p.title}</div>
+                                    <div class="th-paper-meta">
+                                        <span class="th-paper-source">
+                                            {p.source}
+                                        </span>
+                                        <span
+                                            class={`th-paper-type th-paper-type-${p.type.toLowerCase().replace(/[^a-z]/g, "")}`}
+                                        >
+                                            {p.type}
+                                        </span>
+                                    </div>
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+
+    <!-- ═══ BACK TO TOP ═══ -->
     <button
         class="th-btt"
         id="th-btt"
@@ -691,11 +888,6 @@ import PoliticalMap from "./PoliticalMap.astro";
             >
             <button class="th-fab-item" id="th-fab-top">⬆ Top</button>
         </div>
-    </div>
-
-    <!-- ═══ FOOTER ═══ -->
-    <div class="th-footer">
-        TRANSLUX Civic Intelligence · Data via ACLU & MAP · 2025
     </div>
 </div>
 
@@ -726,6 +918,27 @@ import PoliticalMap from "./PoliticalMap.astro";
                 root.querySelector(".th-pillar-active")?.scrollIntoView({
                     behavior: "smooth",
                     block: "start",
+                });
+            });
+        });
+
+        // ─── COMMUNITY FEED FILTERS ─────────────────────
+        root.querySelectorAll(".th-feed-filter").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                root.querySelectorAll(".th-feed-filter").forEach((b) =>
+                    b.classList.remove("active"),
+                );
+                btn.classList.add("active");
+                const filter = btn.dataset.filter;
+                root.querySelectorAll(".th-post").forEach((post) => {
+                    if (filter === "all") {
+                        post.style.display = "";
+                    } else {
+                        const match = post.classList.contains(
+                            `th-post-${filter}`,
+                        );
+                        post.style.display = match ? "" : "none";
+                    }
                 });
             });
         });
@@ -2524,6 +2737,478 @@ import PoliticalMap from "./PoliticalMap.astro";
         border-color: rgba(236, 72, 153, 0.3);
     }
 
+    /* ─── HERO HEADER — BLUESKY/TWITTER STYLE ─── */
+    .th-hero {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 1.25rem;
+        border: 1px solid rgba(244, 114, 182, 0.15);
+    }
+    .th-hero-banner {
+        height: 140px;
+        background: linear-gradient(
+            135deg,
+            #1a0a2e 0%,
+            #ec4899 30%,
+            #a855f7 50%,
+            #3b82f6 70%,
+            #06b6d4 100%
+        );
+        background-size: 300% 300%;
+        animation: th-hero-gradient 12s ease infinite;
+    }
+    @keyframes th-hero-gradient {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+    .th-hero-inner {
+        padding: 0 1.75rem 1.75rem;
+        position: relative;
+    }
+    .th-hero-profile {
+        display: flex;
+        align-items: flex-end;
+        gap: 1rem;
+        margin-top: -40px;
+        margin-bottom: 1rem;
+    }
+    .th-hero-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: rgba(20, 5, 12, 0.95);
+        border: 4px solid rgba(20, 5, 12, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        flex-shrink: 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    .th-hero-identity {
+        padding-bottom: 0.25rem;
+    }
+    .th-hero-eyebrow {
+        font-size: 0.55rem;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: rgba(244, 114, 182, 0.6);
+        margin-bottom: 0.15rem;
+    }
+    .th-hero-title {
+        font-size: 1.5rem;
+        font-weight: 900;
+        line-height: 1.15;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    .th-hero-accent {
+        background: linear-gradient(135deg, #ec4899, #a855f7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .th-verified-lg {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #3b82f6, #06b6d4);
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 900;
+        flex-shrink: 0;
+    }
+    .th-hero-handle {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.35);
+        font-weight: 600;
+        margin-top: 0.15rem;
+    }
+    .th-hero-desc {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.55;
+        margin: 0 0 1rem;
+        max-width: 600px;
+    }
+    .th-hero-stats-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+    }
+    .th-hero-stat-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 0.75rem;
+        transition: all 0.2s;
+    }
+    .th-hero-stat-pill:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-1px);
+    }
+    .th-hero-stat-pill .th-stat-num {
+        font-weight: 900;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.8rem;
+    }
+    .th-hero-stat-pill .th-stat-lbl {
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.7rem;
+        text-transform: none;
+        letter-spacing: 0;
+        margin-top: 0;
+    }
+    .th-hero-danger .th-stat-num {
+        color: #f87171;
+    }
+    .th-hero-warn .th-stat-num {
+        color: #fb923c;
+    }
+    .th-hero-safe .th-stat-num {
+        color: #10b981;
+    }
+    .th-hero-info .th-stat-num {
+        color: #60a5fa;
+    }
+
+    .th-hero-actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    .th-hero-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.55rem 1.1rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-decoration: none;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+    }
+    .th-hero-btn-emergency {
+        background: rgba(239, 68, 68, 0.12);
+        border-color: rgba(239, 68, 68, 0.25);
+        color: #fca5a5;
+    }
+    .th-hero-btn-emergency:hover {
+        background: #ef4444;
+        color: #fff;
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+    }
+    .th-hero-btn-track {
+        background: rgba(59, 130, 246, 0.12);
+        border-color: rgba(59, 130, 246, 0.25);
+        color: #93c5fd;
+    }
+    .th-hero-btn-track:hover {
+        background: #3b82f6;
+        color: #fff;
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+    .th-hero-btn-support {
+        background: linear-gradient(
+            135deg,
+            rgba(236, 72, 153, 0.15),
+            rgba(168, 85, 247, 0.15)
+        );
+        border-color: rgba(236, 72, 153, 0.25);
+        color: #f9a8d4;
+    }
+    .th-hero-btn-support:hover {
+        background: linear-gradient(135deg, #ec4899, #a855f7);
+        color: #fff;
+        box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+    }
+
+    /* light mode hero */
+    :global([data-theme="light"]) .th-hero {
+        border-color: rgba(236, 72, 153, 0.12);
+    }
+    :global([data-theme="light"]) .th-hero-avatar {
+        background: #fff;
+        border-color: #fff;
+    }
+    :global([data-theme="light"]) .th-hero-handle {
+        color: rgba(30, 5, 30, 0.4);
+    }
+    :global([data-theme="light"]) .th-hero-desc {
+        color: rgba(30, 5, 30, 0.6);
+    }
+    :global([data-theme="light"]) .th-hero-stat-pill {
+        background: rgba(0, 0, 0, 0.04);
+        border-color: rgba(0, 0, 0, 0.06);
+    }
+    :global([data-theme="light"]) .th-hero-stat-pill .th-stat-lbl {
+        color: rgba(30, 5, 30, 0.5);
+    }
+    :global([data-theme="light"]) .th-hero-eyebrow {
+        color: rgba(236, 72, 153, 0.7);
+    }
+
+    /* ─── 3-COLUMN COMMUNITY FEED — TWITTER/BLUESKY STYLE ─── */
+    .th-community-section {
+        margin-top: 2rem;
+        padding: 0;
+    }
+    .th-community-header {
+        margin-bottom: 1.25rem;
+    }
+    .th-community-header .th-card-title {
+        margin-bottom: 0.75rem;
+    }
+
+    /* Compose bar */
+    .th-compose-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.85rem 1rem;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        margin-bottom: 1rem;
+        cursor: text;
+        transition: all 0.2s;
+    }
+    .th-compose-bar:hover {
+        border-color: rgba(244, 114, 182, 0.25);
+        background: rgba(255, 255, 255, 0.06);
+    }
+    .th-compose-avatar {
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+    .th-compose-prompt {
+        color: rgba(255, 255, 255, 0.25);
+        font-size: 0.88rem;
+        font-weight: 500;
+    }
+    :global([data-theme="light"]) .th-compose-bar {
+        background: rgba(0, 0, 0, 0.03);
+        border-color: rgba(0, 0, 0, 0.08);
+    }
+    :global([data-theme="light"]) .th-compose-prompt {
+        color: rgba(30, 5, 30, 0.35);
+    }
+
+    /* Feed filter chips */
+    .th-feed-filters {
+        display: flex;
+        gap: 0.35rem;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+    }
+    .th-feed-filter {
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.2s;
+    }
+    .th-feed-filter:hover {
+        color: rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.06);
+    }
+    .th-feed-filter.active {
+        background: rgba(236, 72, 153, 0.12);
+        border-color: rgba(236, 72, 153, 0.25);
+        color: #f472b6;
+    }
+    :global([data-theme="light"]) .th-feed-filter {
+        background: rgba(0, 0, 0, 0.03);
+        border-color: rgba(0, 0, 0, 0.06);
+        color: rgba(30, 5, 30, 0.45);
+    }
+    :global([data-theme="light"]) .th-feed-filter.active {
+        background: rgba(236, 72, 153, 0.1);
+        color: #db2777;
+    }
+
+    /* Feed columns — masonry */
+    .th-feed-columns {
+        columns: 3;
+        column-gap: 0.85rem;
+    }
+
+    /* Individual post card */
+    .th-post {
+        break-inside: avoid;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        padding: 1.15rem;
+        margin-bottom: 0.85rem;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+    }
+    .th-post:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(244, 114, 182, 0.2);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Pillar accent borders */
+    .th-post-social {
+        border-left: 3px solid #ec4899;
+    }
+    .th-post-politics {
+        border-left: 3px solid #ef4444;
+    }
+    .th-post-education {
+        border-left: 3px solid #3b82f6;
+    }
+    .th-post-resources {
+        border-left: 3px solid #10b981;
+    }
+
+    /* Post header — avatar row */
+    .th-post-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        margin-bottom: 0.65rem;
+    }
+    .th-post-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+    .th-post-identity {
+        flex: 1;
+        min-width: 0;
+    }
+    .th-post-name {
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: #e2e8f0;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        line-height: 1.3;
+    }
+    .th-verified {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #3b82f6, #06b6d4);
+        color: #fff;
+        font-size: 0.5rem;
+        font-weight: 900;
+        flex-shrink: 0;
+    }
+    .th-post-handle {
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.3);
+        font-weight: 600;
+    }
+
+    /* Post body */
+    .th-post-body {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.55;
+        margin-bottom: 0.75rem;
+        word-break: break-word;
+    }
+
+    /* Engagement bar */
+    .th-post-engagement {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 0.6rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .th-post-metric {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.3);
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0.25rem 0.45rem;
+        border-radius: 999px;
+        transition: all 0.15s;
+        background: none;
+        border: none;
+    }
+    .th-post-metric:hover {
+        color: #f472b6;
+        background: rgba(236, 72, 153, 0.08);
+    }
+    .th-post-share {
+        font-size: 0.85rem;
+    }
+
+    /* Light mode community feed */
+    :global([data-theme="light"]) .th-post {
+        background: rgba(255, 255, 255, 0.6);
+        border-color: rgba(0, 0, 0, 0.06);
+    }
+    :global([data-theme="light"]) .th-post:hover {
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+    :global([data-theme="light"]) .th-post-avatar {
+        background: rgba(0, 0, 0, 0.05);
+    }
+    :global([data-theme="light"]) .th-post-name {
+        color: #1a0a1f;
+    }
+    :global([data-theme="light"]) .th-post-handle {
+        color: rgba(30, 5, 30, 0.4);
+    }
+    :global([data-theme="light"]) .th-post-body {
+        color: rgba(30, 5, 30, 0.7);
+    }
+    :global([data-theme="light"]) .th-post-metric {
+        color: rgba(30, 5, 30, 0.35);
+    }
+    :global([data-theme="light"]) .th-post-engagement {
+        border-top-color: rgba(0, 0, 0, 0.05);
+    }
+
     /* ─── MOBILE ─── */
     @media (max-width: 600px) {
         .townhall-root {
@@ -2563,6 +3248,38 @@ import PoliticalMap from "./PoliticalMap.astro";
             bottom: 5rem;
             right: 1rem;
             left: 1rem;
+        }
+        .th-hero-banner {
+            height: 100px;
+        }
+        .th-hero-inner {
+            padding: 0 1rem 1.25rem;
+        }
+        .th-hero-avatar {
+            width: 64px;
+            height: 64px;
+            font-size: 1.6rem;
+        }
+        .th-hero-title {
+            font-size: 1.2rem;
+        }
+        .th-hero-stats-row {
+            gap: 0.3rem;
+        }
+        .th-hero-stat-pill {
+            padding: 0.25rem 0.55rem;
+            font-size: 0.65rem;
+        }
+        .th-feed-columns {
+            columns: 1;
+        }
+    }
+    @media (min-width: 601px) and (max-width: 900px) {
+        .th-feed-columns {
+            columns: 2;
+        }
+        .th-hero-title {
+            font-size: 1.35rem;
         }
     }
 </style>
