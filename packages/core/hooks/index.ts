@@ -1,4 +1,5 @@
 export * from './glass';
-export * from './glow';
+export * from './useGlow';
 export * from './blend-modes';
 export * from './displacement';
+export * from './solidarity';
