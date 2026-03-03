@@ -3,7 +3,7 @@
  * Academic Refactor
  */
 
-import { Configuration } from '@/core/types';
+import { Configuration } from '../main/types';
 import * as E from 'fp-ts/Either';
 import { pipe } from 'fp-ts/function';
 
@@ -19,7 +19,7 @@ export interface GlassTemplate {
 export const createGlassFilter = (config: Configuration): GlassTemplate => {
     const id = `tl-filter-${Math.random().toString(36).substr(2, 9)}`;
     const intensity = config.intensity === 'high' ? 30 : 15;
-    
+
     const svg = `
     <svg style="position: absolute; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
         <defs>

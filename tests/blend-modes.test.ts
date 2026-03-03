@@ -13,7 +13,7 @@ import {
     DEFAULT_CHROMATIC_CONFIG,
     DEFAULT_PRISM_CONFIG,
     type ChromaticConfig,
-} from '../src/blend-modes';
+} from '../packages/core/hooks/blend-modes';
 
 describe('Channel Matrices', () => {
     it('contains red, green, blue matrices', () => {

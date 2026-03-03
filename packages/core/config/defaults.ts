@@ -1,4 +1,4 @@
-import { Configuration, Color } from '@/core/types';
+import { Configuration, Color } from '../main/types';
 
 export const DEFAULT_CONFIGURATION: Configuration = {
     color: {

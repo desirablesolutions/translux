@@ -1,10 +1,10 @@
-export * from '@/core';
-export * from '@/effects';
-export * from '@/config';
-export * from '@/utils';
+export * from './main';
+export * from './hooks';
+export * from './config';
+export * from './utils';
 
-import { manager } from '@/core/state';
-import { Configuration } from '@/core/types';
+import { manager } from './main/state';
+import { Configuration } from './main/types';
 
 /**
  * Main entry point for the library.

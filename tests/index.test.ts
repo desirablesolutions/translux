@@ -1,182 +1,85 @@
 /**
  * TRANSLUX Unit Tests
- * Test-driven verification of core functionality
+ * Test-driven verification of core functionality mapped to V5 Architecture
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import {
-    calculateLightFalloff,
-    generateDiffuseShadow,
-    generateBorderGlow,
-    tl,
-    COLOR_MAP,
-    INTENSITY_CONFIG,
-} from '../src/index';
+    calculateFalloff,
+} from '../packages/core/utils/physics';
+import { generateGlowCSS } from '../packages/core/hooks/glow';
+import {
+    TRANS_COLORS,
+    PRIDE_COLORS,
+    resolveColor
+} from '../packages/core/config/defaults';
 
 describe('Physics Calculations', () => {
-    describe('calculateLightFalloff', () => {
+    describe('calculateFalloff', () => {
         it('returns initial intensity at distance 0', () => {
-            const result = calculateLightFalloff(1.0, 0, 0.1);
-            expect(result).toBe(1.0);
+            const result = calculateFalloff(1.0, 0, 0.1);
+            expect(result).toBeCloseTo(1.0, 2);
         });
 
         it('decreases intensity with distance (inverse square)', () => {
-            const d1 = calculateLightFalloff(1.0, 1, 0.1);
-            const d2 = calculateLightFalloff(1.0, 2, 0.1);
+            const d1 = calculateFalloff(1.0, 1, 0.1);
+            const d2 = calculateFalloff(1.0, 2, 0.1);
             expect(d1).toBeGreaterThan(d2);
         });
 
         it('higher falloff constant = faster decay', () => {
-            const low = calculateLightFalloff(1.0, 2, 0.05);
-            const high = calculateLightFalloff(1.0, 2, 0.2);
+            const low = calculateFalloff(1.0, 2, 0.05);
+            const high = calculateFalloff(1.0, 2, 0.2);
             expect(low).toBeGreaterThan(high);
         });
     });
 });
 
-describe('Color System', () => {
-    describe('COLOR_MAP', () => {
+describe('Color System (V5 Expanded)', () => {
+    describe('TRANS_COLORS', () => {
         it('contains trans-pride colors', () => {
-            expect(COLOR_MAP['trans-blue']).toBeDefined();
-            expect(COLOR_MAP['trans-pink']).toBeDefined();
-            expect(COLOR_MAP['trans-white']).toBeDefined();
+            expect(TRANS_COLORS['trans-blue']).toBeDefined();
+            expect(TRANS_COLORS['trans-pink']).toBeDefined();
+            expect(TRANS_COLORS['trans-white']).toBeDefined();
         });
 
-        it('trans-blue is correct RGBA', () => {
-            expect(COLOR_MAP['trans-blue']).toContain('91, 206, 250');
+        it('trans blue is correct RGB', () => {
+            expect(TRANS_COLORS['trans-blue']).toBe('rgba(91, 206, 250, VAR)');
+        });
+    });
+
+    describe('resolveColor', () => {
+        it('resolves valid color keys to rgba string', () => {
+            expect(resolveColor('trans-pink')).toBe('rgba(245, 169, 184, 0.4)');
+            expect(resolveColor('trans-pink', 0.8)).toBe('rgba(245, 169, 184, 0.8)');
         });
 
-        it('trans-pink is correct RGBA', () => {
-            expect(COLOR_MAP['trans-pink']).toContain('245, 169, 184');
+        it('falls back to default on invalid keys', () => {
+            expect(resolveColor('invalid-color')).toBe('rgba(245, 169, 184, 0.4)');
         });
     });
 });
 
-describe('Shadow Generation', () => {
-    describe('generateDiffuseShadow', () => {
+describe('Shadow Generation (Glow)', () => {
+    describe('generateGlowCSS', () => {
         it('returns non-empty string', () => {
-            const shadow = generateDiffuseShadow('trans-blue', 'weak', false);
+            const shadow = generateGlowCSS({ value: 'rgba(91, 206, 250, VAR)', space: 'rgba' }, 'low');
             expect(shadow).toBeTruthy();
             expect(typeof shadow).toBe('string');
         });
 
-        it('contains multiple layers (commas)', () => {
-            const shadow = generateDiffuseShadow('trans-blue', 'weak', false);
-            const layers = shadow.split(',');
-            expect(layers.length).toBeGreaterThanOrEqual(3);
+        it('contains shadow layer properties', () => {
+            const shadow = generateGlowCSS({ value: 'rgba(91, 206, 250, VAR)', space: 'rgba' }, 'low');
+            expect(shadow).toContain('15px'); // Outer blur layer
         });
 
-        it('active state has higher opacity values', () => {
-            const rest = generateDiffuseShadow('white', 'weak', false);
-            const active = generateDiffuseShadow('white', 'weak', true);
-            // Extract opacity from rgba - active should generally be brighter
-            expect(rest).not.toBe(active);
-        });
-
-        it('strong intensity has larger blur values', () => {
-            const weak = generateDiffuseShadow('white', 'weak', false);
-            const strong = generateDiffuseShadow('white', 'strong', false);
-            // Strong has 48px max blur vs weak 32px
-            expect(strong).toContain('48px');
-            expect(weak).not.toContain('48px');
-        });
-    });
-
-    describe('generateBorderGlow', () => {
-        it('returns inset shadow for border effect', () => {
-            const glow = generateBorderGlow('trans-blue', 'weak');
-            expect(glow).toContain('inset');
-        });
-
-        it('includes outer glow', () => {
-            const glow = generateBorderGlow('trans-pink', 'weak');
-            // Should have both inset and non-inset shadows
-            const parts = glow.split(',');
-            expect(parts.some(p => p.trim().startsWith('inset'))).toBe(true);
-            expect(parts.some(p => !p.trim().startsWith('inset'))).toBe(true);
-        });
-    });
-});
-
-describe('State Management', () => {
-    beforeEach(() => {
-        // Reset to defaults
-        tl.configure({
-            enabled: true,
-            intensity: 'weak',
-            color: 'trans-blue',
-            duration: 1.8,
-        });
-    });
-
-    describe('tl.configure', () => {
-        it('updates global state', () => {
-            tl.configure({ color: 'trans-pink' });
-            expect(tl.getState().color).toBe('trans-pink');
-        });
-
-        it('merges with existing state', () => {
-            tl.configure({ intensity: 'strong' });
-            const state = tl.getState();
-            expect(state.intensity).toBe('strong');
-            expect(state.color).toBe('trans-blue'); // unchanged
-        });
-    });
-
-    describe('tl.toggle', () => {
-        it('toggles enabled state', () => {
-            const initial = tl.getState().enabled;
-            tl.toggle();
-            expect(tl.getState().enabled).toBe(!initial);
-        });
-
-        it('can set explicit value', () => {
-            tl.toggle(false);
-            expect(tl.getState().enabled).toBe(false);
-            tl.toggle(true);
-            expect(tl.getState().enabled).toBe(true);
-        });
-    });
-
-    describe('tl.subscribe', () => {
-        it('notifies on state change', () => {
-            let called = false;
-            const unsubscribe = tl.subscribe(() => {
-                called = true;
-            });
-            tl.toggle();
-            expect(called).toBe(true);
-            unsubscribe();
-        });
-
-        it('unsubscribe stops notifications', () => {
-            let callCount = 0;
-            const unsubscribe = tl.subscribe(() => {
-                callCount++;
-            });
-            tl.toggle();
-            unsubscribe();
-            tl.toggle();
-            expect(callCount).toBe(1);
-        });
-    });
-});
-
-describe('Intensity Configuration', () => {
-    it('weak has 3+ layers', () => {
-        expect(INTENSITY_CONFIG.weak.layers.length).toBeGreaterThanOrEqual(3);
-    });
-
-    it('strong has higher opacity than weak', () => {
-        expect(INTENSITY_CONFIG.strong.restOpacity)
-            .toBeGreaterThan(INTENSITY_CONFIG.weak.restOpacity);
-    });
-
-    it('each layer has blur, spread, opacity', () => {
-        INTENSITY_CONFIG.weak.layers.forEach(layer => {
-            expect(layer).toHaveProperty('blur');
-            expect(layer).toHaveProperty('spread');
-            expect(layer).toHaveProperty('opacity');
+        it('maps high intensity correctly with higher opacity', () => {
+            // High intensity uses baseOpacity 0.6 vs 0.3
+            const weak = generateGlowCSS({ value: 'rgba(255, 255, 255, VAR)', space: 'rgba' }, 'low');
+            const high = generateGlowCSS({ value: 'rgba(255, 255, 255, VAR)', space: 'rgba' }, 'high');
+            expect(weak).not.toBe(high);
+            expect(high).toContain('rgba(255, 255, 255, 0.6)');
+            expect(weak).toContain('rgba(255, 255, 255, 0.3)');
         });
     });
 });

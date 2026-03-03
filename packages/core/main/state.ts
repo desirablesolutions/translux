@@ -1,6 +1,6 @@
 import { AutomatonState, Signal, EffectContext, Configuration } from './types';
 import { computeNextState } from './machine';
-import { DEFAULT_CONFIGURATION } from '@/config/defaults';
+import { DEFAULT_CONFIGURATION } from '../config/defaults';
 
 export class EffectManager {
     private contexts: Map<HTMLElement, EffectContext> = new Map();
@@ -33,9 +33,9 @@ export class EffectManager {
                 const rect = context.element.getBoundingClientRect();
                 const centerX = rect.left + rect.width / 2;
                 const centerY = rect.top + rect.height / 2;
-                
+
                 const distance = Math.sqrt(
-                    Math.pow(e.clientX - centerX, 2) + 
+                    Math.pow(e.clientX - centerX, 2) +
                     Math.pow(e.clientY - centerY, 2)
                 );
 
@@ -65,12 +65,12 @@ export class EffectManager {
         el.addEventListener('mouseleave', () => this.transition(context, 'EXIT'));
         el.addEventListener('mousedown', () => this.transition(context, 'PRESS'));
         el.addEventListener('mouseup', () => this.transition(context, 'RELEASE'));
-        
+
         // Ensure leave signal if mouse moves fast
         el.addEventListener('mouseleave', () => {
-             if (context.state === 'ENGAGED' || context.state === 'INTERACTING') {
-                 this.transition(context, 'EXIT');
-             }
+            if (context.state === 'ENGAGED' || context.state === 'INTERACTING') {
+                this.transition(context, 'EXIT');
+            }
         });
     }
 
@@ -84,7 +84,7 @@ export class EffectManager {
 
     private updateElementState(context: EffectContext): void {
         context.element.setAttribute('data-state', context.state);
-        
+
         // Apply specific logic for "magical glass transition"
         // This can be handled mostly via CSS based on data-state
     }
