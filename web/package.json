@@ -2,11 +2,12 @@
   "name": "translux-web",
   "type": "module",
   "version": "0.1.2",
+  "mach": 1.000,
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "astro preview", 
     "astro": "astro"
   },
   "dependencies": {

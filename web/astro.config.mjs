@@ -30,6 +30,20 @@ export default defineConfig({
 						href: '/manifest.webmanifest',
 					},
 				},
+				{
+					tag: 'meta',
+					attrs: {
+						name: 'translux:solidarity',
+						content: 'true',
+					},
+				},
+				{
+					tag: 'meta',
+					attrs: {
+						name: 'translux:tracker',
+						content: 'https://translegislation.com/',
+					},
+				},
 			],
 			sidebar: [
 				{ label: 'LGBTQ+ Rights Townhall', slug: 'dashboard' },

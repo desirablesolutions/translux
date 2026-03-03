@@ -5,7 +5,12 @@ import Default from "@astrojs/starlight/components/SiteTitle.astro";
 
 <div class="custom-site-title">
     <div class="title-brand">
-        <img src="/favicon.svg" alt="Translux Flag" class="brand-flag" />
+        <!-- Pride → Trans Flag Reveal -->
+        <div class="pride-flag-header" tabindex="0" aria-label="Pride & Trans solidarity — hover to reveal">
+            <div class="trans-flag-layer" aria-hidden="true"></div>
+            <div class="pride-flag-layer" aria-hidden="true"></div>
+            <span class="pride-quote" aria-live="polite">"There's no LGB without the T."</span>
+        </div>
         <Default {...Astro.props} />
     </div>
 

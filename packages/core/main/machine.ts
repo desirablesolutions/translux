@@ -56,3 +56,24 @@ export const canTransition = (
 ): boolean => {
     return TRANSITION_TABLE.some(t => t.from === current && t.signal === signal);
 };
+
+
+
+export class Machine {
+    private state: AutomatonState;
+    private transitions: Transition<AutomatonState, Signal>[];
+
+    constructor(initialState: AutomatonState = 'IDLE') {
+        this.state = initialState;
+        this.transitions = TRANSITION_TABLE;
+    }
+
+    transition(signal: Signal): AutomatonState {
+        this.state = computeNextState(this.state, signal);
+        return this.state;
+    }
+
+    getState(): AutomatonState {
+        return this.state;
+    }
+}
