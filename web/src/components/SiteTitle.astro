@@ -6,10 +6,16 @@ import Default from "@astrojs/starlight/components/SiteTitle.astro";
 <div class="custom-site-title">
     <div class="title-brand">
         <!-- Pride → Trans Flag Reveal -->
-        <div class="pride-flag-header" tabindex="0" aria-label="Pride & Trans solidarity — hover to reveal">
+        <div
+            class="pride-flag-header"
+            tabindex="0"
+            aria-label="Pride & Trans solidarity — hover to reveal"
+        >
             <div class="trans-flag-layer" aria-hidden="true"></div>
             <div class="pride-flag-layer" aria-hidden="true"></div>
-            <span class="pride-quote" aria-live="polite">"There's no LGB without the T."</span>
+            <span class="pride-quote" aria-live="polite"
+                >"There's no LGB without the T."</span
+            >
         </div>
         <Default {...Astro.props} />
     </div>
@@ -18,6 +24,8 @@ import Default from "@astrojs/starlight/components/SiteTitle.astro";
     <nav class="header-nav" aria-label="Site navigation">
         <a href="/dashboard/" class="header-nav-link"> 🏳️‍🌈 Townhall </a>
         <a href="/reference/readme/" class="header-nav-link"> Docs </a>
+        <a href="/support/" class="header-nav-link"> Support </a>
+        <a href="/about/" class="header-nav-link"> About </a>
     </nav>
 
     <!-- Social Icons -->
