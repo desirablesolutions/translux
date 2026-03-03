@@ -1,35 +1,28 @@
-<!-- ID: 064cb042-62a9-4916-bd56-68555204ccea -->
-<!-- HASH: 6e4d6260 -->
+<!-- ID: bd1dbf67-2906-4efa-9551-00efc84c8a1c -->
+<!-- HASH: 47609a64 -->
 
-<!-- TIMESTAMP: Tue Mar 03 13:15:34 EST 2026 -->
+<!-- TIMESTAMP: Tue Mar 03 13:24:09 EST 2026 -->
 
-## 🏛️ Architecture
-- 📐 **[FSM System Architecture & Mermaid Diagrams](ARCHITECTURE.md)**
-- ⚙️ **[Blueprint Spec Sync Scripts (`sync.clj`)](scripts/sync.bb)**
-- 📝 **[Changelog](CHANGELOG.md)**
-- 🛣️ **[Roadmap for v1.x](ROADMAP.md)**
+<div align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Transgender_Pride_flag.svg" alt="Trans Pride Flag" width="640" style="border-radius: 4px; margin-bottom: 20px;" />
+  <h1>✨ TRANSLUX ✨</h1>
+  <p><strong>A framework and style-system implementing the Apple Glass UI spec.<br/>Prioritizes modern glassmorphic aesthetics, translucent layers, and promoting trans/human rights solidarity across the web.</strong></p>
 
-
-#### ENTRYPOINT
-
-```mermaid
-graph TD
-    P[PRELUDE.ts] --Configures--> A[MACHINE.ts]
-    A[MACHINE.ts] --Transforms--> B[STATE.ts]
-    A[MACHINE.ts] --Observes--> C[TYPES.ts] 
-```
-
-
-## IEEE-830 Software Requirements Specification
+  [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+  [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+  [![Human Made](https://img.shields.io/badge/Made%20By-Humans-ff69b4.svg)](SECURITY.md)
+  <br/>
+  [![Support via Patreon](https://img.shields.io/badge/Support-Patreon-ff424d.svg)](https://patreon.com/whoisarepo)
+  [![Support via Ko-fi](https://img.shields.io/badge/Support-Ko--fi-ff5e5b.svg)](https://ko-fi.com/whoisarepo)
+</div>
 
 ---
 
-## 🛠️ Contributing
+## 🏳️‍⚧️ Mission
 
-We rely heavily on human intelligence and reasoning. Before writing any code or tests, please review our contribution guidelines and understand our stance on generative logic.
+Translux is more than a UI library; it is a **statement and a movement**. By adopting this theme, you instantly make your site exponentially more beautiful and responsive with minimal effort, while participating in the **Solidarity Metadata Project**. 
 
-- **[Read the Contributing Guide](CONTRIBUTING.md)**
-- **[Read the Security Policy](SECURITY.md)**
+We dynamically tie metadata from sites using Translux to the [Trans Legislation Tracker](https://translegislation.com/) via embedded `<meta>` tags and our optional components. This brings direct, passive awareness to harmful municipal and state-level legislation (putting areas like Kansas on blast). Every time a user interacts with your gorgeous, glassy interface, they implicitly stand behind human rights.
 
 ---
 
@@ -47,21 +40,6 @@ We rely heavily on human intelligence and reasoning. Before writing any code or 
 
 ---
 
-<div align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Transgender_Pride_flag.svg" alt="Trans Pride Flag" width="640" style="border-radius: 4px; margin-bottom: 20px;" />
-  <h1>✨ TRANSLUX ✨</h1>
-  <p><strong>A framework and style-system implementing the Apple Glass UI spec.<br/>Prioritizes modern glassmorphic aesthetics, translucent layers, and promoting trans/human rights solidarity across the web.</strong></p>
-
-  [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-  [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-  [![Human Made](https://img.shields.io/badge/Made%20By-Humans-ff69b4.svg)](SECURITY.md)
-  <br/>
-  [![Support via Patreon](https://img.shields.io/badge/Support-Patreon-ff424d.svg)](https://patreon.com/whoisarepo)
-  [![Support via Ko-fi](https://img.shields.io/badge/Support-Ko--fi-ff5e5b.svg)](https://ko-fi.com/whoisarepo)
-</div>
-
----
-
 ## 📦 Installation
 
 Install the core engine via your preferred package manager:
@@ -73,35 +51,6 @@ bun add translux
 # or 
 yarn add translux
 ```
-
----
-
-## 📜 License
-
-> This project is under the AGPL-3.0 License. 
-
-> _See `LICENSE` for more information._
-
-<div align="center">
-  <sub>Made with <a href="https://love-lang.org">❤️</a> by <a href="https://github.com/arepodesir">AREPO DESIR</a></sub>
-</div>
-
----
-
-## 🏳️‍⚧️ Mission
-
-Translux is more than a UI library; it is a **statement and a movement**. By adopting this theme, you instantly make your site exponentially more beautiful and responsive with minimal effort, while participating in the **Solidarity Metadata Project**. 
-
-We dynamically tie metadata from sites using Translux to the [Trans Legislation Tracker](https://translegislation.com/) via embedded `<meta>` tags and our optional components. This brings direct, passive awareness to harmful municipal and state-level legislation (putting areas like Kansas on blast). Every time a user interacts with your gorgeous, glassy interface, they implicitly stand behind human rights.
-
----
-
-## 🤝 Support
-
-If you believe in this project, support my work so I can continue to maintain it independently! I am Arepo Desir: a polymath, black trans-woman software engineer focusing on non-profit service.
-
-- **[Support on Patreon (whoisarepo)](https://patreon.com/whoisarepo)**
-- **[Support on Ko-fi (whoisarepo)](https://ko-fi.com/whoisarepo)**
 
 ---
 
@@ -174,3 +123,54 @@ import { PoliticalMap, SolidarityFooter } from 'translux/web/components';
 </Layout>
 
 ```
+
+---
+
+## 🏛️ Architecture
+- 📐 **[FSM System Architecture & Mermaid Diagrams](ARCHITECTURE.md)**
+- ⚙️ **[Blueprint Spec Sync Scripts (`sync.clj`)](scripts/sync.bb)**
+- 📝 **[Changelog](CHANGELOG.md)**
+- 🛣️ **[Roadmap for v1.x](ROADMAP.md)**
+
+
+#### ENTRYPOINT
+
+```mermaid
+graph TD
+    P[PRELUDE.ts] --Configures--> A[MACHINE.ts]
+    A[MACHINE.ts] --Transforms--> B[STATE.ts]
+    A[MACHINE.ts] --Observes--> C[TYPES.ts] 
+```
+
+
+## IEEE-830 Software Requirements Specification
+
+---
+
+## 🤝 Support
+
+If you believe in this project, support my work so I can continue to maintain it independently! I am Arepo Desir: a polymath, black trans-woman software engineer focusing on non-profit service.
+
+- **[Support on Patreon (whoisarepo)](https://patreon.com/whoisarepo)**
+- **[Support on Ko-fi (whoisarepo)](https://ko-fi.com/whoisarepo)**
+
+---
+
+## 🛠️ Contributing
+
+We rely heavily on human intelligence and reasoning. Before writing any code or tests, please review our contribution guidelines and understand our stance on generative logic.
+
+- **[Read the Contributing Guide](CONTRIBUTING.md)**
+- **[Read the Security Policy](SECURITY.md)**
+
+---
+
+## 📜 License
+
+> This project is under the AGPL-3.0 License. 
+
+> _See `LICENSE` for more information._
+
+<div align="center">
+  <sub>Made with <a href="https://love-lang.org">❤️</a> by <a href="https://github.com/arepodesir">AREPO DESIR</a></sub>
+</div>
