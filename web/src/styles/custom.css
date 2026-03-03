@@ -102,10 +102,32 @@ button,
   border-radius: 4px;
 }
 
-a:hover,
-button:hover {
-  text-shadow: 0 0 8px var(--translux-pink-300);
-  transform: translateY(-1px);
+/* Only apply hover lift on pointer devices to avoid mobile jank */
+@media (hover: hover) {
+
+  a:hover,
+  button:hover {
+    text-shadow: 0 0 8px var(--translux-pink-300);
+    transform: translateY(-1px);
+  }
+}
+
+/* Fix Starlight header to flex-wrap for mobile hamburger */
+:root {
+  --sl-nav-height: auto;
+}
+
+starlight-header {
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+}
+
+.header {
+  flex-wrap: wrap !important;
+  height: auto !important;
+  min-height: 3.5rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
 }
 
 /* ─── TOWNHALL FULL-WIDTH BREAKOUT ────────────────────────────────────

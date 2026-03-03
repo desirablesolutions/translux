@@ -868,6 +868,141 @@ import PoliticalMap from "./PoliticalMap.astro";
         </div>
     </div>
 
+    <!-- ═══ DISCUSSION / COMMENTS ═══ -->
+    <div class="th-section th-discussion-section">
+        <div class="th-card-title">
+            💬 Discussion <span class="th-badge th-badge-pink">Open</span>
+        </div>
+        <div class="th-compose-box">
+            <div class="th-compose-row">
+                <span class="th-compose-avatar-lg">✍️</span>
+                <div class="th-compose-input-wrap">
+                    <textarea
+                        id="th-comment-input"
+                        class="th-comment-textarea"
+                        placeholder="Share your thoughts, experiences, or resources..."
+                        rows="3"></textarea>
+                    <div class="th-compose-actions">
+                        <span class="th-muted-xs"
+                            >Be respectful. Stay on topic.</span
+                        >
+                        <button
+                            class="th-btn-primary th-post-comment-btn"
+                            id="th-post-comment">Post</button
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="th-comments-list" id="th-comments-list">
+            <div class="th-comment">
+                <div class="th-comment-header">
+                    <span class="th-post-avatar">⚖️</span>
+                    <div class="th-post-identity">
+                        <div class="th-post-name">
+                            Equality Texas <span class="th-verified">✓</span>
+                        </div>
+                        <div class="th-post-handle">@equality_tx · 1h</div>
+                    </div>
+                </div>
+                <div class="th-comment-body">
+                    Just wanted to flag — the latest injunction update in the
+                    bill tracker above is confirmed by our legal team. We're
+                    preparing an emergency brief for next week.
+                </div>
+                <div class="th-comment-actions">
+                    <button class="th-post-metric">💬 Reply</button>
+                    <button class="th-post-metric">❤️ 24</button>
+                    <button class="th-post-metric">↗ Share</button>
+                </div>
+                <div class="th-comment-replies">
+                    <div class="th-comment th-comment-reply">
+                        <div class="th-comment-header">
+                            <span class="th-post-avatar">🌈</span>
+                            <div class="th-post-identity">
+                                <div class="th-post-name">Jamie D.</div>
+                                <div class="th-post-handle">@jamie_d · 45m</div>
+                            </div>
+                        </div>
+                        <div class="th-comment-body">
+                            Thank you for the update! Shared with my advocacy
+                            group. We'll be at the hearing.
+                        </div>
+                        <div class="th-comment-actions">
+                            <button class="th-post-metric">💬 Reply</button>
+                            <button class="th-post-metric">❤️ 8</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="th-comment">
+                <div class="th-comment-header">
+                    <span class="th-post-avatar">🔬</span>
+                    <div class="th-post-identity">
+                        <div class="th-post-name">
+                            Dr. Sarah Chen <span class="th-verified">✓</span>
+                        </div>
+                        <div class="th-post-handle">@dr_research · 3h</div>
+                    </div>
+                </div>
+                <div class="th-comment-body">
+                    The research library now has 42 papers! If anyone has
+                    additional peer-reviewed sources on gender-affirming care
+                    outcomes, please share them here and we'll add them.
+                </div>
+                <div class="th-comment-actions">
+                    <button class="th-post-metric">💬 Reply</button>
+                    <button class="th-post-metric">❤️ 56</button>
+                    <button class="th-post-metric">↗ Share</button>
+                </div>
+            </div>
+            <div class="th-comment">
+                <div class="th-comment-header">
+                    <span class="th-post-avatar">🌊</span>
+                    <div class="th-post-identity">
+                        <div class="th-post-name">River (they/them)</div>
+                        <div class="th-post-handle">@river_nb · 5h</div>
+                    </div>
+                </div>
+                <div class="th-comment-body">
+                    This platform has been a lifeline. The resources section
+                    connected me with a local support group I didn't even know
+                    existed. 💜
+                </div>
+                <div class="th-comment-actions">
+                    <button class="th-post-metric">💬 Reply</button>
+                    <button class="th-post-metric">❤️ 112</button>
+                    <button class="th-post-metric">↗ Share</button>
+                </div>
+                <div class="th-comment-replies">
+                    <div class="th-comment th-comment-reply">
+                        <div class="th-comment-header">
+                            <span class="th-post-avatar">💚</span>
+                            <div class="th-post-identity">
+                                <div class="th-post-name">
+                                    Trans Lifeline <span class="th-verified"
+                                        >✓</span
+                                    >
+                                </div>
+                                <div class="th-post-handle">
+                                    @trans_lifeline · 4h
+                                </div>
+                            </div>
+                        </div>
+                        <div class="th-comment-body">
+                            We're so glad to hear that River. Always here if you
+                            need us. 877-565-8860 💜
+                        </div>
+                        <div class="th-comment-actions">
+                            <button class="th-post-metric">💬 Reply</button>
+                            <button class="th-post-metric">❤️ 34</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ═══ BACK TO TOP ═══ -->
     <button
         class="th-btt"
@@ -3058,6 +3193,7 @@ import PoliticalMap from "./PoliticalMap.astro";
     .th-feed-columns {
         columns: 3;
         column-gap: 0.85rem;
+        column-fill: balance;
     }
 
     /* Individual post card */
@@ -3207,6 +3343,140 @@ import PoliticalMap from "./PoliticalMap.astro";
     }
     :global([data-theme="light"]) .th-post-engagement {
         border-top-color: rgba(0, 0, 0, 0.05);
+    }
+
+    /* ─── DISCUSSION / COMMENTS ─── */
+    .th-discussion-section {
+        margin-top: 1.5rem;
+    }
+    .th-compose-box {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        padding: 1.15rem;
+        margin-bottom: 1.25rem;
+    }
+    .th-compose-row {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+    }
+    .th-compose-avatar-lg {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+    .th-compose-input-wrap {
+        flex: 1;
+        min-width: 0;
+    }
+    .th-comment-textarea {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        color: inherit;
+        font: inherit;
+        font-size: 0.85rem;
+        padding: 0.75rem;
+        resize: vertical;
+        min-height: 60px;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+    .th-comment-textarea:focus {
+        border-color: rgba(236, 72, 153, 0.4);
+    }
+    .th-compose-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 0.5rem;
+    }
+    .th-post-comment-btn {
+        padding: 0.4rem 1.25rem;
+        font-size: 0.8rem;
+        border-radius: 999px;
+    }
+
+    .th-comments-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .th-comment {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        padding: 1rem;
+    }
+    .th-comment-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        margin-bottom: 0.5rem;
+    }
+    .th-comment-body {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.55;
+        margin-bottom: 0.5rem;
+        word-break: break-word;
+    }
+    .th-comment-actions {
+        display: flex;
+        gap: 0.5rem;
+        padding-top: 0.4rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .th-comment-replies {
+        margin-top: 0.75rem;
+        padding-left: 1.5rem;
+        border-left: 2px solid rgba(236, 72, 153, 0.15);
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .th-comment-reply {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    /* Light mode comments */
+    :global([data-theme="light"]) .th-compose-box {
+        background: rgba(255, 255, 255, 0.6);
+        border-color: rgba(0, 0, 0, 0.06);
+    }
+    :global([data-theme="light"]) .th-comment {
+        background: rgba(255, 255, 255, 0.6);
+        border-color: rgba(0, 0, 0, 0.06);
+    }
+    :global([data-theme="light"]) .th-comment-body {
+        color: rgba(30, 5, 30, 0.7);
+    }
+    :global([data-theme="light"]) .th-comment-textarea {
+        background: rgba(0, 0, 0, 0.02);
+        border-color: rgba(0, 0, 0, 0.08);
+        color: #1a0a1f;
+    }
+    :global([data-theme="light"]) .th-comment-actions {
+        border-top-color: rgba(0, 0, 0, 0.05);
+    }
+    :global([data-theme="light"]) .th-compose-avatar-lg {
+        background: rgba(0, 0, 0, 0.05);
+    }
+    :global([data-theme="light"]) .th-comment-replies {
+        border-left-color: rgba(236, 72, 153, 0.2);
+    }
+    :global([data-theme="light"]) .th-comment-reply {
+        background: rgba(0, 0, 0, 0.01);
+        border-color: rgba(0, 0, 0, 0.04);
     }
 
     /* ─── MOBILE ─── */

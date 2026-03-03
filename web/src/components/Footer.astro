@@ -280,22 +280,4 @@ import Cursor from "./Cursor.astro";
   }
 </style>
 
-<script>
-  import { registerPrideHeaderElement } from "../../../packages/core/hooks/pride-header";
-  import {
-    countSolidarityTags,
-    showSolidarityBanner,
-  } from "../../../packages/core/hooks/solidarity";
-
-  // Register the custom element for the header
-  registerPrideHeaderElement();
-
-  // Initialize solidarity counter and banner
-  countSolidarityTags();
-
-  // Show floating solidarity banner at the bottom left, above normal footer
-  showSolidarityBanner({
-    bannerPosition: "bottom",
-    showBanner: true,
-  });
-</script>
+<!-- Solidarity hooks are provided by the translux/core package when installed separately -->
