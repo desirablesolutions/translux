@@ -4,7 +4,7 @@
 */
 
 /* ─── GOOGLE FONTS ─────────────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
 :root {
   --translux-pink-50: #fdf2f8;
@@ -33,13 +33,13 @@
   --sl-color-text: #500724;
   --sl-color-text-accent: var(--translux-pink-600);
 
-  /* Font overrides */
-  --sl-font: 'Source Serif 4', 'Georgia', serif;
+  /* Font overrides — Cormorant Garamond: thin, fancy, legible serif */
+  --sl-font: 'Cormorant Garamond', 'Georgia', serif;
   --sl-font-system-mono: 'JetBrains Mono', monospace;
 
   /* Make sidebar and header glassmorphic */
   --sl-z-index-header: 100;
-  --sl-nav-gap: 1rem;
+  --sl-nav-gap: 0rem;
 }
 
 [data-theme='dark'] {
@@ -52,15 +52,25 @@
   --glass-shadow: 0 8px 32px 0 rgba(219, 39, 119, 0.25);
 }
 
-body {
-  margin: 0;
-  font-family: 'Source Serif 4', 'Georgia', serif;
-  min-height: 100vh;
-  font-weight: 450;
-  line-height: 1.7;
+/* ─── GLOBAL LAYOUT LOCK ──────────────────────────────────────────── */
+/* Prevent horizontal overflow at all levels */
+html {
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
-/* Headings use Playfair Display */
+body {
+  margin: 0;
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  min-height: 100vh;
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* ─── HEADINGS — Playfair Display ─────────────────────────────────── */
 h1,
 h2,
 h3,
@@ -76,6 +86,7 @@ h6,
   letter-spacing: -0.01em;
 }
 
+/* ─── BACKGROUND ──────────────────────────────────────────────────── */
 body::before {
   content: "";
   position: fixed;
@@ -91,7 +102,7 @@ body::before {
   opacity: 0.8;
 }
 
-/* Glassmorphism over all bound surfaces */
+/* ─── GLASSMORPHISM ON BOUND SURFACES ─────────────────────────────── */
 header.header,
 aside.sidebar,
 .main-frame {
@@ -102,7 +113,7 @@ aside.sidebar,
   border: 1px solid var(--glass-border);
 }
 
-/* Selectors logic */
+/* ─── FOCUS STYLES ────────────────────────────────────────────────── */
 *:focus {
   outline: none;
 }
@@ -118,7 +129,17 @@ aside.sidebar,
   box-shadow: none !important;
 }
 
-/* Interactive elements */
+/* ─── CURSOR — Clean, black, standard ─────────────────────────────── */
+/* Fully restored to platform default, no custom cursor whatsoever */
+* {
+  cursor: revert;
+}
+
+a, button, [role="button"], label, select, summary {
+  cursor: pointer;
+}
+
+/* ─── INTERACTIVE ELEMENTS ────────────────────────────────────────── */
 a,
 button,
 .sl-link {
@@ -127,7 +148,6 @@ button,
 }
 
 @media (hover: hover) {
-
   a:hover,
   button:hover {
     text-shadow: 0 0 8px var(--translux-pink-300);
@@ -135,7 +155,9 @@ button,
   }
 }
 
-/* ─── HEADER / MOBILE FIX ─────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════════
+   HEADER — STICKY + MOBILE COMPATIBLE
+   ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
   --sl-nav-height: auto;
@@ -152,7 +174,8 @@ starlight-header {
   min-height: 3.5rem;
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: var(--sl-z-index-header);
 }
 
@@ -178,11 +201,80 @@ starlight-header {
   }
 }
 
-/* ─── HERO FLAG — PRIDE TRANSFORM ON HOVER ────────────────────────── */
-/* Starlight renders SVGs in .hero as <img> inside a light-dark <picture>.
-   We also target direct <svg> in case it's inlined. */
+/* ═══════════════════════════════════════════════════════════════════════
+   SIDEBAR GAP FIX
+   ═══════════════════════════════════════════════════════════════════════ */
+.sidebar {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
 
-/* The hero image container */
+nav.sidebar-content {
+  padding-top: 0 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ANNOUNCEMENT BANNER — Glassmorphic, scrolling, closeable
+   ═══════════════════════════════════════════════════════════════════════ */
+.tx-announcement-bar {
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(91, 206, 250, 0.12));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 0.45rem 2.5rem 0.45rem 1rem;
+  position: relative;
+  z-index: 101;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--sl-color-text);
+}
+
+.tx-announcement-bar.is-hidden {
+  display: none;
+}
+
+.tx-announcement-text {
+  display: inline-block;
+  white-space: nowrap;
+  animation: tx-scroll-left 25s linear infinite;
+}
+
+.tx-announcement-close {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.15);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: var(--sl-color-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1;
+  padding: 0;
+}
+
+.tx-announcement-close:hover {
+  background: rgba(236, 72, 153, 0.25);
+  transform: translateY(-50%) scale(1.1);
+}
+
+@keyframes tx-scroll-left {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   HERO FLAG — TRANS → RAINBOW CROSSFADE ON HOVER
+   ═══════════════════════════════════════════════════════════════════════ */
 .hero .hero-html,
 .hero [class*="hero-image"],
 .hero picture,
@@ -194,19 +286,51 @@ starlight-header {
   transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-/* Style ALL hero images to be the flag */
+/* Style ALL hero images */
 .hero img,
 .hero picture img {
   border-radius: 20px !important;
   overflow: hidden;
-  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
   filter: brightness(0.97);
   box-shadow:
     0 4px 20px rgba(91, 206, 250, 0.2),
     0 4px 20px rgba(245, 169, 184, 0.2);
 }
 
+/* Rainbow crossfade container */
+.hero-rainbow-wrap {
+  position: relative;
+  display: inline-block;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.hero-rainbow-wrap .rainbow-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(
+    180deg,
+    #E40303 0%,
+    #FF8C00 16.67%,
+    #FFED00 33.33%,
+    #008026 50%,
+    #24408E 66.67%,
+    #732982 83.33%,
+    #732982 100%
+  );
+  opacity: 0;
+  filter: blur(0px);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), filter 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
 @media (hover: hover) {
+  .hero-rainbow-wrap:hover .rainbow-overlay {
+    opacity: 0.85;
+    filter: blur(2px);
+  }
 
   .hero img:hover,
   .hero picture img:hover {
@@ -221,7 +345,7 @@ starlight-header {
   }
 }
 
-/* Match inline SVGs (Astro may inline the SVG directly) */
+/* ─── INLINE SVG HERO ─────────────────────────────────────────────── */
 .hero svg {
   border-radius: 20px !important;
   overflow: hidden;
@@ -244,8 +368,9 @@ starlight-header {
   }
 }
 
-/* ─── STARLIGHT CARD GRID — ROUNDED GLASSMORPHIC CARDS ────────────── */
-
+/* ═══════════════════════════════════════════════════════════════════════
+   STARLIGHT CARD GRID — ROUNDED GLASSMORPHIC CARDS
+   ═══════════════════════════════════════════════════════════════════════ */
 .sl-card,
 .card,
 [class*="Card"]>.sl-card,
@@ -261,7 +386,6 @@ starlight-header {
 }
 
 @media (hover: hover) {
-
   .sl-card:hover,
   .card:hover {
     transform: translateY(-2px);
@@ -275,8 +399,9 @@ starlight-header {
   gap: 1.5rem;
 }
 
-/* ─── COMPONENT ACCORDION STYLES ──────────────────────────────────── */
-
+/* ═══════════════════════════════════════════════════════════════════════
+   COMPONENT ACCORDION STYLES
+   ═══════════════════════════════════════════════════════════════════════ */
 .component-showcase {
   display: flex;
   flex-direction: column;
@@ -375,8 +500,9 @@ starlight-header {
   color: #ec4899;
 }
 
-/* ─── TOWNHALL FULL-WIDTH BREAKOUT ────────────────────────────────── */
-
+/* ═══════════════════════════════════════════════════════════════════════
+   TOWNHALL FULL-WIDTH BREAKOUT
+   ═══════════════════════════════════════════════════════════════════════ */
 .sl-markdown-content:has(.townhall-root) {
   max-width: none !important;
   padding: 0 !important;
@@ -409,4 +535,140 @@ main:has(.townhall-root) {
 
 .hero:has(+ .townhall-root) {
   padding: 0 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   TESTIMONIALS CAROUSEL
+   ═══════════════════════════════════════════════════════════════════════ */
+.tx-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.tx-carousel-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tx-carousel-slide {
+  min-width: 100%;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tx-carousel-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 540px;
+  color: var(--sl-color-text);
+}
+
+.tx-carousel-author {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--translux-pink-500);
+}
+
+.tx-carousel-role {
+  font-size: 0.82rem;
+  opacity: 0.7;
+  color: var(--sl-color-text);
+}
+
+.tx-carousel-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 0 1.25rem;
+}
+
+.tx-carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--glass-border);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.tx-carousel-dot.active {
+  background: var(--translux-pink-500);
+  box-shadow: 0 0 8px rgba(236, 72, 153, 0.5);
+  transform: scale(1.2);
+}
+
+.tx-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--sl-color-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+
+.tx-carousel-btn:hover {
+  background: rgba(236, 72, 153, 0.2);
+}
+
+.tx-carousel-prev { left: 0.75rem; }
+.tx-carousel-next { right: 0.75rem; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   HEADER TRANS FLAG BADGE (next to logo)
+   ═══════════════════════════════════════════════════════════════════════ */
+.tx-header-flag {
+  display: inline-flex;
+  align-items: center;
+  width: 26px;
+  height: 18px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 4px rgba(91, 206, 250, 0.2);
+}
+
+.tx-header-flag svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (hover: hover) {
+  .tx-header-flag:hover {
+    transform: scale(1.25) rotate(3deg);
+    box-shadow:
+      0 0 12px rgba(91, 206, 250, 0.5),
+      0 0 20px rgba(245, 169, 184, 0.4),
+      0 0 30px rgba(236, 72, 153, 0.3);
+    border-radius: 5px;
+    filter: saturate(1.5) brightness(1.1);
+  }
 }

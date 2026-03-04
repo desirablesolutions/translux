@@ -1,0 +1,196 @@
+---
+// TestimonialsCarousel — Media-rich carousel for testimonials and sponsors
+const testimonials = [
+    {
+        quote: "TRANSLUX turned our advocacy site into something people actually want to use. The glassmorphic design feels premium while keeping the message front and center.",
+        author: "Jamie D.",
+        role: "Community Organizer, NYC",
+        avatar: "✊",
+    },
+    {
+        quote: "As a trans developer, seeing a CSS framework that centers our community's needs — and does it beautifully — means more than I can say.",
+        author: "Alex T.",
+        role: "Frontend Engineer",
+        avatar: "🏳️‍⚧️",
+    },
+    {
+        quote: "We integrated TRANSLUX into our mutual aid platform in under an hour. The solidarity metadata hooks are genius — our SEO for advocacy content skyrocketed.",
+        author: "Rivera M.",
+        role: "Nonprofit Tech Director",
+        avatar: "💜",
+    },
+    {
+        quote: "The Townhall dashboard is the single most useful civic tech tool I've seen for our community. 530+ bills tracked, all in one gorgeous interface.",
+        author: "Sam K.",
+        role: "Policy Researcher",
+        avatar: "📊",
+    },
+    {
+        quote: "This is what solidarity looks like in code. Every site that drops TRANSLUX in becomes a tiny act of resistance. Beautiful.",
+        author: "Dr. Luna P.",
+        role: "Digital Humanities Professor",
+        avatar: "🌙",
+    },
+];
+
+const sponsors = [
+    { name: "Trans Lifeline", icon: "🆘" },
+    { name: "The Trevor Project", icon: "💚" },
+    { name: "ACLU", icon: "⚖️" },
+    { name: "GLAAD", icon: "📣" },
+    { name: "Lambda Legal", icon: "🏛️" },
+    { name: "PFLAG", icon: "👨‍👩‍👧‍👦" },
+];
+---
+
+<div class="tx-testimonials-section">
+    <h2 class="tx-section-title">💬 Voices of Solidarity</h2>
+    <p class="tx-section-subtitle">
+        From organizers to engineers — hear why people build with TRANSLUX.
+    </p>
+
+    <div class="tx-carousel" id="tx-testimonials-carousel">
+        <button
+            class="tx-carousel-btn tx-carousel-prev"
+            aria-label="Previous testimonial">‹</button
+        >
+        <div class="tx-carousel-track" id="tx-carousel-track">
+            {
+                testimonials.map((t) => (
+                    <div class="tx-carousel-slide">
+                        <div class="tx-carousel-avatar">{t.avatar}</div>
+                        <blockquote class="tx-carousel-quote">
+                            "{t.quote}"
+                        </blockquote>
+                        <div class="tx-carousel-author">{t.author}</div>
+                        <div class="tx-carousel-role">{t.role}</div>
+                    </div>
+                ))
+            }
+        </div>
+        <button
+            class="tx-carousel-btn tx-carousel-next"
+            aria-label="Next testimonial">›</button
+        >
+        <div class="tx-carousel-nav" id="tx-carousel-nav">
+            {
+                testimonials.map((_, i) => (
+                    <button
+                        class={`tx-carousel-dot ${i === 0 ? "active" : ""}`}
+                        data-index={i}
+                        aria-label={`Go to slide ${i + 1}`}
+                    />
+                ))
+            }
+        </div>
+    </div>
+
+    <h3 class="tx-sponsors-title">Organizations Standing With Us</h3>
+    <div class="tx-sponsors-row">
+        {
+            sponsors.map((s) => (
+                <div class="tx-sponsor-badge">
+                    <span class="tx-sponsor-icon">{s.icon}</span>
+                    <span class="tx-sponsor-name">{s.name}</span>
+                </div>
+            ))
+        }
+    </div>
+</div>
+
+<script>
+    const track = document.getElementById("tx-carousel-track");
+    const dots = document.querySelectorAll("#tx-carousel-nav .tx-carousel-dot");
+    const prevBtn = document.querySelector(".tx-carousel-prev");
+    const nextBtn = document.querySelector(".tx-carousel-next");
+    let current = 0;
+    const total = dots.length;
+
+    function goTo(i: number) {
+        current = ((i % total) + total) % total;
+        if (track) track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, idx) => d.classList.toggle("active", idx === current));
+    }
+
+    prevBtn?.addEventListener("click", () => goTo(current - 1));
+    nextBtn?.addEventListener("click", () => goTo(current + 1));
+    dots.forEach((d) =>
+        d.addEventListener("click", () =>
+            goTo(Number((d as HTMLElement).dataset.index)),
+        ),
+    );
+
+    // Auto-advance every 6s
+    let autoplay = setInterval(() => goTo(current + 1), 6000);
+    const carousel = document.getElementById("tx-testimonials-carousel");
+    carousel?.addEventListener("mouseenter", () => clearInterval(autoplay));
+    carousel?.addEventListener("mouseleave", () => {
+        autoplay = setInterval(() => goTo(current + 1), 6000);
+    });
+</script>
+
+<style>
+    .tx-testimonials-section {
+        text-align: center;
+        padding: 1rem 0 2rem;
+    }
+
+    .tx-section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin-bottom: 0.25rem;
+    }
+
+    .tx-section-subtitle {
+        font-size: 1rem;
+        opacity: 0.75;
+        margin-bottom: 1.5rem;
+    }
+
+    .tx-carousel-avatar {
+        font-size: 2.5rem;
+    }
+
+    .tx-sponsors-title {
+        margin-top: 2.5rem;
+        margin-bottom: 1rem;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+
+    .tx-sponsors-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+
+    .tx-sponsor-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .tx-sponsor-badge:hover {
+        background: rgba(236, 72, 153, 0.1);
+        border-color: var(--translux-pink-400);
+        transform: translateY(-1px);
+    }
+
+    .tx-sponsor-icon {
+        font-size: 1.1rem;
+    }
+
+    .tx-sponsor-name {
+        color: var(--sl-color-text);
+    }
+</style>

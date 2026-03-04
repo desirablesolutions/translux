@@ -25,7 +25,32 @@ import GlassDemo from '../../components/GlassDemo.astro';
 import ShowcaseCarousel from '../../components/ShowcaseCarousel.astro';
 import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
 import ContextShowcase from '../../components/ContextShowcase.astro';
-import ComponentShowcase from '../../components/ComponentShowcase.astro';
+import TestimonialsCarousel from '../../components/TestimonialsCarousel.astro';
+
+## 🔥 What TRANSLUX Does
+
+<CardGrid stagger>
+	<Card title="Glassmorphic By Default" icon="pencil">
+		**Pink Mode enabled.** Out of the box translucent styling with `backdrop-filter` blur, refraction engines, and chromatic aberration. Deep DOM inspection ensures only the outermost active bounds glow.
+	</Card>
+	<Card title="Built on a Core FSM" icon="setting">
+		Four states — `IDLE`, `OBSERVED`, `ENGAGED`, `INTERACTING` — drive all UI interactions. No runtime overhead. Pure CSS + native selectors. Synced from our IEEE-830 specification.
+	</Card>
+	<Card title="Solidarity Integrated" icon="open-book">
+		Your site becomes an act of solidarity. Embeds metadata linking to the ACLU tracker and Trans Legislation Tracker. Add the Trans flag to your footer in one line.
+	</Card>
+	<Card title="Zero Lock-In" icon="rocket">
+		Works with React, Vue, Solid, vanilla JS, or plain HTML. One CSS import transforms your entire page. No build step required. No framework dependency.
+	</Card>
+	<Card title="Civic Intelligence" icon="information">
+		530+ anti-LGBTQ+ bills tracked. Interactive political maps. Mutual aid boards. Research library with 40+ peer-reviewed papers. All built-in.
+	</Card>
+	<Card title="Accessible & Performant" icon="approve-check">
+		WCAG-compliant focus rings. No cursor hijacking. Graceful degradation on low-power devices. Under 15KB gzipped for the core sheet.
+	</Card>
+</CardGrid>
+
+---
 
 ## 🎛️ Interactive Glass Engine
 
@@ -61,24 +86,6 @@ By adopting TRANSLUX, you're not just upgrading your UI — you're standing in s
 
 ---
 
-## 🧩 TRANSLUX Component Library (37 Components)
+## 💬 Voices & Supporters
 
-Every component listed below ships with TRANSLUX. Click to expand details.
-
-<ComponentShowcase />
-
----
-
-## 🔥 Quick Start Features
-
-<CardGrid stagger>
-	<Card title="Glassmorphic By Default" icon="pencil">
-		**Pink Mode enabled.** Out of the box translucent styling. Deep DOM inspection ensures only the outermost active bounds receive our signature glow.
-	</Card>
-	<Card title="Built on a Core FSM" icon="setting">
-		Configure the finite state machine (`IDLE`, `OBSERVED`, `ENGAGED`, `INTERACTING`) driving all UI reactive interactions. Synced directly from our IEEE-830 specification.
-	</Card>
-	<Card title="Solidarity Integrated" icon="open-book">
-		We invite sites to add the Trans flag to their footers. Use standard Astro plug-and-play components or our lightweight framework adapters (React, Vue, Solid).
-	</Card>
-</CardGrid>
+<TestimonialsCarousel />

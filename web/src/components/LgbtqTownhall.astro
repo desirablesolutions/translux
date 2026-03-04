@@ -1458,12 +1458,12 @@ import PoliticalMap from "./PoliticalMap.astro";
     .townhall-root {
         width: 100%;
         margin: 0 auto;
-        padding: 1rem 2rem;
+        padding: 1rem 1rem;
         color: #e2e8f0;
         min-height: 100vh;
         box-sizing: border-box;
         overflow-x: hidden;
-        max-width: 1440px;
+        max-width: 620px;
     }
     .th-hidden {
         display: none !important;
@@ -3114,11 +3114,10 @@ import PoliticalMap from "./PoliticalMap.astro";
         color: #db2777;
     }
 
-    /* Feed columns — masonry */
+    /* Feed columns — single column (Twitter-style) */
     .th-feed-columns {
-        columns: 3;
-        column-gap: 0.85rem;
-        column-fill: balance;
+        columns: 1;
+        column-gap: 0;
     }
 
     /* Individual post card */
@@ -3471,7 +3470,7 @@ import PoliticalMap from "./PoliticalMap.astro";
     }
     @media (min-width: 601px) and (max-width: 900px) {
         .th-feed-columns {
-            columns: 2;
+            columns: 1;
         }
         .th-hero-title {
             font-size: 1.35rem;

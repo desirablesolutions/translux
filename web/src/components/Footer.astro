@@ -1,10 +1,7 @@
 ---
 import type { Props } from "@astrojs/starlight/props";
 import Default from "@astrojs/starlight/components/Footer.astro";
-import Cursor from "./Cursor.astro";
 ---
-
-<Cursor />
 
 <Default {...Astro.props}>
   <slot />
@@ -16,6 +13,14 @@ import Cursor from "./Cursor.astro";
       <p>
         Built with TRANSLUX. Showing solidarity with human and trans rights.
       </p>
+      <p class="made-with-love">
+        Made with ❤️ by <a
+          href="https://whoisarepo.space"
+          target="_blank"
+          rel="noopener noreferrer">AREPO DESIR</a
+        >
+      </p>
+      <p class="copyright-line" id="footer-copyright"></p>
       <a
         href="https://translegislation.com/"
         target="_blank"
@@ -278,6 +283,36 @@ import Cursor from "./Cursor.astro";
     height: 100%;
     object-fit: cover;
   }
+
+  .made-with-love {
+    font-size: 0.9rem;
+    color: var(--sl-color-text);
+    opacity: 0.85;
+    margin: 0;
+  }
+
+  .made-with-love a {
+    color: var(--translux-pink-400);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .made-with-love a:hover {
+    text-decoration: underline;
+  }
+
+  .copyright-line {
+    font-size: 0.8rem;
+    color: var(--sl-color-text);
+    opacity: 0.6;
+    margin: 0;
+  }
 </style>
+
+<script>
+  const el = document.getElementById("footer-copyright");
+  if (el)
+    el.textContent = `© ${new Date().getFullYear()} TRANSLUX. All rights reserved.`;
+</script>
 
 <!-- Solidarity hooks are provided by the translux/core package when installed separately -->

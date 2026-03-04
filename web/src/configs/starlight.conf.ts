@@ -13,6 +13,7 @@ export const navLinks = [
     { label: '🏳️‍🌈 Townhall', href: '/dashboard/' },
     { label: 'Docs', href: '/reference/readme/' },
     { label: 'Solidarity', href: '/solidarity/' },
+    { label: 'UI', href: '/ui/' },
     { label: 'Support', href: '/support/' },
     { label: 'About', href: '/about/' },
 ] as const;
@@ -100,6 +101,7 @@ export const starlightConfig: StarlightUserConfig = {
     sidebar: [
         { label: 'LGBTQ+ Rights Townhall', slug: 'dashboard' },
         { label: '🏳️‍⚧️ Solidarity', slug: 'solidarity' },
+        { label: '🎨 UI Component Library', slug: 'ui' },
         {
             label: 'Guides',
             items: [

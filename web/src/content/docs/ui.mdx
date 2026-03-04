@@ -1,0 +1,146 @@
+---
+title: UI Component Library
+description: See how TRANSLUX transforms semantic HTML elements and common UI components. Drop it into any webpage like Bootstrap or NanoCSS.
+template: splash
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## 🎨 TRANSLUX UI — Drop-In Glass Styling
+
+TRANSLUX isn't a framework that forces its own markup. It's a **design sheet** that transforms your existing semantic HTML into glassmorphic, accessible, premium UI — just like Bootstrap or NanoCSS, but with soul.
+
+Drop it in. Watch everything glow.
+
+---
+
+## Typography
+
+<div class="ui-demo-block">
+
+# Heading 1 — The Glass is the Message
+## Heading 2 — Solidarity Encoded
+### Heading 3 — Civic Intelligence
+#### Heading 4 — Design System
+##### Heading 5 — Component Layer
+###### Heading 6 — Token Level
+
+This is a paragraph of body text rendered in **Cormorant Garamond**, our signature thin serif. It's designed for *maximum legibility* at all sizes while maintaining an elegant, editorial character. Links look like [this example link](#) with the TRANSLUX pink accent.
+
+> **Blockquote** — "Every site that drops TRANSLUX in becomes a tiny act of resistance." — Community Voices
+
+</div>
+
+---
+
+## Buttons & Inputs
+
+<div class="ui-demo-block">
+<div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem;">
+<button style="padding:0.6rem 1.5rem;border-radius:8px;border:1px solid var(--glass-border);background:var(--glass-bg);backdrop-filter:blur(12px);color:var(--sl-color-text);font-weight:600;cursor:pointer;">Default Button</button>
+<button style="padding:0.6rem 1.5rem;border-radius:8px;border:none;background:linear-gradient(135deg,#ec4899,#db2777);color:white;font-weight:600;cursor:pointer;box-shadow:0 4px 15px rgba(236,72,153,0.3);">Primary Action</button>
+<button style="padding:0.6rem 1.5rem;border-radius:8px;border:1px solid var(--translux-pink-400);background:transparent;color:var(--translux-pink-400);font-weight:600;cursor:pointer;">Outline</button>
+<button disabled style="padding:0.6rem 1.5rem;border-radius:8px;border:1px solid var(--glass-border);background:rgba(0,0,0,0.05);color:var(--sl-color-text);opacity:0.5;cursor:not-allowed;">Disabled</button>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:0.75rem;max-width:400px;">
+<input type="text" placeholder="Text input…" style="padding:0.6rem 1rem;border-radius:8px;border:1px solid var(--glass-border);background:var(--glass-bg);backdrop-filter:blur(8px);color:var(--sl-color-text);font-family:inherit;font-size:0.95rem;" />
+<select style="padding:0.6rem 1rem;border-radius:8px;border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--sl-color-text);font-family:inherit;font-size:0.95rem;">
+<option>Select option…</option>
+<option>Shield State</option>
+<option>Hostile State</option>
+</select>
+<textarea rows="3" placeholder="Your message…" style="padding:0.6rem 1rem;border-radius:8px;border:1px solid var(--glass-border);background:var(--glass-bg);backdrop-filter:blur(8px);color:var(--sl-color-text);font-family:inherit;font-size:0.95rem;resize:vertical;"></textarea>
+</div>
+</div>
+
+---
+
+## Tables
+
+<div class="ui-demo-block">
+
+| Element | Effect | Category |
+|---------|--------|----------|
+| `<h1>` – `<h6>` | Playfair Display, weighted, traced | Typography |
+| `<p>`, `<li>` | Cormorant Garamond, thin, readable | Typography |
+| `<button>` | Glass background, pink glow on hover | Interactive |
+| `<input>`, `<select>` | Frosted glass, focus glow border | Form |
+| `<table>` | Alternating glass rows, sticky header | Data |
+| `<blockquote>` | Left-border accent, glass panel | Content |
+| `<a>` | Pink accent, subtle hover lift | Navigation |
+
+</div>
+
+---
+
+## Cards
+
+<CardGrid stagger>
+	<Card title="Glass Surface" icon="pencil">
+		Every card automatically receives `backdrop-filter: blur(16px)`, translucent background, pink-glow borders, and hover lift animation. Zero extra classes needed.
+	</Card>
+	<Card title="Dark Mode Ready" icon="setting">
+		All components respond to `[data-theme='dark']` with deep pink-black glass panels and cyan accent glows. Toggle-ready out of the box.
+	</Card>
+	<Card title="Accessibility First" icon="open-book">
+		Focus-visible styles with pink glow rings. High contrast ratios maintained. Screen reader friendly. No cursor hijacking.
+	</Card>
+	<Card title="Mobile Responsive" icon="rocket">
+		Every element adapts. Cards stack. Tables scroll. Inputs scale. The glassmorphic effect degrades gracefully on low-power devices.
+	</Card>
+</CardGrid>
+
+---
+
+## Badges & Pills
+
+<div class="ui-demo-block" style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+<span style="display:inline-block;padding:0.2rem 0.75rem;border-radius:999px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;background:rgba(91,206,250,0.15);color:#5BCEFA;">Core</span>
+<span style="display:inline-block;padding:0.2rem 0.75rem;border-radius:999px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;background:rgba(245,169,184,0.15);color:#F5A9B8;">Adapter</span>
+<span style="display:inline-block;padding:0.2rem 0.75rem;border-radius:999px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;background:rgba(168,85,247,0.15);color:#a855f7;">Effect</span>
+<span style="display:inline-block;padding:0.2rem 0.75rem;border-radius:999px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;background:rgba(16,185,129,0.15);color:#10b981;">CSS</span>
+<span style="display:inline-block;padding:0.2rem 0.75rem;border-radius:999px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;background:rgba(236,72,153,0.15);color:#ec4899;">Civic</span>
+<span style="display:inline-block;padding:0.2rem 0.75rem;border-radius:999px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;background:rgba(251,146,60,0.15);color:#fb923c;">Util</span>
+</div>
+
+---
+
+## Lists
+
+<div class="ui-demo-block">
+
+### Ordered
+1. Install TRANSLUX via `npm i translux`
+2. Import the stylesheet into your entry CSS
+3. Add `data-translux` to any element you want to glass-ify
+4. Watch your UI transform ✨
+
+### Unordered
+- 🧊 **GlassSurface** — The foundational bound surface
+- 💡 **GlowEngine** — Inverse-square light falloff
+- 🔮 **RefractionEngine** — SVG displacement maps
+- 🌈 **ChromaticEngine** — RGB channel separation
+- 🤖 **FSMController** — Four-state interaction machine
+
+</div>
+
+---
+
+## How It Works
+
+TRANSLUX applies styling through **CSS custom properties** and **nested selectors**. When you add the TRANSLUX stylesheet to any webpage, it:
+
+1. Sets global typography tokens (`--sl-font`, heading families)
+2. Applies glassmorphic `backdrop-filter` to recognized surfaces
+3. Adds hover/focus micro-animations to interactive elements
+4. Injects solidarity metadata into your page's `<head>`
+
+No JavaScript required for styling. No framework lock-in. Just CSS.
+
+```css
+/* This is all you need */
+@import 'translux/glass.css';
+
+/* That's it. Your page is now glassmorphic. */
+```
