@@ -23,4 +23,12 @@ export default defineConfig({
 		inline(),
 		icon(),
 	],
+	vite: {
+		server: {
+			watch: {
+				usePolling: true,
+				ignored: ['**/packages/**', '**/.git/**', '**/node_modules/**']
+			}
+		}
+	}
 });
