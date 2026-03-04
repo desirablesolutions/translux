@@ -1,7 +1,10 @@
 /* 
-  Glassmorphic Pink Mode System 
+  TRANSLUX Glassmorphic Pink Mode System 
   Designed per TRANSLUX constraints and Apple Glass UI / Mozilla backdrop-filter standards.
 */
+
+/* ─── GOOGLE FONTS ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
 
 :root {
   --translux-pink-50: #fdf2f8;
@@ -30,6 +33,10 @@
   --sl-color-text: #500724;
   --sl-color-text-accent: var(--translux-pink-600);
 
+  /* Font overrides */
+  --sl-font: 'Source Serif 4', 'Georgia', serif;
+  --sl-font-system-mono: 'JetBrains Mono', monospace;
+
   /* Make sidebar and header glassmorphic */
   --sl-z-index-header: 100;
   --sl-nav-gap: 1rem;
@@ -47,8 +54,26 @@
 
 body {
   margin: 0;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Source Serif 4', 'Georgia', serif;
   min-height: 100vh;
+  font-weight: 450;
+  line-height: 1.7;
+}
+
+/* Headings use Playfair Display */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4 {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 body::before {
@@ -77,7 +102,7 @@ aside.sidebar,
   border: 1px solid var(--glass-border);
 }
 
-/* Selectors logic: Nested links/divs do not have outlines on children, only outermost parent */
+/* Selectors logic */
 *:focus {
   outline: none;
 }
@@ -88,7 +113,6 @@ aside.sidebar,
   box-shadow: 0 0 10px var(--translux-pink-400);
 }
 
-/* Eliminate outline on children if a parent is focused */
 *:focus-visible * {
   outline: none !important;
   box-shadow: none !important;
@@ -102,7 +126,6 @@ button,
   border-radius: 4px;
 }
 
-/* Only apply hover lift on pointer devices to avoid mobile jank */
 @media (hover: hover) {
 
   a:hover,
@@ -133,18 +156,15 @@ starlight-header {
   z-index: var(--sl-z-index-header);
 }
 
-/* Mobile header: ensure proper stacking */
 @media (max-width: 680px) {
   .header {
     padding: 0.5rem 0.75rem;
   }
 
-  /* Starlight's own menu button - hide it when we have our hamburger */
   starlight-menu-button {
     display: none !important;
   }
 
-  /* Make the mobile nav dropdown overlay instead of reflowing */
   .header-nav.is-open,
   .header-socials.is-open {
     background: var(--glass-bg);
@@ -158,41 +178,70 @@ starlight-header {
   }
 }
 
-/* ─── HERO FLAG — TRANSFORM ON HOVER ──────────────────────────────── */
-/* The Starlight hero image: rounded corners + pride blur morph on hover */
+/* ─── HERO FLAG — PRIDE TRANSFORM ON HOVER ────────────────────────── */
+/* Starlight renders SVGs in .hero as <img> inside a light-dark <picture>.
+   We also target direct <svg> in case it's inlined. */
 
-.hero img,
-.hero picture img,
-.hero .hero-image img {
-  border-radius: 16px;
-  overflow: hidden;
-  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
+/* The hero image container */
+.hero .hero-html,
+.hero [class*="hero-image"],
+.hero picture,
+.hero .sl-flex img[src*="trans-flag"],
+.hero img[src*="trans-flag"],
+.hero img[alt*="TRANSLUX"] {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-/* Hover: blur clears, rainbow glow appears */
+/* Style ALL hero images to be the flag */
+.hero img,
+.hero picture img {
+  border-radius: 20px !important;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: brightness(0.97);
+  box-shadow:
+    0 4px 20px rgba(91, 206, 250, 0.2),
+    0 4px 20px rgba(245, 169, 184, 0.2);
+}
+
 @media (hover: hover) {
 
   .hero img:hover,
-  .hero picture img:hover,
-  .hero .hero-image img:hover {
-    filter: blur(0px) brightness(1.05);
-    border-radius: 20px;
+  .hero picture img:hover {
+    filter: brightness(1.08) saturate(1.3);
+    border-radius: 24px !important;
     box-shadow:
-      0 0 20px rgba(91, 206, 250, 0.4),
-      0 0 40px rgba(245, 169, 184, 0.3),
-      0 0 60px rgba(236, 72, 153, 0.2);
-    transform: scale(1.03);
+      0 0 30px rgba(91, 206, 250, 0.5),
+      0 0 50px rgba(245, 169, 184, 0.4),
+      0 0 70px rgba(236, 72, 153, 0.3),
+      0 0 90px rgba(168, 85, 247, 0.2);
+    transform: scale(1.05) rotate(0.5deg);
   }
 }
 
-/* Subtle resting state */
-.hero img,
-.hero picture img {
-  filter: blur(0.5px) brightness(0.98);
+/* Match inline SVGs (Astro may inline the SVG directly) */
+.hero svg {
+  border-radius: 20px !important;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: brightness(0.97);
   box-shadow:
-    0 4px 20px rgba(91, 206, 250, 0.15),
-    0 4px 20px rgba(245, 169, 184, 0.15);
+    0 4px 20px rgba(91, 206, 250, 0.2),
+    0 4px 20px rgba(245, 169, 184, 0.2);
+}
+
+@media (hover: hover) {
+  .hero svg:hover {
+    filter: brightness(1.08) saturate(1.3);
+    box-shadow:
+      0 0 30px rgba(91, 206, 250, 0.5),
+      0 0 50px rgba(245, 169, 184, 0.4),
+      0 0 70px rgba(236, 72, 153, 0.3),
+      0 0 90px rgba(168, 85, 247, 0.2);
+    transform: scale(1.05) rotate(0.5deg);
+  }
 }
 
 /* ─── STARLIGHT CARD GRID — ROUNDED GLASSMORPHIC CARDS ────────────── */
@@ -221,25 +270,119 @@ starlight-header {
   }
 }
 
-/* CardGrid wrapper */
 .sl-card-grid,
 .card-grid {
   gap: 1.5rem;
 }
 
-/* ─── TOWNHALL FULL-WIDTH BREAKOUT ────────────────────────────────────
-   Starlight wraps content in several nested divs with max-width and
-   padding constraints. We need to nuke ALL of them so the Townhall
-   component fills the full viewport. ──────────────────────────────── */
+/* ─── COMPONENT ACCORDION STYLES ──────────────────────────────────── */
 
-/* The splash template main content area */
+.component-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.component-showcase details {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.component-showcase details[open] {
+  border-color: var(--translux-pink-400);
+  box-shadow: 0 8px 30px rgba(236, 72, 153, 0.15);
+}
+
+.component-showcase summary {
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  list-style: none;
+  user-select: none;
+}
+
+.component-showcase summary::-webkit-details-marker {
+  display: none;
+}
+
+.component-showcase summary::before {
+  content: '▸';
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+  color: var(--translux-pink-400);
+}
+
+.component-showcase details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.component-showcase .component-body {
+  padding: 0 1.25rem 1.25rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--sl-color-text);
+  opacity: 0.85;
+}
+
+.component-showcase .component-tag {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-left: auto;
+}
+
+.component-tag.core {
+  background: rgba(91, 206, 250, 0.15);
+  color: #5BCEFA;
+}
+
+.component-tag.adapter {
+  background: rgba(245, 169, 184, 0.15);
+  color: #F5A9B8;
+}
+
+.component-tag.effect {
+  background: rgba(168, 85, 247, 0.15);
+  color: #a855f7;
+}
+
+.component-tag.css {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.component-tag.util {
+  background: rgba(251, 146, 60, 0.15);
+  color: #fb923c;
+}
+
+.component-tag.civic {
+  background: rgba(236, 72, 153, 0.15);
+  color: #ec4899;
+}
+
+/* ─── TOWNHALL FULL-WIDTH BREAKOUT ────────────────────────────────── */
+
 .sl-markdown-content:has(.townhall-root) {
   max-width: none !important;
   padding: 0 !important;
   width: 100% !important;
 }
 
-/* Starlight content-panel wrapper */
 .content-panel:has(.townhall-root) {
   max-width: none !important;
   padding: 0 !important;
@@ -247,7 +390,6 @@ starlight-header {
   width: 100% !important;
 }
 
-/* The main content container */
 main:has(.townhall-root) {
   max-width: none !important;
   width: 100% !important;
@@ -255,7 +397,6 @@ main:has(.townhall-root) {
   margin: 0 !important;
 }
 
-/* Starlight generic containers */
 .page:has(.townhall-root),
 .sl-container:has(.townhall-root),
 [data-page-content]:has(.townhall-root),
@@ -266,7 +407,6 @@ main:has(.townhall-root) {
   margin: 0 !important;
 }
 
-/* Nuke the hero section spacing when townhall follows */
 .hero:has(+ .townhall-root) {
   padding: 0 !important;
 }

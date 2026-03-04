@@ -1564,32 +1564,17 @@ import PoliticalMap from "./PoliticalMap.astro";
         background: rgba(255, 245, 250, 0.92);
     }
 
-    /* ─── PILLARS — 3-COLUMN GRID ─── */
+    /* ─── PILLARS — BLUESKY-STYLE SINGLE-COLUMN FEED ─── */
     .th-pillar {
         display: none;
         animation: th-fadeIn 0.35s ease;
     }
     .th-pillar-active {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        display: flex;
+        flex-direction: column;
         gap: 1.25rem;
-        align-items: start;
-    }
-    /* Sections that should span full width */
-    .th-pillar-active > .th-section:has(.th-table-wrap),
-    .th-pillar-active > .th-section:has(.political-map),
-    .th-pillar-active > .th-section:has(.th-timeline) {
-        grid-column: 1 / -1;
-    }
-    @media (max-width: 900px) {
-        .th-pillar-active {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-    @media (max-width: 600px) {
-        .th-pillar-active {
-            grid-template-columns: 1fr;
-        }
+        max-width: 680px;
+        margin: 0 auto;
     }
     @keyframes th-fadeIn {
         from {

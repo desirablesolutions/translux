@@ -534,14 +534,14 @@ const enrichedStates = statesMap.map((s) => {
 
     .dashboard-layout {
         display: grid;
-        grid-template-columns: minmax(0, 3fr) 1fr; /* Actually, fix it nicely */
-        gap: 2rem;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
         margin-bottom: 2.5rem;
     }
 
     @media (min-width: 1024px) {
         .dashboard-layout {
-            grid-template-columns: auto 340px;
+            grid-template-columns: 1fr 320px;
         }
     }
 

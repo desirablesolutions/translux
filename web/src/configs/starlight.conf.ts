@@ -1,26 +1,23 @@
 // ═══════════════════════════════════════════════════════════════════════
 // TRANSLUX — Starlight Configuration
 // ═══════════════════════════════════════════════════════════════════════
-// This is the SINGLE SOURCE OF TRUTH for all Starlight config.
-// Edit this file to change the site title, sidebar, component overrides,
-// favicon, head meta tags, and custom CSS paths.
-//
-// astro.config.mjs imports and spreads this object into starlight().
+// SINGLE SOURCE OF TRUTH for all Starlight config.
+// Edit this file to change sidebar, component overrides, SEO, favicon, etc.
+// astro.config.mjs imports and spreads this into starlight().
 // ═══════════════════════════════════════════════════════════════════════
 
 import type { StarlightUserConfig } from '@astrojs/starlight/types';
 
 // ─── NAVIGATION LINKS ─────────────────────────────────────────────────
-// Used by SiteTitle.astro for the header nav. Edit to add/remove links.
 export const navLinks = [
     { label: '🏳️‍🌈 Townhall', href: '/dashboard/' },
     { label: 'Docs', href: '/reference/readme/' },
+    { label: 'Solidarity', href: '/solidarity/' },
     { label: 'Support', href: '/support/' },
     { label: 'About', href: '/about/' },
 ] as const;
 
 // ─── SOCIAL LINKS ─────────────────────────────────────────────────────
-// Used by SiteTitle.astro and Footer.astro. Edit to add/remove socials.
 export const socialLinks = [
     { label: 'GitHub', href: 'https://github.com/arepodesir/translux', icon: 'github' },
     { label: 'Twitter / X', href: 'https://twitter.com/whoisarepo', icon: 'x' },
@@ -32,54 +29,77 @@ export const socialLinks = [
 ] as const;
 
 // ─── GISCUS CONFIG ────────────────────────────────────────────────────
-// Fill in after installing the Giscus GitHub App on arepodesir/translux.
-// Get your values at: https://giscus.app
 export const giscusConfig = {
     repo: 'arepodesir/translux' as `${string}/${string}`,
-    repoId: '',            // ← paste your repo ID here
+    repoId: '',
     category: 'General',
-    categoryId: '',        // ← paste your category ID here
+    categoryId: '',
     mapping: 'pathname' as const,
     theme: 'transparent_dark',
     lang: 'en',
 };
 
 // ─── STARLIGHT CONFIG ─────────────────────────────────────────────────
-// This is spread directly into the starlight() integration call.
 export const starlightConfig: StarlightUserConfig = {
-    /** Site title shown in the header and browser tab */
     title: 'TRANSLUX',
-
-    /** Path to the favicon SVG (relative to /public) */
     favicon: '/favicon.svg',
 
-    /** Extra <head> tags injected on every page */
+    /** Comprehensive SEO + LGBTQ+ solidarity meta tags */
     head: [
+        // ── Favicon override (force SVG) ──
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+        { tag: 'link', attrs: { rel: 'manifest', href: '/manifest.webmanifest' } },
+
+        // ── Open Graph ──
+        { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
+        { tag: 'meta', attrs: { property: 'og:site_name', content: 'TRANSLUX' } },
+        { tag: 'meta', attrs: { property: 'og:title', content: 'TRANSLUX — Glassmorphic UI for Trans Solidarity' } },
+        { tag: 'meta', attrs: { property: 'og:description', content: 'A premier glassmorphic style-system showing solidarity with LGBTQ+ and human rights. Track anti-trans legislation, access peer-reviewed research, and build beautiful UIs that stand for something.' } },
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://translux.dev/favicon.svg' } },
+        { tag: 'meta', attrs: { property: 'og:url', content: 'https://translux.dev' } },
+        { tag: 'meta', attrs: { property: 'og:locale', content: 'en_US' } },
+
+        // ── Twitter / X Card ──
+        { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
+        { tag: 'meta', attrs: { name: 'twitter:site', content: '@whoisarepo' } },
+        { tag: 'meta', attrs: { name: 'twitter:creator', content: '@whoisarepo' } },
+        { tag: 'meta', attrs: { name: 'twitter:title', content: 'TRANSLUX — Glassmorphic UI for Trans Solidarity' } },
+        { tag: 'meta', attrs: { name: 'twitter:description', content: 'Open-source glassmorphic design system fighting anti-LGBTQ+ legislation. Civic intelligence meets beautiful UI.' } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://translux.dev/favicon.svg' } },
+
+        // ── LGBTQ+ SEO Keywords ──
+        { tag: 'meta', attrs: { name: 'keywords', content: 'LGBTQ+, transgender, trans rights, trans flag, pride, glassmorphism, CSS, UI framework, anti-trans legislation, trans legislation tracker, human rights, solidarity, queer, non-binary, gender-affirming care, ACLU, Trevor Project, Trans Lifeline, mutual aid, civic technology, open source, Astro, web design, accessibility, inclusive design, diversity, equity, trans visibility, pride month, trans day of visibility, LGBTQ rights, equality, social justice, activism' } },
+
+        // ── Additional SEO ──
+        { tag: 'meta', attrs: { name: 'author', content: 'Arepo Desir' } },
+        { tag: 'meta', attrs: { name: 'robots', content: 'index, follow, max-image-preview:large' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#ec4899' } },
+        { tag: 'meta', attrs: { name: 'color-scheme', content: 'dark light' } },
+
+        // ── TRANSLUX solidarity hooks ──
+        { tag: 'meta', attrs: { name: 'translux:solidarity', content: 'true' } },
+        { tag: 'meta', attrs: { name: 'translux:tracker', content: 'https://translegislation.com/' } },
+        { tag: 'meta', attrs: { name: 'translux:version', content: '1.0.0' } },
+
+        // ── Schema.org JSON-LD ──
         {
-            tag: 'link',
-            attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
-        },
-        {
-            tag: 'link',
-            attrs: { rel: 'manifest', href: '/manifest.webmanifest' },
-        },
-        {
-            tag: 'meta',
-            attrs: { name: 'translux:solidarity', content: 'true' },
-        },
-        {
-            tag: 'meta',
-            attrs: { name: 'translux:tracker', content: 'https://translegislation.com/' },
+            tag: 'script', attrs: { type: 'application/ld+json' }, content: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'WebSite',
+                name: 'TRANSLUX',
+                url: 'https://translux.dev',
+                description: 'A glassmorphic style-system showing solidarity with LGBTQ+ and human rights.',
+                author: { '@type': 'Person', name: 'Arepo Desir', url: 'https://github.com/arepodesir' },
+                license: 'https://opensource.org/licenses/AGPL-3.0',
+                about: { '@type': 'Thing', name: 'LGBTQ+ Rights and Transgender Solidarity' },
+            })
         },
     ],
 
-    /**
-     * Sidebar navigation structure.
-     * - Use `slug` for internal doc pages
-     * - Use `autogenerate` to auto-discover pages in a directory
-     */
     sidebar: [
         { label: 'LGBTQ+ Rights Townhall', slug: 'dashboard' },
+        { label: '🏳️‍⚧️ Solidarity', slug: 'solidarity' },
         {
             label: 'Guides',
             items: [
@@ -104,24 +124,10 @@ export const starlightConfig: StarlightUserConfig = {
         },
     ],
 
-    /**
-     * Custom CSS files loaded on every page.
-     * Add new stylesheets here to extend the design system.
-     */
     customCss: [
         './src/styles/custom.css',
     ],
 
-    /**
-     * Component overrides — swap any Starlight built-in component with a custom one.
-     * Keys are component names, values are paths relative to the project root.
-     *
-     * Available components to override:
-     *   Footer, Header, Hero, Head, SiteTitle, Sidebar, PageTitle,
-     *   ContentPanel, ThemeProvider, SkipLink, etc.
-     *
-     * See: https://starlight.astro.build/reference/overrides/
-     */
     components: {
         Footer: './src/components/Footer.astro',
         SiteTitle: './src/components/SiteTitle.astro',

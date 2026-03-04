@@ -1,0 +1,254 @@
+---
+// Component data for the accordion showcase
+const components = [
+    {
+        emoji: "🧊",
+        name: "GlassSurface",
+        tag: "core",
+        desc: "Foundational glass panel. Applies backdrop-filter blur, translucent background, and glowing borders based on FSM state (IDLE → OBSERVED → ENGAGED → INTERACTING).",
+    },
+    {
+        emoji: "💡",
+        name: "GlowEngine",
+        tag: "effect",
+        desc: "Computes inverse-square-law light falloff for realistic diffuse glow. Tracks mouse/touch position and maps distance to intensity via I(d) = I₀ / (1 + k·d²).",
+    },
+    {
+        emoji: "🔮",
+        name: "RefractionEngine",
+        tag: "effect",
+        desc: "Generates SVG displacement maps for glass-like refraction. Supports Convex, Concave, and Squircle surface profiles using Snell's Law approximations.",
+    },
+    {
+        emoji: "🌈",
+        name: "ChromaticEngine",
+        tag: "effect",
+        desc: "Creates RGB channel separation (chromatic aberration) via SVG feColorMatrix and feOffset filters. Intensity scales with FSM engagement level.",
+    },
+    {
+        emoji: "🤖",
+        name: "FSMController",
+        tag: "core",
+        desc: "The finite state machine driving all UI interactions. Four states: IDLE, OBSERVED (hover proximity), ENGAGED (direct hover), INTERACTING (click/drag). Emits transition events.",
+    },
+    {
+        emoji: "🔗",
+        name: "AutoInit",
+        tag: "core",
+        desc: "MutationObserver-based auto-application. Watches DOM for [data-translux] selectors and automatically binds FSM + effects. Zero-code integration.",
+    },
+    {
+        emoji: "🎨",
+        name: "PinkMode",
+        tag: "css",
+        desc: "Trans-pride-inspired default color system. Pink (#ec4899), cyan (#5BCEFA), and white (#FFF) as primary palette with glassmorphic variables.",
+    },
+    {
+        emoji: "🌙",
+        name: "DarkMode",
+        tag: "css",
+        desc: "Deep-dark glassmorphism variant. Background shifts to #1e0513 with pink-tinted glass panels and cyan accent glows.",
+    },
+    {
+        emoji: "☀️",
+        name: "LightMode",
+        tag: "css",
+        desc: "Bright glassmorphism variant. Frosted white panels over pink-tinted backgrounds with soft shadows instead of glows.",
+    },
+    {
+        emoji: "📐",
+        name: "NestedSelectors",
+        tag: "css",
+        desc: "Deep DOM inspection via CSS :has() and nesting. Only outermost active surface receives glow — child elements inherit without stacking.",
+    },
+    {
+        emoji: "🏗️",
+        name: "BoundSurface",
+        tag: "core",
+        desc: "Declares an element as a glass-bound surface. Registers with FSM and attaches event listeners for state transitions.",
+    },
+    {
+        emoji: "🎯",
+        name: "HitZone",
+        tag: "core",
+        desc: "Defines the interactive proximity region around a BoundSurface. Configurable radius for OBSERVED state activation.",
+    },
+    {
+        emoji: "🔲",
+        name: "VanillaAdapter",
+        tag: "adapter",
+        desc: "Direct DOM manipulation hooks for vanilla JS. No framework required — just query a selector and call translux.bind(el).",
+    },
+    {
+        emoji: "⚛️",
+        name: "ReactAdapter",
+        tag: "adapter",
+        desc: "React hook (useTranslux) and component (<Glass>) wrapper. Manages lifecycle and ref binding automatically.",
+    },
+    {
+        emoji: "💚",
+        name: "VueAdapter",
+        tag: "adapter",
+        desc: "Vue 3 composable (useTranslux) and directive (v-glass). Integrates with reactivity system for dynamic glass parameters.",
+    },
+    {
+        emoji: "⚡",
+        name: "SolidAdapter",
+        tag: "adapter",
+        desc: "SolidJS signal-based adapter with createTranslux() primitive. Fine-grained reactivity for maximum performance.",
+    },
+    {
+        emoji: "🏪",
+        name: "FourthwallAdapter",
+        tag: "adapter",
+        desc: "Specialized for Fourthwall storefronts. Maps FW_SELECTORS to glass effects and injects via header script.",
+    },
+    {
+        emoji: "🖼️",
+        name: "GlassCard",
+        tag: "css",
+        desc: "Pre-styled card with glassmorphic background, rounded corners (16px), hover lift, and border glow. Drop-in card replacement.",
+    },
+    {
+        emoji: "🔘",
+        name: "GlassButton",
+        tag: "css",
+        desc: "Glassmorphic button with press-state animation, loading shimmer, and pride-accent gradient on hover.",
+    },
+    {
+        emoji: "📝",
+        name: "GlassInput",
+        tag: "css",
+        desc: "Frosted input fields with animated focus borders. Text, textarea, select, and checkbox variants.",
+    },
+    {
+        emoji: "📊",
+        name: "GlassTable",
+        tag: "css",
+        desc: "Data table with alternating frosted row backgrounds, sortable column headers, and sticky header support.",
+    },
+    {
+        emoji: "🗺️",
+        name: "PoliticalMap",
+        tag: "civic",
+        desc: "Interactive US grid-map tracking LGBTQ+ legislation by state. Color-coded risk levels, search, timeline slider.",
+    },
+    {
+        emoji: "🏛️",
+        name: "Townhall",
+        tag: "civic",
+        desc: "Full-page civic intelligence dashboard. Four-pillar architecture: Legislative, Research, Community, and Advocacy.",
+    },
+    {
+        emoji: "📚",
+        name: "ResearchLibrary",
+        tag: "civic",
+        desc: "Curated 40+ peer-reviewed papers organized by topic. Filterable by type and category.",
+    },
+    {
+        emoji: "🆘",
+        name: "CrisisHotlines",
+        tag: "civic",
+        desc: "Emergency contact component. Trans Lifeline, Trevor Project, 988, SAGE with click-to-call.",
+    },
+    {
+        emoji: "📢",
+        name: "AdvocacyToolkit",
+        tag: "civic",
+        desc: "Pre-written call/email scripts for contacting representatives. State-specific templates.",
+    },
+    {
+        emoji: "🎠",
+        name: "ShowcaseCarousel",
+        tag: "util",
+        desc: "Before/after toggle carousel showing TRANSLUX styling applied to four common UI patterns.",
+    },
+    {
+        emoji: "🏛️",
+        name: "ArchitectureDiagram",
+        tag: "util",
+        desc: "Visual SVG diagram of the TRANSLUX FSM architecture. State transitions, effect pipelines, adapter layers.",
+    },
+    {
+        emoji: "🎛️",
+        name: "GlassDemo",
+        tag: "util",
+        desc: "Interactive parameter playground. Adjustable sliders for blur, opacity, border glow, refraction, chromatic intensity.",
+    },
+    {
+        emoji: "🌐",
+        name: "ContextShowcase",
+        tag: "util",
+        desc: "Four tabbed views showing the same token sheet applied to e-commerce, editorial, social, and dashboard.",
+    },
+    {
+        emoji: "🏷️",
+        name: "GlassBadge",
+        tag: "css",
+        desc: "Pill-shaped status badge with glassmorphic background. Success, warning, danger, info variants with pulse animation.",
+    },
+    {
+        emoji: "📱",
+        name: "GlassNav",
+        tag: "css",
+        desc: "Mobile-first navigation bar with glassmorphic backdrop, hamburger menu, slide-in drawer, breadcrumb support.",
+    },
+    {
+        emoji: "🔔",
+        name: "GlassToast",
+        tag: "css",
+        desc: "Notification toast with frosted background, slide-in animation, auto-dismiss, stackable.",
+    },
+    {
+        emoji: "📊",
+        name: "GlassProgress",
+        tag: "css",
+        desc: "Progress bar with glassmorphic track and gradient fill. Determinate, indeterminate, segmented modes.",
+    },
+    {
+        emoji: "🪞",
+        name: "GlassModal",
+        tag: "css",
+        desc: "Dialog/modal with frosted backdrop overlay and glassmorphic panel. Focus trap, ESC dismiss, animated.",
+    },
+    {
+        emoji: "🗂️",
+        name: "GlassTabs",
+        tag: "css",
+        desc: "Tabbed interface with glassmorphic tab pills, animated underline indicator, smooth content transitions.",
+    },
+    {
+        emoji: "🏳️‍⚧️",
+        name: "SolidarityBanner",
+        tag: "civic",
+        desc: "Drop-in trans flag banner component. Animated pride gradient, click-to-learn, configurable messaging.",
+    },
+];
+
+const tagColors: Record<string, string> = {
+    core: "core",
+    effect: "effect",
+    adapter: "adapter",
+    css: "css",
+    util: "util",
+    civic: "civic",
+};
+---
+
+<div class="component-showcase">
+    {
+        components.map((c) => (
+            <details>
+                <summary>
+                    <span>
+                        {c.emoji} {c.name}
+                    </span>
+                    <span class={`component-tag ${tagColors[c.tag]}`}>
+                        {c.tag}
+                    </span>
+                </summary>
+                <div class="component-body">{c.desc}</div>
+            </details>
+        ))
+    }
+</div>
