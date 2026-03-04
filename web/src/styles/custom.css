@@ -112,7 +112,8 @@ button,
   }
 }
 
-/* Fix Starlight header to flex-wrap for mobile hamburger */
+/* ─── HEADER / MOBILE FIX ─────────────────────────────────────────── */
+
 :root {
   --sl-nav-height: auto;
 }
@@ -128,13 +129,108 @@ starlight-header {
   min-height: 3.5rem;
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
+  position: relative;
+  z-index: var(--sl-z-index-header);
+}
+
+/* Mobile header: ensure proper stacking */
+@media (max-width: 680px) {
+  .header {
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* Starlight's own menu button - hide it when we have our hamburger */
+  starlight-menu-button {
+    display: none !important;
+  }
+
+  /* Make the mobile nav dropdown overlay instead of reflowing */
+  .header-nav.is-open,
+  .header-socials.is-open {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    margin-top: 0.25rem;
+    padding: 0.75rem !important;
+    box-shadow: var(--glass-shadow);
+  }
+}
+
+/* ─── HERO FLAG — TRANSFORM ON HOVER ──────────────────────────────── */
+/* The Starlight hero image: rounded corners + pride blur morph on hover */
+
+.hero img,
+.hero picture img,
+.hero .hero-image img {
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+/* Hover: blur clears, rainbow glow appears */
+@media (hover: hover) {
+
+  .hero img:hover,
+  .hero picture img:hover,
+  .hero .hero-image img:hover {
+    filter: blur(0px) brightness(1.05);
+    border-radius: 20px;
+    box-shadow:
+      0 0 20px rgba(91, 206, 250, 0.4),
+      0 0 40px rgba(245, 169, 184, 0.3),
+      0 0 60px rgba(236, 72, 153, 0.2);
+    transform: scale(1.03);
+  }
+}
+
+/* Subtle resting state */
+.hero img,
+.hero picture img {
+  filter: blur(0.5px) brightness(0.98);
+  box-shadow:
+    0 4px 20px rgba(91, 206, 250, 0.15),
+    0 4px 20px rgba(245, 169, 184, 0.15);
+}
+
+/* ─── STARLIGHT CARD GRID — ROUNDED GLASSMORPHIC CARDS ────────────── */
+
+.sl-card,
+.card,
+[class*="Card"]>.sl-card,
+.sl-markdown-content .card {
+  border-radius: 16px !important;
+  background: var(--glass-bg) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+
+  .sl-card:hover,
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(236, 72, 153, 0.2) !important;
+    border-color: var(--translux-pink-400) !important;
+  }
+}
+
+/* CardGrid wrapper */
+.sl-card-grid,
+.card-grid {
+  gap: 1.5rem;
 }
 
 /* ─── TOWNHALL FULL-WIDTH BREAKOUT ────────────────────────────────────
    Starlight wraps content in several nested divs with max-width and
    padding constraints. We need to nuke ALL of them so the Townhall
-   component fills the full viewport. We target every possible ancestor 
-   class that Starlight uses. ──────────────────────────────────────── */
+   component fills the full viewport. ──────────────────────────────── */
 
 /* The splash template main content area */
 .sl-markdown-content:has(.townhall-root) {

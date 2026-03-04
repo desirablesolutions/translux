@@ -42,7 +42,21 @@ import PoliticalMap from "./PoliticalMap.astro";
         <div class="th-hero-banner"></div>
         <div class="th-hero-inner">
             <div class="th-hero-profile">
-                <div class="th-hero-avatar">🏳️‍🌈</div>
+                <div class="th-hero-avatar">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 512 512"
+                        width="56"
+                        height="56"
+                        style="border-radius:50%;"
+                    >
+                        <rect fill="#5BCEFA" width="512" height="512"></rect>
+                        <rect fill="#F5A9B8" y="102" width="512" height="308"
+                        ></rect>
+                        <rect fill="#FFF" y="205" width="512" height="102"
+                        ></rect>
+                    </svg>
+                </div>
                 <div class="th-hero-identity">
                     <div class="th-hero-eyebrow">
                         TRANSLUX CIVIC INTELLIGENCE
@@ -868,138 +882,30 @@ import PoliticalMap from "./PoliticalMap.astro";
         </div>
     </div>
 
-    <!-- ═══ DISCUSSION / COMMENTS ═══ -->
-    <div class="th-section th-discussion-section">
+    <!-- ═══ GISCUS COMMENTS ═══ -->
+    <div class="th-section th-giscus-section">
         <div class="th-card-title">
-            💬 Discussion <span class="th-badge th-badge-pink">Open</span>
+            💬 Discussion <span class="th-badge th-badge-pink"
+                >Powered by Giscus</span
+            >
         </div>
-        <div class="th-compose-box">
-            <div class="th-compose-row">
-                <span class="th-compose-avatar-lg">✍️</span>
-                <div class="th-compose-input-wrap">
-                    <textarea
-                        id="th-comment-input"
-                        class="th-comment-textarea"
-                        placeholder="Share your thoughts, experiences, or resources..."
-                        rows="3"></textarea>
-                    <div class="th-compose-actions">
-                        <span class="th-muted-xs"
-                            >Be respectful. Stay on topic.</span
-                        >
-                        <button
-                            class="th-btn-primary th-post-comment-btn"
-                            id="th-post-comment">Post</button
-                        >
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="th-comments-list" id="th-comments-list">
-            <div class="th-comment">
-                <div class="th-comment-header">
-                    <span class="th-post-avatar">⚖️</span>
-                    <div class="th-post-identity">
-                        <div class="th-post-name">
-                            Equality Texas <span class="th-verified">✓</span>
-                        </div>
-                        <div class="th-post-handle">@equality_tx · 1h</div>
-                    </div>
-                </div>
-                <div class="th-comment-body">
-                    Just wanted to flag — the latest injunction update in the
-                    bill tracker above is confirmed by our legal team. We're
-                    preparing an emergency brief for next week.
-                </div>
-                <div class="th-comment-actions">
-                    <button class="th-post-metric">💬 Reply</button>
-                    <button class="th-post-metric">❤️ 24</button>
-                    <button class="th-post-metric">↗ Share</button>
-                </div>
-                <div class="th-comment-replies">
-                    <div class="th-comment th-comment-reply">
-                        <div class="th-comment-header">
-                            <span class="th-post-avatar">🌈</span>
-                            <div class="th-post-identity">
-                                <div class="th-post-name">Jamie D.</div>
-                                <div class="th-post-handle">@jamie_d · 45m</div>
-                            </div>
-                        </div>
-                        <div class="th-comment-body">
-                            Thank you for the update! Shared with my advocacy
-                            group. We'll be at the hearing.
-                        </div>
-                        <div class="th-comment-actions">
-                            <button class="th-post-metric">💬 Reply</button>
-                            <button class="th-post-metric">❤️ 8</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="th-comment">
-                <div class="th-comment-header">
-                    <span class="th-post-avatar">🔬</span>
-                    <div class="th-post-identity">
-                        <div class="th-post-name">
-                            Dr. Sarah Chen <span class="th-verified">✓</span>
-                        </div>
-                        <div class="th-post-handle">@dr_research · 3h</div>
-                    </div>
-                </div>
-                <div class="th-comment-body">
-                    The research library now has 42 papers! If anyone has
-                    additional peer-reviewed sources on gender-affirming care
-                    outcomes, please share them here and we'll add them.
-                </div>
-                <div class="th-comment-actions">
-                    <button class="th-post-metric">💬 Reply</button>
-                    <button class="th-post-metric">❤️ 56</button>
-                    <button class="th-post-metric">↗ Share</button>
-                </div>
-            </div>
-            <div class="th-comment">
-                <div class="th-comment-header">
-                    <span class="th-post-avatar">🌊</span>
-                    <div class="th-post-identity">
-                        <div class="th-post-name">River (they/them)</div>
-                        <div class="th-post-handle">@river_nb · 5h</div>
-                    </div>
-                </div>
-                <div class="th-comment-body">
-                    This platform has been a lifeline. The resources section
-                    connected me with a local support group I didn't even know
-                    existed. 💜
-                </div>
-                <div class="th-comment-actions">
-                    <button class="th-post-metric">💬 Reply</button>
-                    <button class="th-post-metric">❤️ 112</button>
-                    <button class="th-post-metric">↗ Share</button>
-                </div>
-                <div class="th-comment-replies">
-                    <div class="th-comment th-comment-reply">
-                        <div class="th-comment-header">
-                            <span class="th-post-avatar">💚</span>
-                            <div class="th-post-identity">
-                                <div class="th-post-name">
-                                    Trans Lifeline <span class="th-verified"
-                                        >✓</span
-                                    >
-                                </div>
-                                <div class="th-post-handle">
-                                    @trans_lifeline · 4h
-                                </div>
-                            </div>
-                        </div>
-                        <div class="th-comment-body">
-                            We're so glad to hear that River. Always here if you
-                            need us. 877-565-8860 💜
-                        </div>
-                        <div class="th-comment-actions">
-                            <button class="th-post-metric">💬 Reply</button>
-                            <button class="th-post-metric">❤️ 34</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="th-giscus-container" id="th-giscus">
+            <script
+                src="https://giscus.app/client.js"
+                data-repo="arepodesir/translux"
+                data-repo-id=""
+                data-category="General"
+                data-category-id=""
+                data-mapping="pathname"
+                data-strict="0"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="top"
+                data-theme="transparent_dark"
+                data-lang="en"
+                data-loading="lazy"
+                crossorigin="anonymous"
+                async></script>
         </div>
     </div>
 
@@ -1552,12 +1458,12 @@ import PoliticalMap from "./PoliticalMap.astro";
     .townhall-root {
         width: 100%;
         margin: 0 auto;
-        padding: 1rem;
+        padding: 1rem 2rem;
         color: #e2e8f0;
         min-height: 100vh;
         box-sizing: border-box;
         overflow-x: hidden;
-        max-width: 960px;
+        max-width: 1440px;
     }
     .th-hidden {
         display: none !important;
@@ -1658,13 +1564,32 @@ import PoliticalMap from "./PoliticalMap.astro";
         background: rgba(255, 245, 250, 0.92);
     }
 
-    /* ─── PILLARS ─── */
+    /* ─── PILLARS — 3-COLUMN GRID ─── */
     .th-pillar {
         display: none;
         animation: th-fadeIn 0.35s ease;
     }
     .th-pillar-active {
-        display: block;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+        align-items: start;
+    }
+    /* Sections that should span full width */
+    .th-pillar-active > .th-section:has(.th-table-wrap),
+    .th-pillar-active > .th-section:has(.political-map),
+    .th-pillar-active > .th-section:has(.th-timeline) {
+        grid-column: 1 / -1;
+    }
+    @media (max-width: 900px) {
+        .th-pillar-active {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    @media (max-width: 600px) {
+        .th-pillar-active {
+            grid-template-columns: 1fr;
+        }
     }
     @keyframes th-fadeIn {
         from {
@@ -3103,6 +3028,21 @@ import PoliticalMap from "./PoliticalMap.astro";
     }
     :global([data-theme="light"]) .th-hero-eyebrow {
         color: rgba(236, 72, 153, 0.7);
+    }
+
+    /* ─── GISCUS CONTAINER ─── */
+    .th-giscus-section {
+        margin-top: 2rem;
+        border-radius: 20px;
+    }
+    .th-giscus-container {
+        min-height: 300px;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .th-giscus-container .giscus,
+    .th-giscus-container .giscus-frame {
+        width: 100% !important;
     }
 
     /* ─── 3-COLUMN COMMUNITY FEED — TWITTER/BLUESKY STYLE ─── */
