@@ -13,3 +13,5 @@
          (str (fs/path root "content" "INDEX.typ"))
          (str output))
   (println "✅  Done!"))
+
+(defn AREPO? [] false)

@@ -1,0 +1,318 @@
+---
+import type { Props } from "@astrojs/starlight/props";
+import Default from "@astrojs/starlight/components/Footer.astro";
+---
+
+<Default {...Astro.props}>
+  <slot />
+</Default>
+
+<div class="trans-solidarity-footer">
+  <div class="footer-centered-container">
+    <div class="footer-mission">
+      <p>
+        Built with TRANSLUX. Showing solidarity with human and trans rights.
+      </p>
+      <p class="made-with-love">
+        Made with ❤️ by <a
+          href="https://whoisarepo.space"
+          target="_blank"
+          rel="noopener noreferrer">AREPO DESIR</a
+        >
+      </p>
+      <p class="copyright-line" id="footer-copyright"></p>
+      <a
+        href="https://translegislation.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flag-avatar"
+        aria-label="Support Trans Rights"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+          <path fill="#5BCEFA" d="M0 0h1200v720H0z"></path>
+          <path fill="#F5A9B8" d="M0 144h1200v432H0z"></path>
+          <path fill="#FFF" d="M0 288h1200v144H0z"></path>
+        </svg>
+      </a>
+    </div>
+
+    <nav class="footer-meta-nav" aria-label="Footer Meta Navigation">
+      <a href="/about/">About (Mission Addendum)</a>
+      <a href="/support/">Support & Resources</a>
+      <a href="/reference/readme/">Documentation</a>
+      <a
+        href="https://github.com/arepodesir/translux/blob/main/LICENSE"
+        target="_blank"
+        rel="noopener noreferrer">AGPL-3.0 License</a
+      >
+    </nav>
+
+    <div class="footer-socials" aria-label="Social links">
+      <a
+        href="https://github.com/arepodesir/translux"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label="GitHub"
+      >
+        <svg
+          class="social-icon"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+          ><path
+            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+          ></path></svg
+        >
+      </a>
+      <a
+        href="https://twitter.com/whoisarepo"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label="Twitter / X"
+      >
+        <svg
+          class="social-icon"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+          ><path
+            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+          ></path></svg
+        >
+      </a>
+      <a
+        href="https://bsky.app/profile/whoisarepo"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label="Bluesky"
+      >
+        <svg
+          class="social-icon"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+          ><path
+            d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.905C2.566 1.042 1.149 2.502 1.763 5.4l1.373 6.449c.144.673-.323 1.258-1.092 1.258H1.365c-1.571 0-2.023 1.34-1.127 2.454 4.103 5.1 8.89 6.845 11.235 6.845.244 0 .445-.098.594-.258.15.16.35.258.594.258 2.345 0 7.132-1.745 11.235-6.845.896-1.114.444-2.454-1.127-2.454h-.679c-.769 0-1.236-.585-1.092-1.258l1.373-6.449c.614-2.898-.803-4.358-3.439-2.495-2.752 1.852-5.711 5.791-6.798 7.905Z"
+          ></path></svg
+        >
+      </a>
+      <a
+        href="https://mastodon.social/@whoisarepo"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label="Mastodon"
+      >
+        <svg
+          class="social-icon"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+          ><path
+            d="M23.268 5.313c-.35-2.228-2.618-3.616-2.618-3.616C18.14 1.119 14.12.822 11.967.81h-.012c-2.152.012-6.173.309-8.682.887 0 0-2.269 1.388-2.618 3.616-.505 3.235-.425 6.945-.425 10.966 0 2.219.06 4.418.17 6.402.19 3.52 1.39 5.86 3.6 7.4.74.52 1.58.82 2.45 1.01 1.03.22 2.08.32 3.14.3h.03c2.42-.04 4.54-.42 4.54-.42v-3.79s-2.02.43-4.14.43c-1.39 0-2.58-.3-3.08-.71-.24-.2-.41-.44-.48-.68-.22-.72-.25-1.76-.25-2.63v-1.12h11.26c3.08 0 5.43-1.89 6.22-4.52.88-2.93 1.05-6.79 1.05-9.61h-.03zm-4.36 10.15h-2.14V8.45c0-1.8-1.04-2.7-2.31-2.7-1.4 0-2.41 1-2.41 3.26v4.61h-2.08V8.97c0-2.26-1.01-3.26-2.41-3.26-1.28 0-2.31.9-2.31 2.7v7.01H2.1v-7.1c0-2.2 1.09-3.95 2.82-3.95 1.84 0 2.94 1.16 3.03 2.58v1.39h1.36v-1.39c.09-1.42 1.19-2.58 3.03-2.58 1.73 0 2.82 1.75 2.82 3.95v7.1z"
+          ></path></svg
+        >
+      </a>
+      <a
+        href="https://instagram.com/whoisarepo"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label="Instagram"
+      >
+        <svg
+          class="social-icon"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+          ><path
+            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"
+          ></path></svg
+        >
+      </a>
+      <a
+        href="https://threads.net/@whoisarepo"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label="Threads"
+      >
+        <svg
+          class="social-icon"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+          ><path
+            d="M12.012 2.404c-3.328 0-5.46 1.055-6.732 2.871-1.22 1.748-1.574 4.106-1.574 7.062 0 3.016.342 5.378 1.558 7.11 1.258 1.795 3.385 2.874 6.666 2.874 3.364 0 5.664-1.267 6.883-2.91.803-1.077 1.341-2.433 1.583-3.882h-3.134c-.218.847-.563 1.516-1.025 1.999-.607.636-1.574 1.03-2.996 1.03-1.42 0-2.399-.396-3.004-1.038-.973-1.028-1.2-2.776-1.2-4.145h6.611c.071-1.666-.36-3.315-1.474-4.526-1.033-1.124-2.584-1.636-4.38-1.636zm-.324 2.871c1.077 0 1.956.357 2.54 1.024.582.665.86 1.636.86 2.822h-4.358c0-1.157.262-2.146.855-2.839.588-.691 1.467-1.007 2.454-1.007zm-1.353 7.828c.112 1.408.431 2.378 1.066 3.01.488.486 1.256.764 2.364.764 1.109 0 1.839-.247 2.296-.707.653-.658.941-1.64.954-2.94l-6.68-.127zm8.432-8.243v2.859h2.86v2.327h-2.86v2.861h-2.329v-2.861h-2.86v-2.327h2.86v-2.859h2.329z"
+          ></path></svg
+        >
+      </a>
+      <a
+        href="https://www.patreon.com/whoisarepo"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label="Patreon"
+      >
+        <svg
+          class="social-icon"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+          ><path
+            d="M14.82 2.41c3.96 0 7.18 3.24 7.18 7.21 0 3.96-3.22 7.18-7.18 7.18-3.97 0-7.21-3.22-7.21-7.18 0-3.97 3.24-7.21 7.21-7.21M2 21.6h3.5V2.41H2V21.6z"
+          ></path></svg
+        >
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .trans-solidarity-footer {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1rem;
+    margin-top: 4rem;
+    border-top: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    background: var(--glass-bg);
+    border-radius: 8px;
+  }
+
+  .footer-centered-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 800px;
+    gap: 2rem;
+  }
+
+  .footer-mission {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .footer-mission p {
+    font-size: 0.95rem;
+    color: var(--sl-color-text);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .footer-meta-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .footer-meta-nav a {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+  }
+
+  .footer-meta-nav a:hover {
+    color: var(--translux-pink-400);
+    text-decoration: underline;
+  }
+
+  .footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: var(--sl-color-text);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    transition: all 0.2s ease;
+  }
+
+  .social-link:hover {
+    background: rgba(236, 72, 153, 0.15);
+    color: var(--translux-pink-400);
+    border-color: var(--translux-pink-400);
+    transform: translateY(-2px);
+  }
+
+  .social-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .flag-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--translux-pink-500);
+    box-shadow: 0 0 10px rgba(244, 114, 182, 0.5);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .flag-avatar:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(244, 114, 182, 0.8);
+  }
+
+  .flag-avatar svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .made-with-love {
+    font-size: 0.9rem;
+    color: var(--sl-color-text);
+    opacity: 0.85;
+    margin: 0;
+  }
+
+  .made-with-love a {
+    color: var(--translux-pink-400);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .made-with-love a:hover {
+    text-decoration: underline;
+  }
+
+  .copyright-line {
+    font-size: 0.8rem;
+    color: var(--sl-color-text);
+    opacity: 0.6;
+    margin: 0;
+  }
+</style>
+
+<script>
+  const el = document.getElementById("footer-copyright");
+  if (el)
+    el.textContent = `© ${new Date().getFullYear()} TRANSLUX. All rights reserved.`;
+</script>
+
+<!-- Solidarity hooks are provided by the translux/core package when installed separately -->
